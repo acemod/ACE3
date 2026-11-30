@@ -29,7 +29,8 @@ if (_adjustmentDifference isEqualTo [0,0,0]) exitWith {false};  // Don't coninue
 _adjustment set [_weaponIndex, [_elevation, _windage, _zero]];
 [_unit, QGVAR(Adjustment), _adjustment, 0.5] call EFUNC(common,setVariablePublic);
 
-playSoundUI [selectRandom ["ACE_Scopes_Click_1", "ACE_Scopes_Click_2", "ACE_Scopes_Click_3"]];
+// Global effect, so that nearby players (e.g. spotter) can hear the turret clicks
+playSound3D [QPATHTO_R(sounds\ace_scopes_click.wav), objNull, false, eyePos _unit, 1, 1.8 + random 0.5, 10];
 
 // slightly rotate the player if looking through optic
 if (cameraView == "GUNNER") then {
