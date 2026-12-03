@@ -13,7 +13,11 @@ permissions:
 
 jobs:
   lint:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
     - name: Checkout the source code
       uses: actions/checkout@v7
