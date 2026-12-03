@@ -6,8 +6,10 @@
  * being taken for it. The cell reaches RADAR_CHAFF_RANGE_GATE either side of the target's range, and across the beam
  * RADAR_CHAFF_SEEKER_BEAM for a missile seeker or RADAR_BEAM_HALF_ANGLE for a launcher's radar, never less than
  * RADAR_CHAFF_CELL. Chaff all but stops, so the chance is full while the target is no faster along the line of sight
- * than the Doppler filter, falling to none at RADAR_CHAFF_DOPPLER_LIMIT. A missile seeker must have it in its cone and
- * in sight.
+ * than the Doppler filter, falling to RADAR_CHAFF_DOPPLER_FLOOR of it at RADAR_CHAFF_DOPPLER_LIMIT and to none at
+ * RADAR_CHAFF_DOPPLER_ZERO. Rounds in the cell act as one cloud, so only RADAR_CHAFF_MAX_ROUNDS are rolled. The chance
+ * is divided by the target's size to radar (ace_missileguidance_fnc_getRadarTargetSize), so chaff hides a smaller
+ * target better. A missile seeker must have it in its cone and in sight.
  * For debugging it can instead draw the chaff without rolling: green with a chance, red without.
  *
  * Arguments:
@@ -36,13 +38,19 @@ private _targetPos = getPosASLVisual _target;
 private _range = _radarPos vectorDistance _targetPos;
 private _lineOfSight = _radarPos vectorFromTo _targetPos;
 private _radialSpeed = abs ((velocity _target) vectorDotProduct _lineOfSight);
-private _chance = RADAR_CHAFF_CHANCE * _chaffEffectiveness * GVAR(chaffEffectivenessCoef) * linearConversion [_minimumSpeed, RADAR_CHAFF_DOPPLER_LIMIT max (_minimumSpeed + 1), _radialSpeed, 1, 0, true];
+private _dopplerFactor = if (_radialSpeed <= RADAR_CHAFF_DOPPLER_LIMIT) then {
+    linearConversion [_minimumSpeed, RADAR_CHAFF_DOPPLER_LIMIT max (_minimumSpeed + 1), _radialSpeed, 1, RADAR_CHAFF_DOPPLER_FLOOR, true]
+} else {
+    linearConversion [RADAR_CHAFF_DOPPLER_LIMIT, RADAR_CHAFF_DOPPLER_ZERO, _radialSpeed, RADAR_CHAFF_DOPPLER_FLOOR, 0, true]
+};
+private _chance = RADAR_CHAFF_CHANCE * _chaffEffectiveness * GVAR(chaffEffectivenessCoef) * _dopplerFactor / (_target call FUNC(getRadarTargetSize));
 if (_chance <= 0 && {!_drawOnly}) exitWith {objNull};
 
 // how far across the beam the radar's resolution cell reaches at the target
 private _crossGate = RADAR_CHAFF_CELL max (_range * tan ([RADAR_CHAFF_SEEKER_BEAM, RADAR_BEAM_HALF_ANGLE] select (_seekerAngle < 0)));
 
 private _chaff = objNull;
+private _rolled = 0;
 {
     private _type = typeOf _x;
     private _isChaff = GVAR(chaffTypes) getOrDefaultCall [_type, {
@@ -62,6 +70,8 @@ private _chaff = objNull;
         continue;
     };
     if (!_considered) then { continue };
+    _rolled = _rolled + 1;
+    if (_rolled > RADAR_CHAFF_MAX_ROUNDS) exitWith {};
     if (random 1 < _chance) exitWith {
         _chaff = _x;
     };

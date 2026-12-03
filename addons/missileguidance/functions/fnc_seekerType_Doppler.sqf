@@ -5,7 +5,10 @@
  * Ground clutter and chaff are checked at the radar poll rate: by the launcher's radar while it guides the missile,
  * then by the missile's own seeker. Chaff it takes for the target seduces the missile for RADAR_CHAFF_SEDUCE_TIME,
  * after which the radar searches for its target again. Low over the ground and slow along the line of sight, the
- * target's reflection pulls the aim below it (multipath).
+ * target's reflection pulls the aim below it (multipath). A lost target's search area widens at least as fast as
+ * RADAR_SEARCH_GROWTH, so one that was still when lost is looked for where it may have gone. The target's descent is
+ * passed to the guidance only as far as the ground. Within RADAR_FUZE_HOLD_RANGE the proximity fuze stays on the
+ * target, whether the seeker has lost it or is following chaff.
  *
  * Arguments:
  * 0: Seeker Target PosASL, always [0, 0, 0] (not used) <ARRAY>
@@ -49,7 +52,7 @@ if (_seducedUntil >= 0 && { CBA_missionTime >= _seducedUntil || { !alive _target
     if (_found) then {
         _expectedTargetPos = getPosASLVisual _target;
     } else {
-        _projectile setMissileTarget objNull;
+        _projectile setMissileTarget ([objNull, _seducedFrom] select (alive _seducedFrom && { (_projectile distance _seducedFrom) <= RADAR_FUZE_HOLD_RANGE }));
     };
     _doesntHaveTarget = false;
     _seekerStateParams set [9, false];
@@ -95,7 +98,7 @@ if (_isActiveNow) then {
             private _a2 = 180 - ((_seekerAngle / 2) + _a1);
             private _seekerBaseRadiusAtGround = ACTIVE_RADAR_MINIMUM_SCAN_AREA max (_distanceToExpectedTarget / sin(_a2) * sin(_seekerAngle / 2));
 
-            private _seekerBaseRadiusAdjusted = linearConversion [0, _seekerBaseRadiusAtGround, (CBA_missionTime - _lastTimeSeen) * vectorMagnitude _lastKnownVelocity, ACTIVE_RADAR_MINIMUM_SCAN_AREA, _seekerBaseRadiusAtGround, false];
+            private _seekerBaseRadiusAdjusted = linearConversion [0, _seekerBaseRadiusAtGround, (CBA_missionTime - _lastTimeSeen) * ((vectorMagnitude _lastKnownVelocity) max RADAR_SEARCH_GROWTH), ACTIVE_RADAR_MINIMUM_SCAN_AREA, _seekerBaseRadiusAtGround, false];
             if (_doesntHaveTarget) then {
                 _seekerBaseRadiusAdjusted = _seekerBaseRadiusAtGround;
             };
@@ -113,7 +116,11 @@ if (_isActiveNow) then {
             };
             // Select closest object to the expected position to be the current radar target
             if (_nearestObjects isEqualTo []) exitWith {
-                _projectile setMissileTarget objNull;
+                // the proximity fuze doesn't need the seeker
+                private _fuzeTarget = missileTarget _projectile;
+                if (isNull _fuzeTarget || { (_projectile distance _fuzeTarget) > RADAR_FUZE_HOLD_RANGE }) then {
+                    _projectile setMissileTarget objNull;
+                };
                 _seekerStateParams set [3, _searchPos];
                 _searchPos
             };
@@ -201,6 +208,16 @@ if !(isNull _target) then {
         private _projectedTargetVelocity = _lineOfSight vectorMultiply (_realTargetVelocity vectorDotProduct _lineOfSight);
         private _relativeTargetVelocity = _realTargetVelocity vectorDiff _projectedTargetVelocity;
 
+        // guidance leads the target by its velocity times the time to go, which is long while the missile is still slow:
+        // a descent led below the ground flies the missile into it
+        private _closingSpeed = vectorMagnitude (_relativeTargetVelocity vectorDiff velocity _projectile);
+        if (_closingSpeed > 0) then {
+            private _lowestVerticalSpeed = -(((ASLToAGL _targetAdjustedPos) select 2) max 0) / (((_projectile distance _target) / _closingSpeed) max 0.1);
+            if ((_relativeTargetVelocity select 2) < _lowestVerticalSpeed) then {
+                _relativeTargetVelocity set [2, _lowestVerticalSpeed];
+            };
+        };
+
         // following chaff steers the missile, but isn't a sighting of the target
         private _seduced = (_seekerStateParams select 14) >= 0;
         if (!_seduced) then {
@@ -217,7 +234,9 @@ if !(isNull _target) then {
             _targetData set [4, _acceleration];
         };
     };
-    _projectile setMissileTarget _target;
+    // seduced, the proximity fuze still goes off by the real target
+    private _fuzeTarget = _seekerStateParams select 16;
+    _projectile setMissileTarget ([_target, _fuzeTarget] select (alive _fuzeTarget && { (_projectile distance _fuzeTarget) <= RADAR_FUZE_HOLD_RANGE }));
 };
 
 if (_expectedTargetPos isEqualTo [0, 0, 0]) then {

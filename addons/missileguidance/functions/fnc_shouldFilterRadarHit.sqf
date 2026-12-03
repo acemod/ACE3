@@ -3,7 +3,8 @@
  * Author: tcvm, Snow(Dryden)
  * Whether a Doppler radar loses this target in ground clutter: slower along the line of sight than the Doppler filter,
  * and either the lower half of the beam reaches the ground around it or there is ground close behind it.
- * A running helicopter's rotor still gives a return now and then.
+ * A running helicopter's rotor still gives a return now and then, more often the larger it is to radar
+ * (ace_missileguidance_fnc_getRadarTargetSize).
  * Chaff is checked by ace_missileguidance_fnc_checkChaff. Useful for only Doppler radar types.
  *
  * Arguments:
@@ -64,4 +65,4 @@ if (!_inClutter) exitWith {
 };
 
 // helicopter blades still give a doppler return now and then
-!(_target isKindOf "Helicopter" && {isEngineOn _target} && {random 1 < RADAR_ROTOR_RETURN_CHANCE})
+!(_target isKindOf "Helicopter" && {isEngineOn _target} && {random 1 < RADAR_ROTOR_RETURN_CHANCE * (_target call FUNC(getRadarTargetSize))})

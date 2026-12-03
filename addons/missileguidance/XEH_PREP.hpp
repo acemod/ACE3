@@ -23,6 +23,7 @@ PREP(handleHandoff);
 
 PREP(shouldFilterRadarHit);
 PREP(checkChaff);
+PREP(getRadarTargetSize);
 
 PREP(MCLOS_buttonPressed);
 PREP(MCLOS_mouseInput);
