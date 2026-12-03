@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   lint:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
     - name: Checkout the source code
       uses: actions/checkout@v7
@@ -22,13 +22,12 @@ jobs:
         rustup toolchain update stable --no-self-update
         rustup default stable
         rustup component add clippy rustfmt
-        rustup target add x86_64-pc-windows-msvc
+    - name: Rust Cache
+      uses: Swatinem/rust-cache@v2
     - name: Run rustfmt
       run: cargo fmt -- --check
     - name: Run clippy
-      run: cargo clippy --all -- -Dwarnings
-    - name: Run clippy (Windows targets)
-      run: cargo clippy --all --target x86_64-pc-windows-msvc -- -Dwarnings
+      run: cargo clippy --workspace --all-targets -- -Dwarnings
 
   test:
     runs-on: ubuntu-latest
