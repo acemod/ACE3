@@ -21,7 +21,7 @@ jobs:
       issues: write # tools/deploy.py updates the translation issue
     steps:
     - name: Checkout the source code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Install Python packages
       run: |
         pip3 install wheel
@@ -39,7 +39,7 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     - name: Extract Dependencies
       run: python3 tools/extract_dependencies.py --markdown
@@ -53,7 +53,7 @@ jobs:
         destination: docs/_site/
 
     - name: Upload Artifact
-      uses: actions/upload-artifact@v6
+      uses: actions/upload-artifact@v7
       with:
         name: jekyll-site
         path: docs/_site/
@@ -69,14 +69,14 @@ jobs:
 
     steps:
     - name: Download Artifacts
-      uses: actions/download-artifact@v6
+      uses: actions/download-artifact@v8
       with:
         name: jekyll-site
         path: _site/
 
     - name: Deploy to Netlify
       id: deployment
-      uses: nwtgck/actions-netlify@v2
+      uses: nwtgck/actions-netlify@v4
       with:
         publish-dir: _site/
         production-branch: master
