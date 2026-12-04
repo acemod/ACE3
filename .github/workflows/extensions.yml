@@ -50,11 +50,10 @@ jobs:
     - name: Checkout the source code
       uses: actions/checkout@v7
     - name: Install stable Rust
-      uses: actions-rs/toolchain@v1
-      with:
-        target: "x86_64-pc-windows-msvc"
-        toolchain: stable
-        default: true
+      run: |
+        rustup toolchain update stable --no-self-update
+        rustup default stable
+        rustup target add x86_64-pc-windows-msvc
     - name: Rust Cache
       uses: Swatinem/rust-cache@v2
     - name: Build
