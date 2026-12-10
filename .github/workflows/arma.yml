@@ -24,7 +24,7 @@ jobs:
     - name: Check Strings
       run: python3 tools/check_strings.py
     - name: Check for BOM
-      uses: arma-actions/bom-check@master
+      uses: arma-actions/bom-check@v1
       with:
         path: 'addons'
     - name: Validate function headers

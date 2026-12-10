@@ -16,6 +16,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write # tools/deploy.py updates the translation issue
     steps:
     - name: Checkout the source code
       uses: actions/checkout@v7
@@ -28,7 +31,7 @@ jobs:
     - name: Deploy
       if: github.repository == 'acemod/ACE3' && ! contains(github.event.head_commit.message, '[ci skip]')
       env:
-        GH_TOKEN: ${{ secrets.DOCS_TOKEN }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: python3 tools/deploy.py
 
   build:
