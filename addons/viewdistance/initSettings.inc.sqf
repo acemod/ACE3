@@ -10,7 +10,7 @@ private _category = format ["ACE %1", localize LSTRING(Module_DisplayName)];
 
 [
     QGVAR(showPrompt), "CHECKBOX",
-    ["Show View Distance Prompt", "Enable or disable the view distance notification."],
+    [LSTRING(showPrompt_DisplayName), LSTRING(showPrompt_Description)],
     _category,
     true,
     0
