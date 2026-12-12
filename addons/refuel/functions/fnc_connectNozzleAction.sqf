@@ -137,7 +137,6 @@ private _attachPosModel = _sink worldToModel (ASLToAGL _bestPosASL);
 
         private _canReceive = getNumber ((configOf _sink) >> QGVAR(canReceive)) == 1;
         private _isContainer = (_sink call FUNC(getCapacity)) != REFUEL_DISABLED_FUEL;
-        private _refuelContainer = false;
 
         // Decide if cargo or vehicle will be refueled
         switch (true) do {
@@ -151,9 +150,7 @@ private _attachPosModel = _sink worldToModel (ASLToAGL _bestPosASL);
             };
             case (!_canReceive && _isContainer): {
                 if ([_unit, _nozzle, true] call FUNC(canTurnOn)) then {
-                    [_unit, _nozzle] call FUNC(turnOn);
-
-                    _refuelContainer = true;
+                    [_unit, _nozzle, true] call FUNC(turnOn);
                 } else {
                     [LSTRING(couldNotTurnOn), nil, _unit] call EFUNC(common,displayTextStructured);
                 };
@@ -164,7 +161,7 @@ private _attachPosModel = _sink worldToModel (ASLToAGL _bestPosASL);
         };
 
         // Set up PFH on server
-        [QGVAR(refuel), [_sink, _nozzle, _refuelContainer]] call CBA_fnc_serverEvent;
+        [QGVAR(refuel), [_sink, _nozzle]] call CBA_fnc_serverEvent;
     },
     {},
     localize ([LSTRING(connectAction), LSTRING(connectFuelCanisterAction)] select (_nozzle getVariable [QGVAR(jerryCan), false])),

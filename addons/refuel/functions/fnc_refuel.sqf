@@ -6,7 +6,6 @@
  * Arguments:
  * 0: Vehicle <OBJECT>
  * 1: Nozzle <OBJECT>
- * 2: Refuel container? <BOOL>
  *
  * Return Value:
  * None
@@ -19,7 +18,7 @@
 
 if (!isServer) exitWith {};
 
-params ["_sink", "_nozzle", "_refuelContainer"];
+params ["_sink", "_nozzle"];
 
 private _config = configOf _sink;
 private _rate = if (isNumber (_config >> QGVAR(flowRate))) then {
@@ -43,7 +42,7 @@ _nozzle setVariable [QGVAR(lastTickMissionTime), nil];
 
 [{
     params ["_args", "_pfhID"];
-    _args params ["_source", "_sink", "_nozzle", "_rate", "_maxFuelTank", "_refuelContainer"];
+    _args params ["_source", "_sink", "_nozzle", "_rate", "_maxFuelTank"];
 
     if !(_nozzle getVariable [QGVAR(isConnected), false]) exitWith {
         _pfhID call CBA_fnc_removePerFrameHandler;
@@ -60,6 +59,8 @@ _nozzle setVariable [QGVAR(lastTickMissionTime), nil];
     private _finished = false;
 
     if (_nozzle getVariable [QGVAR(isRefueling), false]) then {
+        private _refuelContainer = _nozzle getVariable [QGVAR(refuelContainer), false];
+
         // Use special cargo refuel rate when refueling containers
         // TODO: Add flow dedicated input/output flow rates for every container and use the lower of the two instead
         if (_refuelContainer) then {_rate = GVAR(cargoRate)};
@@ -145,6 +146,5 @@ _nozzle setVariable [QGVAR(lastTickMissionTime), nil];
     _sink,
     _nozzle,
     _rate,
-    _maxFuelTank,
-    _refuelContainer
+    _maxFuelTank
 ]] call CBA_fnc_addPerFrameHandler;
