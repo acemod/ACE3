@@ -7,17 +7,6 @@
  *
  */
 
-if (!hasInterface) exitWith {};
-
-// Add keybinds
-#include "initKeybinds.inc.sqf"
-
-GVAR(Optics) = ["", "", ""];
-GVAR(Guns) = ["", "", ""];
-GVAR(canAdjustElevation) = [false, false, false];
-GVAR(canAdjustWindage) = [false, false, false];
-GVAR(scopeAdjust) = [[[0,0],0,[0,0],0], [[0,0],0,[0,0],0], [[0,0],0,[0,0],0]];
-
 ["CBA_settingsInitialized", {
     if (!GVAR(enabled)) exitWith {};
 
@@ -27,6 +16,8 @@ GVAR(scopeAdjust) = [[[0,0],0,[0,0],0], [[0,0],0,[0,0],0], [[0,0],0,[0,0],0]];
 
         [QGVAR(zeroReferenceBarometricPressure), _referencePressure, 2, "server"] call CBA_settings_fnc_set;
     };
+
+    if (!hasInterface) exitWith {};
 
     // Check inventory when it changes
     ["loadout", LINKFUNC(inventoryCheck), true] call CBA_fnc_addPlayerEventHandler;
@@ -50,3 +41,14 @@ GVAR(scopeAdjust) = [[[0,0],0,[0,0],0], [[0,0],0,[0,0],0], [[0,0],0,[0,0],0]];
     ["ace_firedPlayer", LINKFUNC(firedEH)] call CBA_fnc_addEventHandler;
     ["ace_firedPlayerNonLocal", LINKFUNC(firedEH)] call CBA_fnc_addEventHandler;
 }] call CBA_fnc_addEventHandler;
+
+if (!hasInterface) exitWith {};
+
+// Add keybinds
+#include "initKeybinds.inc.sqf"
+
+GVAR(Optics) = ["", "", ""];
+GVAR(Guns) = ["", "", ""];
+GVAR(canAdjustElevation) = [false, false, false];
+GVAR(canAdjustWindage) = [false, false, false];
+GVAR(scopeAdjust) = [[[0,0],0,[0,0],0], [[0,0],0,[0,0],0], [[0,0],0,[0,0],0]];
