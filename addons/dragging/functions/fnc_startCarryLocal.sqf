@@ -70,7 +70,7 @@ if (_target isKindOf "CAManBase") then {
     if (currentWeapon _unit != "") then {
         _unit setVariable [QGVAR(previousWeapon), (weaponState _unit) select [0, 3], true];
 
-        _unit action ["SwitchWeapon", _unit, _unit, 299];
+        _unit action ["SwitchWeapon", _unit, _unit, 999];
     };
 
     [_unit, "AmovPercMstpSnonWnonDnon", 0] call EFUNC(common,doAnimation);

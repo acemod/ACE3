@@ -17,4 +17,4 @@
 
 params ["_unit"];
 
-_unit action ["SwitchWeapon", _unit, _unit, 299];
+_unit action ["SwitchWeapon", _unit, _unit, 999];
