@@ -44,7 +44,7 @@ if (!isNil "_weaponSelect") then {
     _caller selectWeapon _weaponSelect;
     _caller setVariable [QGVAR(selectedWeaponOnrepair), nil];
 } else {
-    _caller action ["SwitchWeapon", _caller, _caller, 299];
+    _caller action ["SwitchWeapon", _caller, _caller, [_unit] call EFUNC(common,getWeaponIndexEmpty)];
 };
 
 //Unclaim repair objects:

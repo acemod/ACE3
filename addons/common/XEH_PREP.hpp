@@ -108,6 +108,7 @@ PREP(getVehicleIcon);
 PREP(getVersion);
 PREP(getWeaponAzimuthAndInclination);
 PREP(getWeaponIndex);
+PREP(getWeaponIndexEmpty);
 PREP(getWeaponState);
 PREP(getWeight);
 PREP(getWheelHitPointsWithSelections);
