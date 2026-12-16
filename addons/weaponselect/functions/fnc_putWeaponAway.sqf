@@ -2,6 +2,7 @@
 /*
  * Author: commy2
  * The unit will put its current weapon away.
+ * Deprecated: use ace_common_fnc_putWeaponAway instead.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -14,7 +15,8 @@
  *
  * Public: Yes
  */
+ACE_DEPRECATED(QFUNC(putWeaponAway),"3.x.0",QEFUNC(common,putWeaponAway));
 
 params ["_unit"];
 
-_unit action ["SwitchWeapon", _unit, _unit, [_unit] call EFUNC(common,getWeaponIndexEmpty)];
+[_unit] call EFUNC(common,putWeaponAway)
