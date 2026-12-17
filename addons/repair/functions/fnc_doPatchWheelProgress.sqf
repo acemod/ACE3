@@ -27,12 +27,15 @@ TRACE_3("params",_unit,_vehicle,_hitPoint);
 // get current hitpoint damage
 private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
 
-private _iterationsRemaining = ceil ((_hitPointDamage - GVAR(patchWheelMaximumRepair)) / PATCH_WHEEL_STEP_TIME) - 1;
+// stop if the wheel was damaged beyond patching in the meantime
+if (_hitPointDamage >= 1 || {_hitPointDamage > GVAR(patchWheelDamageThreshold)}) exitWith {false};
+
+private _iterationsRemaining = ceil (_hitPointDamage / PATCH_WHEEL_STEP_TIME) - 1;
 if ((_totalTime - _elapsedTime) > _iterationsRemaining * GVAR(patchWheelTime)) exitWith {true};
 
-_hitPointDamage = (_hitPointDamage - PATCH_WHEEL_STEP_TIME) max GVAR(patchWheelMaximumRepair);
+_hitPointDamage = (_hitPointDamage - PATCH_WHEEL_STEP_TIME) max 0;
 
 // raise event to set the new hitpoint damage
 [QGVAR(setWheelHitPointDamage), [_vehicle, _hitPoint, _hitPointDamage], _vehicle] call CBA_fnc_targetEvent;
 
-(_hitPointDamage > GVAR(patchWheelMaximumRepair))
+(_hitPointDamage > 0)
