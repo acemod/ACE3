@@ -5,9 +5,9 @@
  *
  * Arguments:
  * 0: The unit <OBJECT>
- * 1: Reason for death <STRING>
- * 2: Killer <OBJECT>
- * 3: Instigator <OBJECT>
+ * 1: Reason for death <STRING> (default: "#setDead")
+ * 2: Killer <OBJECT> (default: objNull)
+ * 3: Instigator <OBJECT> (default: objNull)
  *
  * Return Value:
  * None
