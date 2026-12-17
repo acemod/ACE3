@@ -15,16 +15,10 @@
  * Public: No
  */
 
-scopeName "main";
-
 params ["_colorArray"];
 
 if (isNil "_colorArray") exitWith {false};
 if !(_colorArray isEqualType []) exitWith {false};
 if (count _colorArray != 4) exitWith {false};
 
-{
-    if ((!(_x isEqualType 0)) || {_x < 0 || _x > 1}) exitWith {false breakOut "main"};
-} count _colorArray;
-
-true
+(_colorArray findIf {(!(_x isEqualType 0)) || {_x < 0 || _x > 1}}) == -1

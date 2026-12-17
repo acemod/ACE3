@@ -6,7 +6,7 @@
  * Arguments:
  * 0: Unit <OBJECT>
  * 1: Nozzle <OBJECT>
- * 2: Refuel container? <BOOL>
+ * 2: Refuel container? <BOOL> (default: false)
  *
  * Return Value:
  * None
@@ -17,7 +17,7 @@
  * Public: No
  */
 
-params ["_unit", "_nozzle", "_refuelContainer"];
+params ["_unit", "_nozzle", ["_refuelContainer", false]];
 
 _nozzle setVariable [QGVAR(lastTickMissionTime), CBA_missionTime, 2];
 _nozzle setVariable [QGVAR(refuelContainer), _refuelContainer, 2];
