@@ -23,9 +23,11 @@ if (isArray (missionConfigFile >> "showHUD")) exitWith {
     };
 };
 
+private _binocularView = cameraView == "GUNNER" && {binocular ACE_player != ""} && {currentWeapon ACE_player == binocular ACE_player} && {ACE_player call CBA_fnc_canUseWeapon};
+
 ["ui", [
     true,
-    GVAR(soldierVehicleWeaponInfo),
+    GVAR(soldierVehicleWeaponInfo) || _binocularView,
     GVAR(vehicleRadar),
     GVAR(vehicleCompass),
     true,
