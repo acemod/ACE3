@@ -25,7 +25,7 @@ private _aimLinePos = AGLToASL positionCameraToWorld [0, 0, _maxDistance];
 private _LIS = lineIntersectsSurfaces [_camPosition, _aimLinePos];
 
 private _distance = 0;
-if (count _LIS > 0) then {
+if (_LIS isNotEqualTo []) then {
     _distance = _camPosition vectorDistance ((_LIS select 0) select 0);
 } else {
     _distance = _maxDistance;
