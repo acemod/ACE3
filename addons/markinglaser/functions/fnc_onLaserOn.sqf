@@ -4,7 +4,7 @@
  * Starts render PFEH
  *
  * Arguments:
- * 0: Aircraft <OBJECT>
+ * None
  *
  * Return Value:
  * None
