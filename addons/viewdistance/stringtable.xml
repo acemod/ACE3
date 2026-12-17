@@ -476,5 +476,11 @@
             <Hungarian>Videobeállítások</Hungarian>
             <Ukrainian>Налаштування відео</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_ViewDistance_showPrompt_DisplayName">
+            <English>Show View Distance Prompt</English>
+        </Key>
+        <Key ID="STR_ACE_ViewDistance_showPrompt_Description">
+            <English>Enable or disable the view distance notification.</English>
+        </Key>
     </Package>
 </Project>
