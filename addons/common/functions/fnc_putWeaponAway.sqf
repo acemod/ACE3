@@ -20,7 +20,7 @@ params [["_unit", objNull, [objNull]]];
 private _index = 0;
 
 {
-    _index = _index max ((_x select 0) + 1);
+    _index = _index max (_x select 0);
 } forEach (_unit weaponsInfo ["", false]);
 
-_unit action ["SwitchWeapon", _unit, _unit, _index];
+_unit action ["SwitchWeapon", _unit, _unit, _index + 1];
