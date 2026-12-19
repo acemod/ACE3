@@ -218,6 +218,8 @@ class CfgGlasses {
     class G_RegulatorMask_base_F: None {
         ACE_Overlay = "a3\ui_f_enoch\data\objects\data\optics_regulator_ca.paa";
         ACE_OverlayCracked = "";
+        ACE_Resistance = 2;
+        ACE_Protection = 1;
         ACE_Overlay_Angle = 180;
     };
 };
