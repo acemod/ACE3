@@ -34,9 +34,9 @@ if (_uid == "") then {
 if (_duration < 1) then {
     GVAR(temperatureShiftAPIinProgress) set [_uid, _target];
 } else {
-    private _existing = GVAR(temperatureShiftAPIinProgress) get _uid;
-    private _currentShift = if (isNil "_existing") then {
-        0
+    private _existing = GVAR(temperatureShiftAPIinProgress) getOrDefault [_uid, 0];
+    private _currentShift = if (_existing isEqualType 0) then {
+        _existing
     } else {
         _existing params ["_startTime", "_endTime", "_startShift", "_endShift"];
         linearConversion [_startTime, _endTime, CBA_missionTime, _startShift, _endShift, true]
