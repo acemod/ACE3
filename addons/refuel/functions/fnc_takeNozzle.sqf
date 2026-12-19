@@ -104,7 +104,7 @@ params ["_unit", "_object"];
         // Holster weapon
         _unit setVariable [QGVAR(selectedWeaponOnRefuel), currentWeapon _unit];
         _unit call EFUNC(common,fixLoweredRifleAnimation);
-        _unit action ["SwitchWeapon", _unit, _unit, 299];
+        _unit call EFUNC(common,putWeaponAway);
 
         [_unit, "forceWalk", QUOTE(ADDON), true] call EFUNC(common,statusEffect_set);
         [_unit, "blockThrow", QUOTE(ADDON), true] call EFUNC(common,statusEffect_set);

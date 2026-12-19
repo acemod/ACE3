@@ -53,7 +53,7 @@ if (isNull attachedTo _unit) exitWith {
     // Holster weapon if one is being held, then unholster it again
     private _currentWeapon = currentWeapon _unit;
     if (_currentWeapon != "") then {
-        [_unit] call EFUNC(weaponselect,putWeaponAway);
+        [_unit] call EFUNC(common,putWeaponAway);
         [{
             params ["_unit", "_weapon"];
             // Abort if the unit already selected a different weapon

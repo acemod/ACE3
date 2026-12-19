@@ -32,7 +32,7 @@
         _unit setVariable [QGVAR(selectedWeaponOnRearm), (weaponState _unit) select [0, 3]]; \
     }; \
     TRACE_2("REARM_HOLSTER_WEAPON",_unit,currentWeapon _unit); \
-    _unit action ["SwitchWeapon", _unit, _unit, 299];
+    _unit call EFUNC(common,putWeaponAway);
 
 #define REARM_UNHOLSTER_WEAPON \
     private _weaponSelect = _unit getVariable QGVAR(selectedWeaponOnRearm); \
