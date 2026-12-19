@@ -41,7 +41,7 @@ private _oxygenSaturation = (IDEAL_PPO2 min _po2) / IDEAL_PPO2;
 // Check gear for oxygen supply
 [goggles _unit, headgear _unit, vest _unit] findIf {
     _x in GVAR(oxygenSupplyConditionCache) &&
-    {ACE_player call (GVAR(oxygenSupplyConditionCache) get _x)} &&
+    {_unit call (GVAR(oxygenSupplyConditionCache) get _x)} &&
     { // Will only run this if other conditions are met due to lazy eval
         _oxygenSaturation = 1;
         _po2 = IDEAL_PPO2;

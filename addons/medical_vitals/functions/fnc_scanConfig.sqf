@@ -20,4 +20,4 @@ private _filter = toString {getText (_x >> QGVAR(oxygenSupply)) != ""};
         private _condition = compile getText (_x >> QGVAR(oxygenSupply));
         GVAR(oxygenSupplyConditionCache) set [configName _x, _condition];
     } forEach (_filter configClasses _cfgRoot);
-} forEach ["CfgWeapons", "CfgGoggles"];
+} forEach ["CfgWeapons", "CfgGlasses"];
