@@ -15,8 +15,7 @@
  *
  * Public: Yes
  */
-ACE_DEPRECATED(QFUNC(putWeaponAway),"3.x.0",QEFUNC(common,putWeaponAway));
 
 params ["_unit"];
 
-[_unit] call EFUNC(common,putWeaponAway)
+[_unit] call EFUNC(common,putWeaponAway);
