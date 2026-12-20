@@ -23,7 +23,7 @@ if (!isNil QGVAR(temperatureShiftAPIinProgress)) then {
     GVAR(temperatureShiftAPI) = 0;
     {
         GVAR(temperatureShiftAPI) = GVAR(temperatureShiftAPI) + 
-        (if (_y isEqualTo 0) then {
+        (if (_y isEqualType 0) then {
             _y
         } else {
             _y params ["_startTime", "_endTime", "_startShift", "_endShift"];
