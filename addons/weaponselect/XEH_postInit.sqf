@@ -103,7 +103,7 @@ if (!hasInterface) exitWith {};
 
     // Statement
     if ((currentWeapon ACE_player) != "") then {
-        [ACE_player] call FUNC(putWeaponAway);
+        [ACE_player] call EFUNC(common,putWeaponAway);
     } else {
         private _weapon = switch (true) do {
             case ((primaryWeapon ACE_player) != ""): {primaryWeapon ACE_player};

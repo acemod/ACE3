@@ -2,6 +2,7 @@
 /*
  * Author: commy2
  * The unit will put its current weapon away.
+ * Deprecated: use ace_common_fnc_putWeaponAway instead.
  *
  * Arguments:
  * 0: Unit <OBJECT>
@@ -17,4 +18,4 @@
 
 params ["_unit"];
 
-_unit action ["SwitchWeapon", _unit, _unit, 299];
+[_unit] call EFUNC(common,putWeaponAway);

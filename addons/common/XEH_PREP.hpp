@@ -154,6 +154,7 @@ PREP(player);
 PREP(playerSide);
 PREP(positionToASL);
 PREP(progressBar);
+PREP(putWeaponAway);
 PREP(readSettingFromModule);
 PREP(registerItemReplacement);
 PREP(removeCanInteractWithCondition);

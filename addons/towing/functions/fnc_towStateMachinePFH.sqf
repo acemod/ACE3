@@ -25,7 +25,7 @@ GVAR(isSwimming) = _unit call EFUNC(common,isSwimming);
 if (_wasSwimming && {!GVAR(isSwimming)}) exitWith {GVAR(putWeaponAwayNextFrame) = true;};
 // move weapon to back in next frame
 if (GVAR(putWeaponAwayNextFrame)) then {
-    if (currentWeapon _unit isNotEqualTo "") then {[_unit] call EFUNC(weaponselect,putWeaponAway)};
+    if (currentWeapon _unit isNotEqualTo "") then {[_unit] call EFUNC(common,putWeaponAway);};
     GVAR(putWeaponAwayNextFrame) = false;
 };
 
