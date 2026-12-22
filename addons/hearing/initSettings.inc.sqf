@@ -12,6 +12,17 @@ private _category = format ["ACE %1", LLSTRING(Module_DisplayName)];
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(alwaysAllowEarplugs),
+    "CHECKBOX",
+    [LSTRING(alwaysAllowEarplugs_DisplayName), LSTRING(alwaysAllowEarplugs_Description)],
+    _category,
+    false,
+    1,
+    {[QGVAR(alwaysAllowEarplugs), _this] call EFUNC(common,cbaSettings_settingChanged)},
+    true // Needs mission restart
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(explosionDeafnessCoefficient),
     "SLIDER",
     [LSTRING(explosionDeafnessCoefficient_DisplayName), LSTRING(explosionDeafnessCoefficient_Description)],
@@ -26,6 +37,15 @@ private _category = format ["ACE %1", LLSTRING(Module_DisplayName)];
     [LSTRING(earplugsVolume_DisplayName), LSTRING(earplugsVolume_Description)],
     _category,
     [0, 1, 0.5, 1],
+    1
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(voiceAttenuation),
+    "SLIDER",
+    [LSTRING(voiceAttenuation_DisplayName), LSTRING(voiceAttenuation_Description)],
+    _category,
+    [0, 1, 1, 0, true],
     1
 ] call CBA_fnc_addSetting;
 

@@ -345,6 +345,14 @@
             <Chinesesimp>戴上/摘下耳塞</Chinesesimp>
             <Ukrainian>Вставити/вийняти беруші</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Hearing_alwaysAllowEarplugs_Description">
+            <English>Allows earplugs to be used to lower the game volume even if combat deafness is disabled.</English>
+            <German>Ohrenstöpsel können auch bei deaktivierter Taubheit im Gefecht verwendet werden, um die Spiellautstärke zu senken.</German>
+        </Key>
+        <Key ID="STR_ACE_Hearing_alwaysAllowEarplugs_DisplayName">
+            <English>Allow Earplugs without Combat Deafness</English>
+            <German>Ohrenstöpsel ohne Taubheit im Gefecht erlauben</German>
+        </Key>
         <Key ID="STR_ACE_Hearing_autoAddEarplugsToUnits_Description">
             <English>Add the `ACE_EarPlugs` item to all units that have loud weapons. Can disable if using custom loadouts.</English>
             <Czech>Přidat `ACE_EarPlugs` všem jednotkám které mají zbraň. Můžete vypnout, pokud používáte vlastní výbavu.</Czech>
@@ -553,6 +561,14 @@
             <Chinese>昏迷時音量</Chinese>
             <Chinesesimp>无意识时音量</Chinesesimp>
             <Ukrainian>Гучність без свідомості</Ukrainian>
+        </Key>
+        <Key ID="STR_ACE_Hearing_voiceAttenuation_Description">
+            <English>How much earplugs and other hearing protection lower the volume of ACRE2 and TFAR (radio and direct speech). 100%: same as the game volume, 0%: not at all.</English>
+            <German>Wie stark Ohrenstöpsel und anderer Gehörschutz die Lautstärke von ACRE2 und TFAR senken (Funk und direkte Sprache). 100%: wie die Spiellautstärke, 0%: gar nicht.</German>
+        </Key>
+        <Key ID="STR_ACE_Hearing_voiceAttenuation_DisplayName">
+            <English>Hearing Protection ACRE2/TFAR Attenuation</English>
+            <German>Dämpfung von ACRE2/TFAR durch Gehörschutz</German>
         </Key>
     </Package>
 </Project>
