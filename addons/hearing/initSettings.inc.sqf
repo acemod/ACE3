@@ -15,7 +15,7 @@ private _category = format ["ACE %1", LLSTRING(Module_DisplayName)];
     "CHECKBOX",
     [LSTRING(alwaysAllowEarplugs_DisplayName), LSTRING(alwaysAllowEarplugs_Description)],
     _category,
-    false,
+    true,
     1,
     {call FUNC(applySettings)}
 ] call CBA_fnc_addSetting;
