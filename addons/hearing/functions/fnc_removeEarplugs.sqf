@@ -16,8 +16,6 @@
  * Public: No
  */
 
-if (!EARPLUGS_ENABLED) exitWith {};
-
 params ["_unit", ["_displayHint", false]];
 
 // Inventory full

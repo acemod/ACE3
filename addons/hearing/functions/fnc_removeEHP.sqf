@@ -16,8 +16,6 @@
  * Public: No
  */
 
-if (!GVAR(enableCombatDeafness)) exitWith {};
-
 params ["_unit", ["_displayHint", false]];
 
 // Inventory full

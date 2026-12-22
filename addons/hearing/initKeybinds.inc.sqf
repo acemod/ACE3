@@ -8,7 +8,7 @@
         true // return
     };
 
-    if (EARPLUGS_ENABLED && {ACE_player getVariable ["ACE_hasEarPlugsIn", false]}) exitWith {
+    if (ACE_player getVariable ["ACE_hasEarPlugsIn", false]) exitWith {
         [ACE_player, true] call FUNC(removeEarPlugs);
 
         true // return
@@ -27,7 +27,7 @@
         true // return
     };
 
-    if (GVAR(enableCombatDeafness) && {ACE_player getVariable ["ACE_hasEHP", false]}) exitWith {
+    if (ACE_player getVariable ["ACE_hasEHP", false]) exitWith {
         [ACE_player, true] call FUNC(removeEHP);
 
         true // return

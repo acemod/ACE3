@@ -17,6 +17,7 @@ version:
 
 ### 1.1 Hearing damage simulation
 Introduces hearing damage caused by nearby explosions and large-caliber weapons.
+Combat deafness can be enabled and disabled mid-mission. When it gets enabled, units receive earplugs according to `Add earplugs to units`.
 
 ### 1.2 Earplugs
 Adds earplugs to mitigate that effect. Soldiers with high caliber weapons or missile launchers will be automatically equipped with those, but remember to put them in.

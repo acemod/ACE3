@@ -7,8 +7,7 @@ private _category = format ["ACE %1", LLSTRING(Module_DisplayName)];
     _category,
     true,
     1,
-    {[QGVAR(enableCombatDeafness), _this] call EFUNC(common,cbaSettings_settingChanged)},
-    true // Needs mission restart
+    {call FUNC(applySettings)}
 ] call CBA_fnc_addSetting;
 
 [
@@ -18,8 +17,7 @@ private _category = format ["ACE %1", LLSTRING(Module_DisplayName)];
     _category,
     false,
     1,
-    {[QGVAR(alwaysAllowEarplugs), _this] call EFUNC(common,cbaSettings_settingChanged)},
-    true // Needs mission restart
+    {call FUNC(applySettings)}
 ] call CBA_fnc_addSetting;
 
 [
