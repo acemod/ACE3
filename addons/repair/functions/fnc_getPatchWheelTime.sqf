@@ -20,6 +20,6 @@
 params ["_unit", "_vehicle", "_hitPoint"];
 
 // get current hitpoint damage
-private _hitPointDamage = (_vehicle getHitPointDamage _hitPoint) - GVAR(patchWheelMaximumRepair);
+private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
 
 ceil (_hitPointDamage / PATCH_WHEEL_STEP_TIME) * GVAR(patchWheelTime)
