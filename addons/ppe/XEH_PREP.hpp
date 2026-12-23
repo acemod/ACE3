@@ -1,0 +1,9 @@
+PREP(getExposedZones);
+PREP(getItemLevels);
+PREP(getItemProtection);
+PREP(getProtection);
+PREP(handleRespawn);
+PREP(parseCustomItems);
+PREP(setLimit);
+PREP(statTextStatement);
+PREP(updatePlayerProtection);
