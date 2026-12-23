@@ -192,6 +192,6 @@ private _catFullRepair = [_category, LLSTRING(fullRepair)];
     "SLIDER",
     [LSTRING(patchWheelDamageThreshold_DisplayName), LSTRING(patchWheelDamageThreshold_Description)],
     _category,
-    [0, 1, 0.3, 1, true],
+    [0, 1, 0.5, 1, true],
     true
 ] call CBA_fnc_addSetting;
