@@ -39,3 +39,8 @@ enabled = false
 
 [sqf.not_private]
 enabled = true
+
+[sqf.invalid_args]
+options.check_function_calls = ["ace", "acre"]
+# invalids in BIS_* and CBA_fnc_notify
+options.header_regex = "ace"

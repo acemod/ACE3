@@ -17,7 +17,6 @@
 
 [] call FUNC(parse_input);
 
-private _bulletMass = GVAR(workingMemory) select 12;
 private _boreHeight = GVAR(workingMemory) select 5;
 private _airFriction = GVAR(workingMemory) select 4;
 private _muzzleVelocity = GVAR(workingMemory) select 1;

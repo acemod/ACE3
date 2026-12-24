@@ -66,7 +66,7 @@ _ctrlMenuText ctrlCommit 0;
 
 
 // Add screen reticle
-private _ctrl = _display ctrlCreate ["RscPicture", IDC_SCREEN_RETICLE, _ctrlScreenGroup];
+_display ctrlCreate ["RscPicture", IDC_SCREEN_RETICLE, _ctrlScreenGroup];
 
 
 // Add dummy idcs for dist/angle from engine

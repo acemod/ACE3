@@ -32,4 +32,4 @@ if (missionNamespace getVariable [QEGVAR(advanced_ballistics,enabled), false]) t
     _solutionInput set [14, _c1];
 };
 
-private _result = _solutionInput call FUNC(calculate_solution);
+_solutionInput call FUNC(calculate_solution);
