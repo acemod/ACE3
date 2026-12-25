@@ -1,3 +1,4 @@
+PREP(breathEffectPFH);
 PREP(calculateAirDensity);
 PREP(calculateBarometricPressure);
 PREP(calculateDensityAltitude);
@@ -10,6 +11,7 @@ PREP(calculateTemperatureAtHeight);
 PREP(calculateWetBulb);
 PREP(calculateWindChill);
 PREP(calculateWindSpeed);
+PREP(createBreath);
 PREP(displayAirTemp);
 PREP(displayWindInfo);
 PREP(getApproximateAirTemp);

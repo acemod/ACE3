@@ -90,6 +90,22 @@
             <Hungarian>Széladatok mutatása (pecek)</Hungarian>
             <Ukrainian>Показати інформацію про вітер (перем.)</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Weather_breathEffectDistance_Description">
+            <English>Maximum distance in meters at which the breath of units is shown.</English>
+            <German>Maximale Entfernung in Metern, bis zu der der Atem von Einheiten angezeigt wird.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectDistance_DisplayName">
+            <English>Visible Breath Distance</English>
+            <German>Sichtweite des Atems</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffect_Description">
+            <English>Shows the breath of nearby units as a cloud in cold weather. Humid air makes breath visible at higher temperatures.</English>
+            <German>Zeigt bei Kälte den Atem naher Einheiten als Dunstwolke. Bei feuchter Luft ist der Atem schon bei höheren Temperaturen sichtbar.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffect_DisplayName">
+            <English>Visible Breath</English>
+            <German>Sichtbarer Atem</German>
+        </Key>
         <Key ID="STR_ACE_Weather_enabled_Description">
             <English>Expands the existing weather by temperature, humidity and air pressure.</English>
             <Czech>Rozšiřuje stávající počasí o teplotu, vlhkost a tlak vzduchu.</Czech>
