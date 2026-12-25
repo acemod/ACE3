@@ -2,7 +2,7 @@ class CfgAmmo {
     // GVAR(defuseTime) is the defuse time (default of 5 in ace_explosives_fnc_startDefuse)
     // GVAR(size) = 0; is small size
     // GVAR(size) = 1; is large size
-    // GVAR(timerScreen) is where the screen with a timer's countdown is put: {position, vectorDir, vectorUp, scale}
+    // GVAR(timerScreen) is where the screen with a timer's countdown is put: {position, vectorDir, vectorUp, scale, class of the screen}
     // It has to fit the model, so only classes with the same model as the class that defines it make use of it
     class ClaymoreDirectionalMine_Remote_Ammo;
     class ACE_ClaymoreDirectionalMine_Remote_Ammo: ClaymoreDirectionalMine_Remote_Ammo { // Wrapper class to avoid unintentional changes to third-party mods. Ref #10105
@@ -116,7 +116,7 @@ class CfgAmmo {
     };
 
     class SatchelCharge_Remote_Ammo: PipeBombBase {
-        GVAR(timerScreen)[] = {{0.116, 0.0955, 0.0582}, {0, 1, 0}, {1, 0, 0}}; // Window of its firing device
+        GVAR(timerScreen)[] = {{0.116, 0.0955, 0.0582}, {0, 1, 0}, {1, 0, 0}, 1, "ACE_Explosives_TimerScreen_Satchel"}; // Window of its firing device
         GVAR(magazine) = "SatchelCharge_Remote_Mag";
         GVAR(size) = 0;
         GVAR(defuseObjectPosition)[] = {0.1, 0.1, 0.05};

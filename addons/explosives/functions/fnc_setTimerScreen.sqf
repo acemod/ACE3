@@ -47,7 +47,7 @@ private _definedIn = (configHierarchy _entry) select -2;
 
 if (getText (_definedIn >> "model") != getText (_config >> "model")) exitWith {};
 
-(getArray _entry) params [["_position", [], [[]]], ["_vectorDir", [0, 1, 0], [[]], 3], ["_vectorUp", [0, 0, 1], [[]], 3], ["_scale", 1, [0]]];
+(getArray _entry) params [["_position", [], [[]]], ["_vectorDir", [0, 1, 0], [[]], 3], ["_vectorUp", [0, 0, 1], [[]], 3], ["_scale", 1, [0]], ["_class", "ACE_Explosives_TimerScreen", [""]]];
 
 if (count _position != 3) exitWith {};
 
@@ -60,8 +60,20 @@ private _uiName = if (GVAR(timerScreensUnused) isEqualTo []) then {
 };
 
 // Put in place by the PFH, as explosives are still turned after their timer was started
-private _object = createSimpleObject ["ACE_Explosives_TimerScreen", [0, 0, 0], true];
+private _object = createSimpleObject [_class, [0, 0, 0], true];
 _object setObjectTexture [0, format ['#(rgb,256,128,1)ui("%1","%2")', QGVAR(timerScreenUI), _uiName]];
+
+// All selections after the screen are variants, show only one of them. It has to be the same one for all players
+private _screenConfig = configFile >> "CfgVehicles" >> _class;
+private _variants = count getArray (_screenConfig >> "hiddenSelections") - 1;
+
+if (_variants > 0) then {
+    private _variant = 1 + (parseNumber ((netId _explosive splitString ":") param [1, "0"])) % _variants;
+
+    for "_i" from 1 to _variants do {
+        _object setObjectTexture [_i, ["", getText (_screenConfig >> QGVAR(variantTexture))] select (_i == _variant)];
+    };
+};
 
 GVAR(timerScreens) pushBack [_explosive, _endTime, _object, _uiName, [_position, vectorNormalized _vectorDir, vectorNormalized _vectorUp, _scale], []];
 
