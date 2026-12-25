@@ -24,7 +24,7 @@ private _isFirstPerson = _unit == ACE_player && {cameraView == "INTERNAL"};
 
 // Start further away and more transparent in first person, so that the view isn't obstructed
 private _offset = [0.06, 0.25] select _isFirstPerson;
-private _alpha = ([0.09, 0.03] select _isFirstPerson) * _intensity;
+private _alpha = ([0.09, 0.015] select _isFirstPerson) * _intensity;
 
 private _position = ASLToAGL (eyePos _unit vectorAdd (_direction vectorMultiply _offset) vectorAdd [0, 0, -0.08]);
 private _velocity = velocity _unit vectorMultiply 0.8; // Moving units slowly overtake their breath
