@@ -24,7 +24,7 @@ TRACE_3("params",_unit,_weapon,_heatIncrement);
 // each weapon has it's own variable. Can't store the temperature in the weapon since they are not objects unfortunately.
 private _tempVarName = format [QGVAR(%1_temp), _weapon];
 private _timeVarName = format [QGVAR(%1_time), _weapon];
-private _temperature = _unit getVariable [_tempVarName, 0];
+private _temperature = [_unit, _weapon] call FUNC(getWeaponTemperature);
 private _lastTime = _unit getVariable [_timeVarName, 0];
 
 // keep track of weapons that have heat, so they can be set to ambient temperaure on killed/respawn

@@ -23,5 +23,5 @@ GVAR(enabled)
 && {["acex_field_rations"] call EFUNC(common,isModLoaded)}
 && {!(_unit getVariable [QEGVAR(captives,isSurrendering), false])} // interaction point will overlap with ace_captives
 && {!(_unit getVariable [QEGVAR(captives,isHandcuffed), false])}
-&& {[_unit, currentWeapon _unit] call FUNC(getWeaponTemperature) > call FUNC(getAmbientTemperature)}
+&& {[_unit, currentWeapon _unit] call FUNC(getWeaponTemperature) > (call FUNC(getAmbientTemperature)) + AMBIENT_TOLERANCE}
 && {((_player call EFUNC(common,uniqueItems)) findIf {getNumber (configFile >> "CfgWeapons" >> _x >> QEXGVAR(field_rations,thirstQuenched)) > 0}) != -1}
