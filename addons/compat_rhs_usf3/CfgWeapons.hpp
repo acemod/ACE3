@@ -270,6 +270,13 @@ class CfgWeapons {
     class rhsusf_hgu56p_visor_saf: rhsusf_hgu56p_saf {
         ACE_Protection = 1;
     };
+    class rhsusf_hgu56p_tan;
+    class rhsusf_hgu56p_visor_tan: rhsusf_hgu56p_tan {
+        ACE_Protection = 1;
+    };
+    class rhsusf_hgu56p_visor_mask_tan: rhsusf_hgu56p_tan {
+        ACE_Protection = 1;
+    };
     class rhsusf_hgu56p_usa;
     class rhsusf_hgu56p_visor_usa: rhsusf_hgu56p_usa {
         ACE_Protection = 1;
