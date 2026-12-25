@@ -22,6 +22,7 @@ PREP(getPlacedExplosives);
 PREP(getSpeedDialExplosive);
 PREP(getTimerClockRange);
 PREP(handleScrollWheel);
+PREP(hasClock);
 PREP(hasExplosives);
 PREP(hasPlacedExplosives);
 PREP(interactEH);

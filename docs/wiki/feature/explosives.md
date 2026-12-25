@@ -43,8 +43,8 @@ APERS/VS-50 `(Toe-Popper)` variant will only do damage to a unit's legs (if ace 
 ### 2.3 Using the timer
 - Choose `Timer` as the arming method.
 - Set the time until detonation with the slider or the scroll wheel (hold <kbd>Ctrl</kbd> for bigger steps).
-- Use `Set Time of Day` to choose the time of day at which the explosive detonates instead, e.g. 10:30. The available times depend on the minimum and maximum time in the settings.
-- The dialog shows the current in-game time and when the explosive is going to detonate.
+- Use `Set Time of Day` to choose the time of day at which the explosive detonates instead, e.g. 10:30. This needs a watch in the watch slot, or a DAGR, MicroDAGR or Kestrel 4500. The available times depend on the minimum and maximum time in the settings.
+- With one of these items, the dialog also shows the current in-game time and when the explosive is going to detonate.
 - A timer set to a time of day follows the in-game clock, also if time is accelerated, skipped or set to another day. The countdown always shows the real time left and corrects itself.
 - Supported explosives show the time left on a small screen, on their firing device if they have one. From 100 minutes on it shows hours and minutes instead of minutes and seconds. The setting `Show Countdown on Explosives` turns the screens off.
 

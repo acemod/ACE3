@@ -1098,6 +1098,10 @@
             <Chinesesimp>最短时间</Chinesesimp>
             <Ukrainian>Мін. час</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Explosives_TimerNoClock">
+            <English>No watch, countdown only</English>
+            <German>Keine Uhr, nur Countdown</German>
+        </Key>
         <Key ID="STR_ACE_Explosives_TimerUseClock">
             <English>Set Time of Day</English>
             <German>Uhrzeit einstellen</German>

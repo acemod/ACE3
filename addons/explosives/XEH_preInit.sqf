@@ -12,6 +12,7 @@ PREP_RECOMPILE_END;
 
 GVAR(defusalKits) = keys (uiNamespace getVariable QGVAR(defusalKits));
 GVAR(detonators) = keys (uiNamespace getVariable QGVAR(detonators));
+GVAR(clocks) = keys (uiNamespace getVariable QGVAR(clocks));
 
 GVAR(activeTrigger) = "";
 

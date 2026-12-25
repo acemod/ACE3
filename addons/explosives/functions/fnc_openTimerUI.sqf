@@ -126,10 +126,12 @@ _display displayAddEventHandler ["MouseZChanged", {
 
     private _slider = _display displayCtrl IDC_TIMER_SLIDER;
     private _modeButton = _display displayCtrl IDC_TIMER_MODE;
-    private _hasClockTime = _min <= _max;
 
-    // Time limits can be too short to contain a full minute
-    if (_display getVariable QGVAR(clockMode) && {!_hasClockTime}) then {
+    // A time of day can only be set by units that can read the time. Time limits can also be too short to contain a full minute
+    private _hasClock = ACE_player call FUNC(hasClock);
+    private _canUseClock = _hasClock && {_min <= _max};
+
+    if (_display getVariable QGVAR(clockMode) && {!_canUseClock}) then {
         private _timeLeft = round ((sliderPosition _slider - _now) * 60 / timeMultiplier);
 
         _display setVariable [QGVAR(clockMode), false];
@@ -138,7 +140,7 @@ _display displayAddEventHandler ["MouseZChanged", {
         _modeButton ctrlSetText LLSTRING(TimerUseClock);
     };
 
-    _modeButton ctrlEnable _hasClockTime;
+    _modeButton ctrlEnable _canUseClock;
 
     private _info = if (_display getVariable QGVAR(clockMode)) then {
         // Possible times move on with the clock
@@ -159,11 +161,20 @@ _display displayAddEventHandler ["MouseZChanged", {
         private _time = floor sliderPosition _slider;
         [_display, floor (_time / 60), _time % 60] call FUNC(setTimerDigits);
 
+        if (!_hasClock) exitWith {""};
+
         format [LLSTRING(TimerDetonatesAt), [(dayTime + _time * timeMultiplier / 3600) % 24, "HH:MM:SS"] call BIS_fnc_timeToString]
     };
 
     (_display displayCtrl IDC_TIMER_INFO) ctrlSetText _info;
-    (_display displayCtrl IDC_TIMER_NOW) ctrlSetText format [LLSTRING(TimerCurrentTime), [dayTime, "HH:MM:SS"] call BIS_fnc_timeToString];
+
+    private _currentTime = if (_hasClock) then {
+        format [LLSTRING(TimerCurrentTime), [dayTime, "HH:MM:SS"] call BIS_fnc_timeToString]
+    } else {
+        LLSTRING(TimerNoClock)
+    };
+
+    (_display displayCtrl IDC_TIMER_NOW) ctrlSetText _currentTime;
 }, 0.1, _display] call CBA_fnc_addPerFrameHandler;
 
 true // return

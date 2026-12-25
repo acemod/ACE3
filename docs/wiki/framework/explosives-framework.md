@@ -123,6 +123,19 @@ class CfgWeapons {
 };
 ```
 
+### 3.1 Items that show the time
+
+Timers can only be set to a time of day by units that can read the time. Watches (items that inherit from `ItemWatch`) count when they are in the watch slot. Other items count when they are carried and have this entry:
+
+```cpp
+class CfgWeapons {
+    class ACE_ItemCore;
+    class banana_gps: ACE_ItemCore {
+        ace_explosives_showsTime = 1;  // Item shows the time of day (default: 0)
+    };
+};
+```
+
 
 ## 4. Trigger list
 
