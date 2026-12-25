@@ -27,7 +27,7 @@ private _temperature = ((AGLToASL _cameraPosition) select 2) call FUNC(calculate
 if (_temperature >= _maxTemperature) exitWith {};
 
 // Colder air results in denser breath
-private _intensity = linearConversion [_maxTemperature, BREATH_TEMP_MAX_EFFECT, _temperature, 0.25, 1, true];
+private _intensity = linearConversion [_maxTemperature, BREATH_TEMP_MAX_EFFECT, _temperature, 0.1, 1, true];
 
 // Does not return dead units or units inside vehicles
 private _units = _cameraPosition nearEntities ["CAManBase", GVAR(breathEffectDistance)];
