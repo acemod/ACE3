@@ -27,7 +27,7 @@ class CfgGlasses {
         GVAR(airways) = 1;
         GVAR(head) = 1;
     };
-    class G_Bandanna_blk: None {
-        GVAR(airways) = 1;
+    class G_Bandanna_blk: G_Balaclava_blk {
+        GVAR(head) = 0;
     };
 };
