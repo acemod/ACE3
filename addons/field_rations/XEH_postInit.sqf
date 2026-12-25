@@ -114,8 +114,16 @@ if !(hasInterface) exitWith {};
     };
 
     if (["ace_weather"] call EFUNC(common,isModLoaded)) then {
+        // Heat increases thirst (quadratic, capped): 25->0, 30->0.06, 35->0.24, 40->0.54, 45->0.96, 50->1.5
         [0, {
-            linearConversion [40, 60, missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25], 0, 1.5, true];
+            if (!GVAR(heatIncreasesThirst)) exitWith {0};
+            1.5 * (linearConversion [25, 50, missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25], 0, 1, true]) ^ 2
+        }] call FUNC(addStatusModifier);
+
+        // Cold increases hunger (quadratic, capped): 10->0, 0->0.11, -10->0.44, -20->1
+        [1, {
+            if (!GVAR(coldIncreasesHunger)) exitWith {0};
+            (linearConversion [10, -20, missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25], 0, 1, true]) ^ 2
         }] call FUNC(addStatusModifier);
     };
 
