@@ -46,7 +46,7 @@ APERS/VS-50 `(Toe-Popper)` variant will only do damage to a unit's legs (if ace 
 - Use `Set Time of Day` to choose the time of day at which the explosive detonates instead, e.g. 10:30. The available times depend on the minimum and maximum time in the settings.
 - The dialog shows the current in-game time and when the explosive is going to detonate.
 - A timer set to a time of day follows the in-game clock, also if time is accelerated, skipped or set to another day. The countdown always shows the real time left and corrects itself.
-- Supported explosives show the time left on a small screen, on their firing device if they have one. From 100 minutes on it shows hours and minutes, marked with `HRS` and `MIN`. The setting `Show Countdown on Explosives` turns the screens off.
+- Supported explosives show the time left on a small screen, on their firing device if they have one. From 100 minutes on it shows hours and minutes instead of minutes and seconds. The setting `Show Countdown on Explosives` turns the screens off.
 
 ### 2.4 Defusing explosives
 - A `Defusal Kit` is required.

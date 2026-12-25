@@ -169,24 +169,5 @@ class GVAR(timerScreenUI) {
             idc = IDC_TIMER_DIGIT_4;
             x = 0.668;
         };
-        // Only shown if the digits are hours and minutes
-        class UnitLeft: RscText {
-            idc = IDC_TIMER_UNIT_LEFT;
-            style = 2; // ST_CENTER
-            text = "HRS";
-            x = 0;
-            y = 0.82;
-            w = 0.5;
-            h = 0.18;
-            sizeEx = 0.17;
-            shadow = 0;
-            colorText[] = {1, 0.05, 0.05, 1};
-            show = 0;
-        };
-        class UnitRight: UnitLeft {
-            idc = IDC_TIMER_UNIT_RIGHT;
-            text = "MIN";
-            x = 0.5;
-        };
     };
 };

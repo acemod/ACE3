@@ -80,7 +80,6 @@ class CfgAmmo {
         GVAR(explodeOnDefuseChance) = 1;
         GVAR(magazine) = "SLAMDirectionalMine_Wire_Mag";
         GVAR(size) = 0;
-        GVAR(timerScreen)[] = {{0, 0.0105, 0.07}, {0, 0, 1}, {0, -1, 0}, 1.5};
     };
     class ACE_SLAMDirectionalMine_Command_Ammo: SLAMDirectionalMine_Wire_Ammo {
         mineTrigger = "RemoteTrigger";
@@ -195,7 +194,7 @@ class CfgAmmo {
 
     // Orange DLC
     class APERSMineDispenser_Ammo: PipeBombBase {
-        GVAR(timerScreen)[] = {{0, -0.05, 0.1039}, {0, 0.813, 0.582}, {0, -0.582, 0.813}, 1.5};
+        GVAR(timerScreen)[] = {{-0.0383, -0.0733, 0.0817}, {0, 0.624, 0.781}, {0, -0.781, 0.624}, 0.85}; // Above the time buttons of its control panel
         GVAR(magazine) = "APERSMineDispenser_Mag";
         GVAR(size) = 0;
         GVAR(defuseObjectPosition)[] = {0.0, -0.05, 0.15};

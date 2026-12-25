@@ -51,17 +51,19 @@ if (getText (_definedIn >> "model") != getText (_config >> "model")) exitWith {}
 
 if (count _position != 3) exitWith {};
 
-GVAR(timerScreenCount) = GVAR(timerScreenCount) + 1;
+// Displays of removed screens stay loaded, so use them again
+private _uiName = if (GVAR(timerScreensUnused) isEqualTo []) then {
+    GVAR(timerScreenCount) = GVAR(timerScreenCount) + 1;
+    format [QGVAR(timerScreen_%1), GVAR(timerScreenCount)]
+} else {
+    GVAR(timerScreensUnused) deleteAt 0
+};
 
-private _uiName = format [QGVAR(timerScreen_%1), GVAR(timerScreenCount)];
-private _object = createSimpleObject ["ACE_Explosives_TimerScreen", getPosASL _explosive, true];
-
-_object attachTo [_explosive, _position];
-_object setVectorDirAndUp [vectorNormalized _vectorDir, vectorNormalized _vectorUp];
-_object setObjectScale _scale; // Has to be set last, changing the direction resets it
+// Put in place by the PFH, as explosives are still turned after their timer was started
+private _object = createSimpleObject ["ACE_Explosives_TimerScreen", [0, 0, 0], true];
 _object setObjectTexture [0, format ['#(rgb,256,128,1)ui("%1","%2")', QGVAR(timerScreenUI), _uiName]];
 
-GVAR(timerScreens) pushBack [_explosive, _endTime, _object, _uiName];
+GVAR(timerScreens) pushBack [_explosive, _endTime, _object, _uiName, [_position, vectorNormalized _vectorDir, vectorNormalized _vectorUp, _scale], []];
 
 if (count GVAR(timerScreens) == 1) then {
     [LINKFUNC(updateTimerScreens), 0.25] call CBA_fnc_addPerFrameHandler;

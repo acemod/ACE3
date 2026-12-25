@@ -31,6 +31,7 @@ PREP(onIncapacitated);
 PREP(onInventoryChanged);
 PREP(openTimerUI);
 PREP(placeExplosive);
+PREP(placeTimerScreen);
 PREP(removeFromSpeedDial);
 PREP(replaceEODUnitItems);
 PREP(scriptedExplosive);
