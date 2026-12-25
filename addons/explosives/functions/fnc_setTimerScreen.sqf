@@ -63,16 +63,17 @@ private _uiName = if (GVAR(timerScreensUnused) isEqualTo []) then {
 private _object = createSimpleObject [_class, [0, 0, 0], true];
 _object setObjectTexture [0, format ['#(rgb,256,128,1)ui("%1","%2")', QGVAR(timerScreenUI), _uiName]];
 
-// All selections after the screen are variants, show only one of them. It has to be the same one for all players
-private _screenConfig = configFile >> "CfgVehicles" >> _class;
-private _variants = count getArray (_screenConfig >> "hiddenSelections") - 1;
+// Show only one variant of the screen's model. It has to be the same one for all players, so it depends on the net ID
+private _variants = getArray (configFile >> "CfgVehicles" >> _class >> QGVAR(variants));
 
-if (_variants > 0) then {
-    private _variant = 1 + (parseNumber ((netId _explosive splitString ":") param [1, "0"])) % _variants;
+if (_variants isNotEqualTo []) then {
+    // Net IDs of explosives often have the same distance to each other, the golden ratio spreads them evenly
+    private _id = parseNumber ((netId _explosive splitString ":") param [1, "0"]);
+    private _shown = floor (((_id % 1000) * 0.618034 % 1) * count _variants);
 
-    for "_i" from 1 to _variants do {
-        _object setObjectTexture [_i, ["", getText (_screenConfig >> QGVAR(variantTexture))] select (_i == _variant)];
-    };
+    {
+        _object hideSelection [_x, _forEachIndex != _shown];
+    } forEach _variants;
 };
 
 GVAR(timerScreens) pushBack [_explosive, _endTime, _object, _uiName, [_position, vectorNormalized _vectorDir, vectorNormalized _vectorUp, _scale], []];
