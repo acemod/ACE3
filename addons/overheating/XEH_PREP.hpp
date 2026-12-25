@@ -12,6 +12,7 @@ PREP(coolWeaponWithItem);
 PREP(coolWeaponWithWaterSource);
 PREP(displayTemperature);
 PREP(firedEH);
+PREP(getAmbientTemperature);
 PREP(getAmmoTemperature);
 PREP(getBarrelMass);
 PREP(getConsumableChildren);
