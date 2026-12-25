@@ -25,7 +25,8 @@ private _barometricPressure = _playerAltitude call EFUNC(weather,calculateBarome
 private _altitude = EGVAR(common,mapAltitude) + _playerAltitude;
 private _airDensity = [_temperature, _barometricPressure, _humidity] call EFUNC(weather,calculateAirDensity);
 private _densityAltitude = _airDensity call EFUNC(weather,calculateDensityAltitude);
-private _chill = [_temperature, _humidity] call EFUNC(weather,calculateWindChill);
+private _windSpeed = call FUNC(measureWindSpeed);
+private _chill = [_temperature, _windSpeed] call EFUNC(weather,calculateWindChill);
 private _heatIndex = [_temperature, _humidity] call EFUNC(weather,calculateHeatIndex);
 private _dewPoint = [_temperature, _humidity] call EFUNC(weather,calculateDewPoint);
 private _wetBulb = [_temperature, _barometricPressure, _humidity] call EFUNC(weather,calculateWetBulb);
@@ -49,7 +50,6 @@ if (GVAR(MinAvgMaxMode) == 1) then {
     } forEach [2, 3, 4];
 
     // Wind SPD
-    private _windSpeed = call FUNC(measureWindSpeed);
     [2, _windSpeed] call FUNC(updateMemory);
 
     // CROSSWIND

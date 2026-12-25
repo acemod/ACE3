@@ -58,7 +58,7 @@ private _textCenterLine4 = "";
 private _textCenterLine5 = "";
 private _textCenterLine6 = "";
 
-private _windSpeed = call FUNC(measureWindSpeed);
+private _windSpeed = GVAR(MeasuredWindSpeed); // Updated by FUNC(collectData)
 private _windDir = (wind select 0) atan2 (wind select 1);
 
 private _playerDir = (ACE_player call CBA_fnc_headDir) select 0;
@@ -69,7 +69,7 @@ private _humidity = EGVAR(weather,currentHumidity);
 private _barometricPressure = _playerAltitude call EFUNC(weather,calculateBarometricPressure);
 private _airDensity = [_temperature, _barometricPressure, _humidity] call EFUNC(weather,calculateAirDensity);
 private _densityAltitude = _airDensity call EFUNC(weather,calculateDensityAltitude);
-private _chill = [_temperature, _humidity] call EFUNC(weather,calculateWindChill);
+private _chill = [_temperature, _windSpeed] call EFUNC(weather,calculateWindChill);
 private _heatIndex = [_temperature, _humidity] call EFUNC(weather,calculateHeatIndex);
 private _dewPoint = [_temperature, _humidity] call EFUNC(weather,calculateDewPoint);
 private _wetBulb = [_temperature, _barometricPressure, _humidity] call EFUNC(weather,calculateWetBulb);
