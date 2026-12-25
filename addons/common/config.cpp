@@ -14,6 +14,7 @@ class CfgPatches {
     };
 };
 
+#include "CBA_Modifiers.hpp"
 #include "CfgEden.hpp"
 #include "CfgEventHandlers.hpp"
 #include "CfgLocationTypes.hpp"

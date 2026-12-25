@@ -24,11 +24,21 @@ if (!isServer) exitWith { "Only the server can call this function" };
 
 params [["_target", 0, [0]], ["_duration", 0, [0]], ["_uid", "", [""]]];
 
+if (_uid == "") then {
+    _uid = format ["#%1", GVAR(temperatureShiftCount)];
+    GVAR(temperatureShiftCount) = GVAR(temperatureShiftCount) + 1;
+};
+
+// Not available in older CBA versions
+if (!isNil "CBA_fnc_addModifier") exitWith {
+    GVAR(temperatureShiftAPI) = 0; // Overwrite value that was set directly
+    [QGVAR(temperature), _uid, _target, [_duration, 0] select (_duration < 1)] call CBA_fnc_addModifier;
+
+    _uid
+};
+
 if (isNil QGVAR(temperatureShiftAPIinProgress)) then {
     GVAR(temperatureShiftAPIinProgress) = createHashMap;
-};
-if (_uid == "") then {
-    _uid = format ["#%1", count GVAR(temperatureShiftAPIinProgress)];
 };
 
 if (_duration < 1) then {

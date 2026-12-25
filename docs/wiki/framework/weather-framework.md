@@ -51,7 +51,9 @@ An additional temperature shift in °C can be applied on top of the simulated te
 2  | Unique ID | Optional (default: `""`)
 **R** | None | None | Return value
 
-Alternatively, the shift can be set instantly via `ace_weather_temperatureShiftAPI = -5`. Note that an ongoing transition started by `ace_weather_fnc_setTemperatureShift` will overwrite this value.
+Alternatively, the shift can be set instantly via `ace_weather_temperatureShiftAPI = -5`. Note that `ace_weather_fnc_setTemperatureShift` will overwrite this value, so don't use both.
+
+Multiple mods and missions can shift the temperature at the same time with the `ace_weather_temperature` target, see [Modifiers Framework](https://ace3.acemod.org/wiki/framework/modifiers-framework).
 
 ## 4. Config Values
 

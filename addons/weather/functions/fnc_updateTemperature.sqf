@@ -35,6 +35,12 @@ if (!isNil QGVAR(temperatureShiftAPIinProgress)) then {
 
 GVAR(currentTemperature) = (GVAR(TempDay) select (_month - 1)) * (1 - _timeRatio) + (GVAR(TempNight) select (_month - 1)) * _timeRatio;
 GVAR(currentTemperature) = GVAR(currentTemperature) + GVAR(temperatureShift) - GVAR(badWeatherShift) * GVAR(currentOvercast) + GVAR(temperatureShiftAPI);
+
+// Not available in older CBA versions
+if (!isNil "CBA_fnc_getModifier") then {
+    GVAR(currentTemperature) = GVAR(currentTemperature) + ([QGVAR(temperature)] call CBA_fnc_getModifier);
+};
+
 GVAR(currentTemperature) = round(GVAR(currentTemperature) * 10) / 10;
 
 publicVariable QGVAR(currentTemperature);

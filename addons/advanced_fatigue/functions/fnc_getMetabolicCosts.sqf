@@ -24,6 +24,7 @@ params ["_gearMass", "_terrainGradient", "_terrainFactor", "_speed"];
 // Get the current duty
 private _duty = GVAR(animDuty);
 
+// Only used with older CBA versions
 {
     _duty = if (_x isEqualType 0) then {
         _duty * _x
@@ -31,6 +32,11 @@ private _duty = GVAR(animDuty);
         _duty * (ACE_player call _x)
     };
 } forEach (values GVAR(dutyList));
+
+// Not available in older CBA versions
+if (!isNil "CBA_fnc_getModifier") then {
+    _duty = _duty * ([QUOTE(ADDON), ACE_player] call CBA_fnc_getModifier);
+};
 
 // Metabolic cost for walking and running is different
 if (_speed > 2) then {
