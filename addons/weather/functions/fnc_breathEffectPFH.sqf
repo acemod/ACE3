@@ -40,8 +40,13 @@ if (count _units > BREATH_MAX_UNITS) then {
     _units = _units apply {_x select 1};
 };
 
+// Only available if nametags is loaded, supports ACRE, TFAR and VON
+private _canDetectSpeaking = !isNil QEFUNC(nametags,isSpeaking);
+
 {
-    if (CBA_missionTime >= _x getVariable [QGVAR(nextBreath), 0]) then {
+    private _isSpeaking = _canDetectSpeaking && {[_x] call EFUNC(nametags,isSpeaking)};
+
+    if (CBA_missionTime >= _x getVariable [[QGVAR(nextBreath), QGVAR(nextSpeakingBreath)] select _isSpeaking, 0]) then {
         // Exertion from 0 (resting) to 1 (exhausted), heart rate is only available with medical and fatigue only for local units
         private _exertion = selectMax [
             linearConversion [0, 5, vectorMagnitude velocity _x, 0, 0.7, true],
@@ -52,6 +57,7 @@ if (count _units > BREATH_MAX_UNITS) then {
         // Randomize so that units don't breathe in sync
         private _interval = linearConversion [0, 1, _exertion, 4, 1.5, true];
         _x setVariable [QGVAR(nextBreath), CBA_missionTime + _interval * (0.85 + random 0.3)];
+        _x setVariable [QGVAR(nextSpeakingBreath), CBA_missionTime + 0.6 + random 0.6];
 
         if (
             ((eyePos _x) select 2) > 0 && // underwater command is not reliable for units
@@ -60,7 +66,8 @@ if (count _units > BREATH_MAX_UNITS) then {
             {!(_x isKindOf "VirtualMan_F")} && // Invisible units, e.g. Zeus, spectator and headless client
             {_x != ACE_player || {cameraView != "GUNNER"}} // Don't obstruct view through optics
         ) then {
-            [_x, _intensity, _exertion] call FUNC(createBreath);
+            // Speaking results in more frequent, but thinner clouds
+            [_x, _intensity * ([1, 0.5] select _isSpeaking), _exertion] call FUNC(createBreath);
         };
     };
 } forEach _units;
