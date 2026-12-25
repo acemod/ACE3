@@ -2,6 +2,8 @@ class CfgAmmo {
     // GVAR(defuseTime) is the defuse time (default of 5 in ace_explosives_fnc_startDefuse)
     // GVAR(size) = 0; is small size
     // GVAR(size) = 1; is large size
+    // GVAR(timerScreen) is where the screen with a timer's countdown is put: {position, vectorDir, vectorUp, scale}
+    // It has to fit the model, so only classes with the same model as the class that defines it make use of it
     class ClaymoreDirectionalMine_Remote_Ammo;
     class ACE_ClaymoreDirectionalMine_Remote_Ammo: ClaymoreDirectionalMine_Remote_Ammo { // Wrapper class to avoid unintentional changes to third-party mods. Ref #10105
         GVAR(magazine) = "ClaymoreDirectionalMine_Remote_Mag";
@@ -78,6 +80,7 @@ class CfgAmmo {
         GVAR(explodeOnDefuseChance) = 1;
         GVAR(magazine) = "SLAMDirectionalMine_Wire_Mag";
         GVAR(size) = 0;
+        GVAR(timerScreen)[] = {{0, 0.0105, 0.07}, {0, 0, 1}, {0, -1, 0}, 1.5};
     };
     class ACE_SLAMDirectionalMine_Command_Ammo: SLAMDirectionalMine_Wire_Ammo {
         mineTrigger = "RemoteTrigger";
@@ -98,7 +101,10 @@ class CfgAmmo {
         icon = "iconExplosiveGP";
     };
 
-    class DemoCharge_Remote_Ammo;
+    class PipeBombBase;
+    class DemoCharge_Remote_Ammo: PipeBombBase {
+        GVAR(timerScreen)[] = {{0.0761, -0.0014, 0.083}, {1, 0, 0}, {0, 0, 1}}; // Window of its firing device
+    };
     class ACE_DemoCharge_Remote_Ammo: DemoCharge_Remote_Ammo {
         GVAR(magazine) = "DemoCharge_Remote_Mag";
         GVAR(size) = 0;
@@ -110,8 +116,8 @@ class CfgAmmo {
         indirectHitRange = 7;
     };
 
-    class PipeBombBase;
     class SatchelCharge_Remote_Ammo: PipeBombBase {
+        GVAR(timerScreen)[] = {{0.116, 0.0955, 0.0582}, {0, 1, 0}, {1, 0, 0}}; // Window of its firing device
         GVAR(magazine) = "SatchelCharge_Remote_Mag";
         GVAR(size) = 0;
         GVAR(defuseObjectPosition)[] = {0.1, 0.1, 0.05};
@@ -189,6 +195,7 @@ class CfgAmmo {
 
     // Orange DLC
     class APERSMineDispenser_Ammo: PipeBombBase {
+        GVAR(timerScreen)[] = {{0, -0.05, 0.1039}, {0, 0.813, 0.582}, {0, -0.582, 0.813}, 1.5};
         GVAR(magazine) = "APERSMineDispenser_Mag";
         GVAR(size) = 0;
         GVAR(defuseObjectPosition)[] = {0.0, -0.05, 0.15};

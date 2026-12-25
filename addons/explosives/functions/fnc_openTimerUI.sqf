@@ -26,14 +26,53 @@ private _display = uiNamespace getVariable [QGVAR(timerDisplay), displayNull];
 (_display displayCtrl IDC_TIMER_SLIDER) sliderSetRange [GVAR(customTimerMin), GVAR(customTimerMax)];
 (_display displayCtrl IDC_TIMER_SLIDER) sliderSetPosition (GVAR(customTimerDefault) max GVAR(customTimerMin) min GVAR(customTimerMax));
 
+// The mode button switches between a countdown and a time of day, the slider holds seconds or minutes of the day respectively
+_display setVariable [QGVAR(clockMode), false];
+_display setVariable [QGVAR(clockTime), dayTime * 60];
+
+(_display displayCtrl IDC_TIMER_MODE) ctrlAddEventHandler ["ButtonClick", {
+    params ["_button"];
+
+    private _display = ctrlParent _button;
+    private _slider = _display displayCtrl IDC_TIMER_SLIDER;
+    private _clockMode = !(_display getVariable QGVAR(clockMode));
+
+    ([_display getVariable QGVAR(clockTime)] call FUNC(getTimerClockRange)) params ["_now", "_min", "_max"];
+
+    // Keep the selected point in time when switching
+    private _value = sliderPosition _slider;
+
+    if (_clockMode) then {
+        _value = round (_now + _value * timeMultiplier / 60);
+    } else {
+        _value = round ((_value - _now) * 60 / timeMultiplier);
+        _min = GVAR(customTimerMin);
+        _max = GVAR(customTimerMax);
+    };
+
+    _slider sliderSetRange [_min, _max];
+    _slider sliderSetPosition (_value max _min min _max);
+
+    _display setVariable [QGVAR(clockMode), _clockMode];
+    _button ctrlSetText ([LLSTRING(TimerUseClock), LLSTRING(TimerUseCountdown)] select _clockMode);
+}];
+
 // Add confirm button action
 GVAR(explosive) = _explosive;
 
 (_display displayCtrl IDC_TIMER_CONFIRM) ctrlAddEventHandler ["ButtonClick", {
     params ["_button"];
 
-    private _slider = ctrlParent _button displayCtrl IDC_TIMER_SLIDER;
-    private _time = floor sliderPosition _slider;
+    private _display = ctrlParent _button;
+    private _time = floor sliderPosition (_display displayCtrl IDC_TIMER_SLIDER);
+
+    private _clockMode = _display getVariable QGVAR(clockMode);
+
+    if (_clockMode) then {
+        private _now = ([_display getVariable QGVAR(clockTime)] call FUNC(getTimerClockRange)) select 0;
+        _time = ((_time - _now) * 60 / timeMultiplier) max GVAR(customTimerMin) min GVAR(customTimerMax);
+    };
+
     private _explosive = GVAR(explosive);
 
     [
@@ -42,7 +81,7 @@ GVAR(explosive) = _explosive;
         _explosive getVariable QGVAR(direction),
         _explosive getVariable QGVAR(class),
         "Timer",
-        [_time],
+        [_time, _clockMode],
         _explosive
     ] call FUNC(placeExplosive);
 
@@ -60,8 +99,8 @@ _display displayAddEventHandler ["MouseZChanged", {
     };
 
     private _slider = _display displayCtrl IDC_TIMER_SLIDER;
-    private _value = (sliderPosition _slider + _change) max GVAR(customTimerMin) min GVAR(customTimerMax);
-    _slider sliderSetPosition _value;
+    (sliderRange _slider) params ["_min", "_max"];
+    _slider sliderSetPosition ((sliderPosition _slider + _change) max _min min _max);
 }];
 
 // Add PFH to update the digit display (delay of 0.1s)
@@ -82,14 +121,49 @@ _display displayAddEventHandler ["MouseZChanged", {
         closeDialog 0;
     };
 
-    private _value = sliderPosition (_display displayCtrl IDC_TIMER_SLIDER);
-    private _minutes = floor (_value / 60);
-    private _seconds = floor (_value % 60);
-    private _digitArray = [floor (_minutes / 10), _minutes % 10, floor (_seconds / 10), _seconds % 10];
+    ([_display getVariable QGVAR(clockTime)] call FUNC(getTimerClockRange)) params ["_now", "_min", "_max"];
+    _display setVariable [QGVAR(clockTime), _now];
 
-    {
-        (_display displayCtrl _x) ctrlSetText format [QPATHTOF(UI\seven_segment_%1.paa), _digitArray select _forEachIndex];
-    } forEach TIMER_DIGIT_IDCs;
+    private _slider = _display displayCtrl IDC_TIMER_SLIDER;
+    private _modeButton = _display displayCtrl IDC_TIMER_MODE;
+    private _hasClockTime = _min <= _max;
+
+    // Time limits can be too short to contain a full minute
+    if (_display getVariable QGVAR(clockMode) && {!_hasClockTime}) then {
+        private _timeLeft = round ((sliderPosition _slider - _now) * 60 / timeMultiplier);
+
+        _display setVariable [QGVAR(clockMode), false];
+        _slider sliderSetRange [GVAR(customTimerMin), GVAR(customTimerMax)];
+        _slider sliderSetPosition (_timeLeft max GVAR(customTimerMin) min GVAR(customTimerMax));
+        _modeButton ctrlSetText LLSTRING(TimerUseClock);
+    };
+
+    _modeButton ctrlEnable _hasClockTime;
+
+    private _info = if (_display getVariable QGVAR(clockMode)) then {
+        // Possible times move on with the clock
+        if (sliderRange _slider isNotEqualTo [_min, _max]) then {
+            private _position = sliderPosition _slider;
+            _slider sliderSetRange [_min, _max];
+            _slider sliderSetPosition (_position max _min min _max);
+        };
+
+        // Minutes are negative if the clock was set back over midnight
+        private _time = floor sliderPosition _slider;
+        private _minuteOfDay = (_time % MINUTES_PER_DAY + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+        [_display, floor (_minuteOfDay / 60), _minuteOfDay % 60] call FUNC(setTimerDigits);
+
+        private _delay = ceil ((_time - _now) * 60 / timeMultiplier);
+        format [LLSTRING(TimerDetonatesIn), format ["%1:%2", floor (_delay / 60), [_delay % 60, 2] call CBA_fnc_formatNumber]]
+    } else {
+        private _time = floor sliderPosition _slider;
+        [_display, floor (_time / 60), _time % 60] call FUNC(setTimerDigits);
+
+        format [LLSTRING(TimerDetonatesAt), [(dayTime + _time * timeMultiplier / 3600) % 24, "HH:MM:SS"] call BIS_fnc_timeToString]
+    };
+
+    (_display displayCtrl IDC_TIMER_INFO) ctrlSetText _info;
+    (_display displayCtrl IDC_TIMER_NOW) ctrlSetText format [LLSTRING(TimerCurrentTime), [dayTime, "HH:MM:SS"] call BIS_fnc_timeToString];
 }, 0.1, _display] call CBA_fnc_addPerFrameHandler;
 
 true // return

@@ -204,6 +204,17 @@ class CfgVehicles {
         model = "\A3\Weapons_F\Explosives\IED_land_small";
     };
 
+    // Put on explosives with a running timer, shows the time left
+    class ACE_Explosives_TimerScreen: Items_base_F {
+        author = ECSTRING(common,aceteam);
+        _generalMacro = "ACE_Explosives_TimerScreen";
+        displayName = CSTRING(ExplosiveTimer);
+        model = QPATHTOF(data\ace_timer.p3d);
+        scope = 1;
+        hiddenSelections[] = {"screen"};
+        hiddenSelectionsTextures[] = {"#(argb,8,8,3)color(0,0,0,1,CO)"};
+    };
+
     class NATO_Box_Base;
     class EAST_Box_Base;
     class IND_Box_Base;

@@ -976,6 +976,18 @@
             <Hungarian>Idő beállítása</Hungarian>
             <Ukrainian>Встановити час</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Explosives_ShowTimerScreen_Description">
+            <English>Explosives with a running timer show the time left until detonation on a small screen, on their firing device if they have one. Everyone nearby can read it.</English>
+            <German>Sprengsätze mit laufendem Zeitzünder zeigen die Zeit bis zur Detonation auf einem kleinen Bildschirm an, falls vorhanden auf ihrem Zündgerät. Alle in der Nähe können ihn ablesen.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_ShowTimerScreen_DisplayName">
+            <English>Show Countdown on Explosives</English>
+            <German>Countdown auf Sprengsätzen anzeigen</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerCurrentTime">
+            <English>Current time: %1</English>
+            <German>Aktuelle Uhrzeit: %1</German>
+        </Key>
         <Key ID="STR_ACE_Explosives_TimerDefault_Description">
             <English>Default time value (in seconds) for the explosive timer.</English>
             <French>Définit la durée paramétrée par défaut sur le minuteur.</French>
@@ -1003,6 +1015,14 @@
             <Japanese>時限信管の標準時間</Japanese>
             <Chinesesimp>默认时间</Chinesesimp>
             <Ukrainian>Стандартний час</Ukrainian>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerDetonatesAt">
+            <English>Detonates at %1</English>
+            <German>Detoniert um %1</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerDetonatesIn">
+            <English>Detonates in %1</English>
+            <German>Detoniert in %1</German>
         </Key>
         <Key ID="STR_ACE_Explosives_TimerMax_Description">
             <English>Maximum time value (in seconds) for the explosive timer.</English>
@@ -1077,6 +1097,14 @@
             <Japanese>時限信管の最短時間</Japanese>
             <Chinesesimp>最短时间</Chinesesimp>
             <Ukrainian>Мін. час</Ukrainian>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerUseClock">
+            <English>Set Time of Day</English>
+            <German>Uhrzeit einstellen</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerUseCountdown">
+            <English>Set Countdown</English>
+            <German>Countdown einstellen</German>
         </Key>
         <Key ID="STR_ACE_Explosives_TriggerMenu">
             <English>Select a Trigger</English>

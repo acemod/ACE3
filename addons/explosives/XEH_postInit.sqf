@@ -114,6 +114,8 @@ if (!hasInterface) exitWith {};
 
 #include "initKeybinds.inc.sqf"
 
+[QGVAR(timerUpdated), LINKFUNC(setTimerScreen)] call CBA_fnc_addEventHandler;
+
 ["ace_interactMenuOpened", {
     // Cancel placement if interact menu opened
     if (GVAR(pfeh_running)) then {

@@ -25,6 +25,8 @@ if (hasInterface) then {
     GVAR(setup) = objNull;
     GVAR(pfeh_running) = false;
     GVAR(currentSpeedDial) = 0;
+    GVAR(timerScreens) = [];
+    GVAR(timerScreenCount) = 0;
 };
 
 ADDON = true;
