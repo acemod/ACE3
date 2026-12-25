@@ -148,6 +148,15 @@ if (_init) then {
         GVAR(timedExplosives) pushBack [_explosive, CBA_missionTime + _delay];
     }] call CBA_fnc_addEventHandler;
 
+    // timers that follow the in-game clock detonate earlier or later if it runs differently
+    GVAR(timedExplosivesUpdatedEH) = [QEGVAR(explosives,timerUpdated), {
+        params ["_explosive", "_detTime", "_isCorrection"];
+        if (!_isCorrection) exitWith {};
+        private _index = GVAR(timedExplosives) findIf {(_x select 0) isEqualTo _explosive};
+        if (_index == -1) exitWith {};
+        (GVAR(timedExplosives) select _index) set [1, _detTime];
+    }] call CBA_fnc_addEventHandler;
+
 } else {
     // Stop updating the list and focus widget
     [GVAR(uiPFH)] call CBA_fnc_removePerFrameHandler;
@@ -176,6 +185,8 @@ if (_init) then {
     // remove timed-explosion EH
     [QEGVAR(explosives,timerStarted), GVAR(timedExplosivesEH)] call CBA_fnc_removeEventHandler;
     GVAR(timedExplosivesEH) = nil;
+    [QEGVAR(explosives,timerUpdated), GVAR(timedExplosivesUpdatedEH)] call CBA_fnc_removeEventHandler;
+    GVAR(timedExplosivesUpdatedEH) = nil;
 
     // Destroy the display
     SPEC_DISPLAY closeDisplay 1;
