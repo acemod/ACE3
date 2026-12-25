@@ -57,6 +57,7 @@ if (count _units > BREATH_MAX_UNITS) then {
             ((eyePos _x) select 2) > 0 && // underwater command is not reliable for units
             {!(_x getVariable [QEGVAR(medical,inCardiacArrest), false])} &&
             {!isObjectHidden _x} &&
+            {!(_x isKindOf "VirtualMan_F")} && // Invisible units, e.g. Zeus, spectator and headless client
             {_x != ACE_player || {cameraView != "GUNNER"}} // Don't obstruct view through optics
         ) then {
             [_x, _intensity, _exertion] call FUNC(createBreath);
