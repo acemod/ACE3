@@ -54,7 +54,7 @@ if (count _units > BREATH_MAX_UNITS) then {
         _x setVariable [QGVAR(nextBreath), CBA_missionTime + _interval * (0.85 + random 0.3)];
 
         if (
-            !underwater _x &&
+            ((eyePos _x) select 2) > 0 && // underwater command is not reliable for units
             {!(_x getVariable [QEGVAR(medical,inCardiacArrest), false])} &&
             {!isObjectHidden _x} &&
             {_x != ACE_player || {cameraView != "GUNNER"}} // Don't obstruct view through optics
