@@ -9,7 +9,7 @@ if !(hasInterface) exitWith {};
     // Add Advanced Fatigue duty factor
     if (XGVAR(affectAdvancedFatigue) && {missionNamespace getVariable [QEGVAR(advanced_fatigue,enabled), false]}) then {
         [QUOTE(ADDON), {
-            linearConversion [50, 100, _this getVariable [QXGVAR(thirst), 0], 1, 1.4, true] * linearConversion [50, 100, _this getVariable [QXGVAR(hunger), 0], 1, 1.1, true]
+            linearConversion [50, 100, _this getVariable [QXGVAR(thirst), 0], 1, 1.4, true] * linearConversion [50, 100, _this getVariable [QXGVAR(hunger), 0], 1, 1.2, true]
         }] call EFUNC(advanced_fatigue,addDutyFactor);
         TRACE_1("Added duty factor",XGVAR(affectAdvancedFatigue));
     };
