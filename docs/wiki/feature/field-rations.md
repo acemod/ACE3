@@ -33,3 +33,5 @@ Simulates hunger and thirst which need to be replenished. This system is affecte
 With ACE Weather enabled, the air temperature affects how quickly thirst and hunger increase. Both effects can be toggled in the settings.
 - Heat: Thirst increases faster above 25°C, up to a limit at 50°C.
 - Cold: Hunger increases faster below 10°C, up to a limit at -20°C.
+
+These temperatures can be shifted per unit, see the [weather framework]({{ site.baseurl }}/wiki/framework/weather-framework.html).

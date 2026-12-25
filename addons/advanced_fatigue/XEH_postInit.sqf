@@ -70,8 +70,8 @@ GVAR(uiHidden) = false; // internal var to track if ui is hidden, based on EGVAR
     };
     // Weather has an off switch, Dragging & Medical don't.
     if (missionNamespace getVariable [QEGVAR(weather,enabled), false]) then {
-        [QEGVAR(weather,temperature), { // 35->1, 45->2
-            linearConversion [35, 45, missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25], 1, 2, true];
+        [QEGVAR(weather,temperature), { // 35->1, 45->2 (shifted by unit's heat tolerance)
+            linearConversion [35, 45, (missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25]) - (_this getVariable [QEGVAR(weather,heatTolerance), 0]), 1, 2, true];
         }] call FUNC(addDutyFactor);
     };
 

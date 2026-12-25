@@ -53,6 +53,25 @@ An additional temperature shift in °C can be applied on top of the simulated te
 
 Alternatively, the shift can be set instantly via `ace_weather_temperatureShiftAPI = -5`. Note that an ongoing transition started by `ace_weather_fnc_setTemperatureShift` will overwrite this value.
 
+### 3.2 Unit Temperature Tolerance
+
+Units can be made more (or less) accustomed to heat and cold. The values are in °C and shift the temperatures at which effects start and reach their limit for that unit. Negative values make a unit more sensitive.
+
+| Variable | Affects | Default value |
+| -------- | ------- | ------------- |
+| `ace_weather_heatTolerance` | Advanced Fatigue (fatigue from heat), Field Rations (thirst from heat) | `0` |
+| `ace_weather_coldTolerance` | Field Rations (hunger from cold) | `0` |
+
+```sqf
+// Unit is used to heat, effects start 5 °C later (e.g. fatigue from 40 °C instead of 35 °C)
+_unit setVariable ["ace_weather_heatTolerance", 5, true];
+
+// Unit is sensitive to cold, effects start 5 °C earlier (e.g. hunger below 15 °C instead of 10 °C)
+_unit setVariable ["ace_weather_coldTolerance", -5, true];
+```
+
+The variables are read on the machine of the player controlling the unit, so set them there or broadcast them as shown above.
+
 ## 4. Config Values
 
 ### 4.1 Adding ACE weather to maps via config
