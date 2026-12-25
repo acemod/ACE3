@@ -15,8 +15,6 @@
  * Public: No
  */
 
-if (!GVAR(breathEffect)) exitWith {};
-
 // Humid air makes breath visible at higher temperatures
 private _maxTemperature = linearConversion [0.5, 1, GVAR(currentHumidity), BREATH_TEMP_DRY, BREATH_TEMP_HUMID, true];
 
@@ -25,6 +23,15 @@ private _cameraPosition = positionCameraToWorld [0, 0, 0];
 private _temperature = ((AGLToASL _cameraPosition) select 2) call FUNC(calculateTemperatureAtHeight);
 
 if (_temperature >= _maxTemperature) exitWith {};
+
+// Fatigue is only known locally, share larger changes so that others can see how exhausted the player is
+private _playerFatigue = ACE_player getVariable [QEGVAR(advanced_fatigue,aimFatigue), 0];
+if (abs (_playerFatigue - (ACE_player getVariable [QGVAR(fatigue), 0])) >= 0.1) then {
+    ACE_player setVariable [QGVAR(fatigue), _playerFatigue, true];
+};
+
+// Has to be checked after sharing the fatigue, as others might have the effect enabled
+if (!GVAR(breathEffect)) exitWith {};
 
 // Colder air results in denser breath
 private _intensity = linearConversion [_maxTemperature, BREATH_TEMP_MAX_EFFECT, _temperature, 0.1, 1, true];
@@ -47,15 +54,25 @@ private _canDetectSpeaking = !isNil QEFUNC(nametags,isSpeaking);
     private _isSpeaking = _canDetectSpeaking && {[_x] call EFUNC(nametags,isSpeaking)};
 
     if (CBA_missionTime >= _x getVariable [[QGVAR(nextBreath), QGVAR(nextSpeakingBreath)] select _isSpeaking, 0]) then {
-        // Exertion from 0 (resting) to 1 (exhausted), heart rate is only available with medical and fatigue only for local units
+        private _isPlayer = _x == ACE_player;
+        private _fatigue = [_x getVariable [QGVAR(fatigue), 0], _playerFatigue] select _isPlayer;
+
+        // Exertion from 0 (resting) to 1 (exhausted), heart rate is only available with medical
         private _exertion = selectMax [
             linearConversion [0, 5, vectorMagnitude velocity _x, 0, 0.7, true],
             linearConversion [80, 160, _x getVariable [QEGVAR(medical,heartRate), 80], 0, 1, true],
-            _x getVariable [QEGVAR(advanced_fatigue,aimFatigue), 0]
+            _fatigue
         ];
 
         // Randomize so that units don't breathe in sync
         private _interval = linearConversion [0, 1, _exertion, 4, 1.5, true];
+
+        // Same interval as the breathing sounds of advanced fatigue. The player's own breath is triggered by the sounds
+        if (!_isPlayer && {_fatigue > 0.4}) then {
+            _interval = _interval min (1 max (floor (9 - 10 * _fatigue) + 1));
+        };
+
+        _x setVariable [QGVAR(lastBreath), CBA_missionTime];
         _x setVariable [QGVAR(nextBreath), CBA_missionTime + _interval * (0.85 + random 0.3)];
         _x setVariable [QGVAR(nextSpeakingBreath), CBA_missionTime + 0.6 + random 0.6];
 
@@ -64,7 +81,7 @@ private _canDetectSpeaking = !isNil QEFUNC(nametags,isSpeaking);
             {!(_x getVariable [QEGVAR(medical,inCardiacArrest), false])} &&
             {!isObjectHidden _x} &&
             {!(_x isKindOf "VirtualMan_F")} && // Invisible units, e.g. Zeus, spectator and headless client
-            {_x != ACE_player || {cameraView != "GUNNER"}} // Don't obstruct view through optics
+            {!_isPlayer || {cameraView != "GUNNER"}} // Don't obstruct view through optics
         ) then {
             // Speaking results in more frequent, but thinner clouds
             [_x, _intensity * ([1, 0.5] select _isSpeaking), _exertion] call FUNC(createBreath);

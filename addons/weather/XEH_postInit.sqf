@@ -34,5 +34,26 @@ if (hasInterface) then {
         if (!GVAR(enabled)) exitWith {};
 
         [LINKFUNC(breathEffectPFH), 0.25] call CBA_fnc_addPerFrameHandler;
+
+        // Show breath in sync with the player's breathing sounds
+        [QEGVAR(advanced_fatigue,heavyBreath), {
+            params ["_unit"];
+
+            // Skip if there was a breath just before
+            if (CBA_missionTime - (_unit getVariable [QGVAR(lastBreath), -1]) < 0.5) exitWith {};
+
+            _unit setVariable [QGVAR(nextBreath), 0];
+            _unit setVariable [QGVAR(nextSpeakingBreath), 0];
+            call FUNC(breathEffectPFH);
+        }] call CBA_fnc_addEventHandler;
+
+        // Fatigue is no longer updated for the old unit
+        ["unit", {
+            params ["", "_oldUnit"];
+
+            if (_oldUnit getVariable [QGVAR(fatigue), 0] > 0) then {
+                _oldUnit setVariable [QGVAR(fatigue), 0, true];
+            };
+        }] call CBA_fnc_addPlayerEventHandler;
     }] call CBA_fnc_addEventHandler;
 };

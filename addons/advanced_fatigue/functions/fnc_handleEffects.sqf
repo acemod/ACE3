@@ -40,6 +40,7 @@ if (_fatigue > 0.4 && {GVAR(lastBreath) > (_fatigue * -10 + 9)} && {!underwater 
     };
 
     GVAR(lastBreath) = 0;
+    [QGVAR(heavyBreath), _unit] call CBA_fnc_localEvent;
 };
 
 // - Visual effects -----------------------------------------------------------
