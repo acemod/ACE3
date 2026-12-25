@@ -4,6 +4,7 @@
  * Sets an additional temperature shift that is applied on top of the simulated temperature.
  * The shift can be applied instantly or transitioned linearly over time, similar to setOvercast.
  * Must be called on the server. Takes effect with the next weather update.
+ * Shifts with different IDs are added up. Use the same ID to change or reset a shift.
  * For an instant change, ace_weather_temperatureShiftAPI can also be set directly on the server (overwritten by an ongoing transition).
  *
  * Arguments:
