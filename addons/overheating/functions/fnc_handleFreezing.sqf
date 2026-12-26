@@ -26,8 +26,12 @@ if (GVAR(freezeJamChance) == 0 || {GVAR(jamChanceCoef) == 0}) exitWith {};
 // Only when the weapon cooled down below the freezing point just now
 if (_oldTemperature <= 0 || {_temperature > 0}) exitWith {};
 
-// Snow is rain to the engine. Vehicles and roofs keep the weapon dry
-if (rain == 0 || {!isNull objectParent _unit} || {insideBuilding _unit >= 0.5}) exitWith {};
+// Snow is rain to the engine
+if (rain == 0) exitWith {};
+
+// Anything above the unit keeps the weapon dry, e.g. a roof or a closed vehicle
+private _position = eyePos _unit;
+if (lineIntersectsSurfaces [_position, _position vectorAdd [0, 0, 50], _unit, objNull, true, 1, "GEOM", "FIRE"] isNotEqualTo []) exitWith {};
 
 if (_weapon in (_unit getVariable [QGVAR(jammedWeapons), []])) exitWith {};
 

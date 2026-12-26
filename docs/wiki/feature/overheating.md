@@ -19,7 +19,7 @@ version:
 
 Adds a probability to jam a weapon when firing. The hotter a weapon gets, the more likely a jam is to occur.
 
-A weapon can also jam when it cools down below 0°C while it is exposed to rain or snow, as the water on it freezes (setting dependant). Vehicles and buildings keep the weapon dry.
+A weapon can also jam when it cools down below 0°C while it is exposed to rain or snow, as the water on it freezes (setting dependant). A roof overhead keeps the weapon dry, including that of a closed vehicle.
 
 ### 1.2 Temperature simulation
 
