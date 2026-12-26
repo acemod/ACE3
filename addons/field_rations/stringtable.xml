@@ -239,6 +239,14 @@
             <Turkish>Kalan Su Kontrol Ediliyor...</Turkish>
             <Ukrainian>Перевіряється залишок води...</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Field_Rations_ColdIncreasesHunger_Description">
+            <English>Hunger increases faster at temperatures below 10°C, the colder the faster (up to a limit at -20°C). Requires ACE Weather.</English>
+            <German>Hunger nimmt bei Temperaturen unter 10°C schneller zu, je kälter, desto schneller (bis zu einer Grenze bei -20°C). Benötigt ACE Wetter.</German>
+        </Key>
+        <Key ID="STR_ACE_Field_Rations_ColdIncreasesHunger_DisplayName">
+            <English>Cold Increases Hunger</English>
+            <German>Kälte erhöht Hunger</German>
+        </Key>
         <Key ID="STR_ACE_Field_Rations_ColoredIcons">
             <English>Colored Icons</English>
             <French>Icônes de couleur</French>
@@ -417,6 +425,14 @@
             <Turkish>Gıda Ihtiyaçlarını Etkinleştir/Devre Dışı Bırak</Turkish>
             <Hungarian>Terepi adagok engedélyezése / letiltása</Hungarian>
             <Ukrainian>Увімкнення/вимкнення спраги та голоду</Ukrainian>
+        </Key>
+        <Key ID="STR_ACE_Field_Rations_HeatIncreasesThirst_Description">
+            <English>Thirst increases faster at temperatures above 25°C, the hotter the faster (up to a limit at 50°C). Requires ACE Weather.</English>
+            <German>Durst nimmt bei Temperaturen über 25°C schneller zu, je heißer, desto schneller (bis zu einer Grenze bei 50°C). Benötigt ACE Wetter.</German>
+        </Key>
+        <Key ID="STR_ACE_Field_Rations_HeatIncreasesThirst_DisplayName">
+            <English>Heat Increases Thirst</English>
+            <German>Hitze erhöht Durst</German>
         </Key>
         <Key ID="STR_ACE_Field_Rations_HudShowLevel_Description">
             <English>Automatically show the HUD when either thirst or hunger are above this level.</English>

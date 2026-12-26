@@ -9,7 +9,7 @@ if !(hasInterface) exitWith {};
     // Add Advanced Fatigue duty factor
     if (XGVAR(affectAdvancedFatigue) && {missionNamespace getVariable [QEGVAR(advanced_fatigue,enabled), false]}) then {
         [QUOTE(ADDON), {
-            linearConversion [50, 100, _this getVariable [QXGVAR(thirst), 0], 1, 1.4, true] * linearConversion [50, 100, _this getVariable [QXGVAR(hunger), 0], 1, 1.1, true]
+            linearConversion [50, 100, _this getVariable [QXGVAR(thirst), 0], 1, 1.4, true] * linearConversion [50, 100, _this getVariable [QXGVAR(hunger), 0], 1, 1.2, true]
         }] call EFUNC(advanced_fatigue,addDutyFactor);
         TRACE_1("Added duty factor",XGVAR(affectAdvancedFatigue));
     };
@@ -113,9 +113,18 @@ if !(hasInterface) exitWith {};
         }] call FUNC(addStatusModifier);
     };
 
-    if (["ace_weather"] call EFUNC(common,isModLoaded)) then {
+    if (missionNamespace getVariable [QEGVAR(weather,enabled), false]) then {
+        // Temperatures are shifted by the unit's heat/cold tolerance
+        // Heat increases thirst (quadratic, capped): 25->0, 30->0.06, 35->0.24, 40->0.54, 45->0.96, 50->1.5
         [0, {
-            linearConversion [40, 60, missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25], 0, 1.5, true];
+            if (!GVAR(heatIncreasesThirst)) exitWith {0};
+            1.5 * (linearConversion [25, 50, (missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25]) - (_this getVariable [QEGVAR(weather,heatTolerance), 0]), 0, 1, true]) ^ 2
+        }] call FUNC(addStatusModifier);
+
+        // Cold increases hunger (quadratic, capped): 10->0, 0->0.11, -10->0.44, -20->1
+        [1, {
+            if (!GVAR(coldIncreasesHunger)) exitWith {0};
+            (linearConversion [10, -20, (missionNamespace getVariable [QEGVAR(weather,currentTemperature), 25]) + (_this getVariable [QEGVAR(weather,coldTolerance), 0]), 0, 1, true]) ^ 2
         }] call FUNC(addStatusModifier);
     };
 
