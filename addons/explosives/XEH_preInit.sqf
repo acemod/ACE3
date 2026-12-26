@@ -27,4 +27,8 @@ if (hasInterface) then {
     GVAR(currentSpeedDial) = 0;
 };
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

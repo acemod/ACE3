@@ -112,8 +112,6 @@ if (isServer) then {
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 ["ace_interactMenuOpened", {
     // Cancel placement if interact menu opened
     if (GVAR(pfeh_running)) then {

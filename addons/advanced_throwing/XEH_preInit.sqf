@@ -11,4 +11,8 @@ PREP_RECOMPILE_END;
 //Enable/Disable grenade preview when preparing (insert typeNames or just true to disable all)
 GVAR(hiddenThrowables) = [];
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

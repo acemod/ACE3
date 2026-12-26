@@ -14,4 +14,8 @@ if (isServer) then {
 
 ["Air", "Killed", LINKFUNC(unequipFRIES)] call CBA_fnc_addClassEventHandler;
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

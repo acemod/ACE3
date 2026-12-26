@@ -44,9 +44,6 @@
 
 if (!hasInterface) exitWith {};
 
-// Add keybinds
-#include "initKeybinds.inc.sqf"
-
 GVAR(Optics) = ["", "", ""];
 GVAR(Guns) = ["", "", ""];
 GVAR(canAdjustElevation) = [false, false, false];

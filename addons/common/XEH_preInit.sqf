@@ -82,4 +82,8 @@ uiNamespace setVariable ["ACE_isHC", ACE_isHC];
 
 #include "initSettings.inc.sqf"
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

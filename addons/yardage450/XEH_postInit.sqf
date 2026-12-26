@@ -2,8 +2,6 @@
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 GVAR(active) = false;
 
 GVAR(useYards) = false;
