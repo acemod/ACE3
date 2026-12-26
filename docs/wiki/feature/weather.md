@@ -24,6 +24,6 @@ ACE3 Weather extends the existing weather by temperature, humidity and air press
 - The arrow representing wind info is based on [Beaufort scale](http://en.wikipedia.org/wiki/Beaufort_scale#Modern_scale)
 
 ### 2.2 Visible breath
-In cold weather, the breath of nearby units is visible as a small cloud. It starts to appear below 7°C, or up to 10°C in humid air, and becomes denser the colder it gets. Units breathe faster when they are exerted. With Advanced Fatigue, breath matches the breathing sounds of exhausted players, which is also visible to other players. Players also exhale thinner clouds more frequently while speaking (ACRE, TFAR or in-game voice chat).
+In cold weather, the breath of nearby units is visible as a small cloud. It starts to appear below 7°C, or up to 10°C in humid air, and becomes denser the colder it gets. Units breathe faster when they are exerted. With Advanced Fatigue, breath appears when exhausted players exhale in their breathing sounds, which is also visible to other players. Players also exhale thinner clouds more frequently while speaking (ACRE, TFAR or in-game voice chat).
 
 The effect and its distance can be changed in the settings. As it can reveal positions, servers can force these settings for all players.

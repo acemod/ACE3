@@ -35,16 +35,17 @@ if (hasInterface) then {
 
         [LINKFUNC(breathEffectPFH), 0.25] call CBA_fnc_addPerFrameHandler;
 
-        // Show breath in sync with the player's breathing sounds
+        // Show breath when the player exhales in the breathing sounds
         [QEGVAR(advanced_fatigue,heavyBreath), {
-            params ["_unit"];
+            params ["_unit", "_exhaleDelay"];
 
-            // Skip if there was a breath just before
-            if (CBA_missionTime - (_unit getVariable [QGVAR(lastBreath), -1]) < 0.5) exitWith {};
+            // No breath while inhaling
+            private _exhaleTime = CBA_missionTime + _exhaleDelay;
+            _unit setVariable [QGVAR(nextBreath), _exhaleTime];
+            _unit setVariable [QGVAR(nextSpeakingBreath), _exhaleTime];
 
-            _unit setVariable [QGVAR(nextBreath), 0];
-            _unit setVariable [QGVAR(nextSpeakingBreath), 0];
-            call FUNC(breathEffectPFH);
+            // The regular interval of the handler is too long to match the sound
+            [LINKFUNC(breathEffectPFH), [], _exhaleDelay] call CBA_fnc_waitAndExecute;
         }] call CBA_fnc_addEventHandler;
 
         // Fatigue is no longer updated for the old unit

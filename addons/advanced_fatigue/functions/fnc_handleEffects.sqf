@@ -27,20 +27,24 @@ GVAR(lastBreath) = GVAR(lastBreath) + 1;
 if (_fatigue > 0.4 && {GVAR(lastBreath) > (_fatigue * -10 + 9)} && {!underwater _unit}) then {
     if (!isGameFocused) exitWith {};
 
-    switch (true) do {
+    // All sounds start with inhaling, the delay is the time until exhaling starts
+    private _exhaleDelay = switch (true) do {
         case (_fatigue < 0.6): {
             playSound (QGVAR(breathLow) + str (floor random 6));
+            1
         };
         case (_fatigue < 0.85): {
             playSound (QGVAR(breathMid) + str (floor random 6));
+            0.75
         };
         default {
             playSound (QGVAR(breathMax) + str (floor random 6));
+            0.4
         };
     };
 
     GVAR(lastBreath) = 0;
-    [QGVAR(heavyBreath), _unit] call CBA_fnc_localEvent;
+    [QGVAR(heavyBreath), [_unit, _exhaleDelay]] call CBA_fnc_localEvent;
 };
 
 // - Visual effects -----------------------------------------------------------

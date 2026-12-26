@@ -72,7 +72,6 @@ private _canDetectSpeaking = !isNil QEFUNC(nametags,isSpeaking);
             _interval = _interval min (1 max (floor (9 - 10 * _fatigue) + 1));
         };
 
-        _x setVariable [QGVAR(lastBreath), CBA_missionTime];
         _x setVariable [QGVAR(nextBreath), CBA_missionTime + _interval * (0.85 + random 0.3)];
         _x setVariable [QGVAR(nextSpeakingBreath), CBA_missionTime + 0.6 + random 0.6];
 
