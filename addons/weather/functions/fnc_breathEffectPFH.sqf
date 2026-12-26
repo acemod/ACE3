@@ -1,0 +1,66 @@
+#include "..\script_component.hpp"
+/*
+ * Author: OverlordZorn
+ * Handles visible breath of nearby units in cold weather. Effects are created locally.
+ *
+ * Arguments:
+ * None
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * call ace_weather_fnc_breathEffectPFH
+ *
+ * Public: No
+ */
+
+if (!GVAR(breathEffect)) exitWith {};
+
+// Humid air makes breath visible at higher temperatures
+private _maxTemperature = linearConversion [0.5, 1, GVAR(currentHumidity), BREATH_TEMP_DRY, BREATH_TEMP_HUMID, true];
+
+// Temperature decreases with altitude, so check at the camera's position
+private _cameraPosition = positionCameraToWorld [0, 0, 0];
+private _temperature = ((AGLToASL _cameraPosition) select 2) call FUNC(calculateTemperatureAtHeight);
+
+if (_temperature >= _maxTemperature) exitWith {};
+
+// Colder air results in denser breath
+private _intensity = linearConversion [_maxTemperature, BREATH_TEMP_MAX_EFFECT, _temperature, 0.1, 1, true];
+
+// Does not return dead units or units inside vehicles
+private _units = _cameraPosition nearEntities ["CAManBase", GVAR(breathEffectDistance)];
+
+if (count _units > BREATH_MAX_UNITS) then {
+    // Only handle the closest units
+    _units = _units apply {[_x distance _cameraPosition, _x]};
+    _units sort true;
+    _units resize BREATH_MAX_UNITS;
+    _units = _units apply {_x select 1};
+};
+
+{
+    if (CBA_missionTime >= _x getVariable [QGVAR(nextBreath), 0]) then {
+        // Exertion from 0 (resting) to 1 (exhausted), heart rate is only available with medical and fatigue only for local units
+        private _exertion = selectMax [
+            linearConversion [0, 5, vectorMagnitude velocity _x, 0, 0.7, true],
+            linearConversion [80, 160, _x getVariable [QEGVAR(medical,heartRate), 80], 0, 1, true],
+            _x getVariable [QEGVAR(advanced_fatigue,aimFatigue), 0]
+        ];
+
+        // Randomize so that units don't breathe in sync
+        private _interval = linearConversion [0, 1, _exertion, 4, 1.5, true];
+        _x setVariable [QGVAR(nextBreath), CBA_missionTime + _interval * (0.85 + random 0.3)];
+
+        if (
+            ((eyePos _x) select 2) > 0 && // underwater command is not reliable for units
+            {!(_x getVariable [QEGVAR(medical,inCardiacArrest), false])} &&
+            {!isObjectHidden _x} &&
+            {!(_x isKindOf "VirtualMan_F")} && // Invisible units, e.g. Zeus, spectator and headless client
+            {_x != ACE_player || {cameraView != "GUNNER"}} // Don't obstruct view through optics
+        ) then {
+            [_x, _intensity, _exertion] call FUNC(createBreath);
+        };
+    };
+} forEach _units;

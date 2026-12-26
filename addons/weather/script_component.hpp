@@ -25,3 +25,8 @@
 #define SPECIFIC_GAS_CONSTANT_DRY_AIR 287.058
 #define TO_CELSIUS(t) ((t - 32) / 1.8)
 #define TO_FAHRENHEIT(t) (t * 1.8 + 32)
+
+#define BREATH_TEMP_DRY 7 // Breath becomes visible below this temperature in dry air
+#define BREATH_TEMP_HUMID 10 // Breath becomes visible below this temperature in humid air
+#define BREATH_TEMP_MAX_EFFECT -15
+#define BREATH_MAX_UNITS 20
