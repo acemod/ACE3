@@ -477,6 +477,10 @@
             <Chinesesimp>武器发生热诱发！</Chinesesimp>
             <Ukrainian>Зброя здетонувала!</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Overheating_WeaponFrozen">
+            <English>Water froze inside the weapon.</English>
+            <German>Wasser ist in der Waffe gefroren.</German>
+        </Key>
         <Key ID="STR_ACE_Overheating_WeaponJammed">
             <English>Weapon jammed!</English>
             <Czech>Zbraň se zasekla!</Czech>

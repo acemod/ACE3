@@ -37,6 +37,6 @@ if (_weapon in (_unit getVariable [QGVAR(jammedWeapons), []])) exitWith {};
 
 if (random 1 < GVAR(freezeJamChance)) then {
     TRACE_2("weapon froze",_unit,_weapon);
-    // No sound, the jam is noticed when trying to fire
-    [_unit, _weapon, "Fire", false] call FUNC(jamWeapon);
+    // No sound, the jam and its reason are noticed when trying to fire
+    [_unit, _weapon, "Fire", true] call FUNC(jamWeapon);
 };
