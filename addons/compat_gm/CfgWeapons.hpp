@@ -270,4 +270,14 @@ class CfgWeapons {
     class gm_ge_army_uniform_pilot_rolled_sar: gm_ge_army_uniform_pilot_rolled_base {
         ace_fire_protection = 0.4;
     };
+
+    // Rotor wash protection, visor down
+    class gm_ge_headgear_psh77_base;
+    class gm_ge_headgear_psh77_down_base: gm_ge_headgear_psh77_base {
+        ACE_Protection = 1;
+    };
+    class gm_ge_headgear_psh77_cover_base;
+    class gm_ge_headgear_psh77_cover_down_base: gm_ge_headgear_psh77_cover_base {
+        ACE_Protection = 1;
+    };
 };
