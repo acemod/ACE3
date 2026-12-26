@@ -24,6 +24,13 @@ if !(_type in ["baseline", "multiplier"]) exitWith { ERROR_2("%1-%2 type unsuppo
 
 if !((call _code) isEqualType 0) exitWith { ERROR_2("%1-%2 bad return type",_type,_id); false };
 
+// Not available in older CBA versions
+if (!isNil "CBA_fnc_addModifier") exitWith {
+    [[QGVAR(swayMultiplier), QGVAR(swayBaseline)] select (_type == "baseline"), _id, _code] call CBA_fnc_addModifier;
+
+    true
+};
+
 [missionNamespace, format ["ACE_setCustomAimCoef_%1", _type], _id, _code] call FUNC(arithmeticSetSource);
 
 if (_type isEqualTo "baseline") then {

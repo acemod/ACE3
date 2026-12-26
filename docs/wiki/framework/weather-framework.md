@@ -35,23 +35,27 @@ An additional temperature shift in °C can be applied on top of the simulated te
 
 ```sqf
 // Instantly shift the temperature by -5 °C
-[-5] call ace_weather_fnc_setTemperatureShift;
+[-5, 0, "my_mission"] call ace_weather_fnc_setTemperatureShift;
 
 // Linearly transition to a shift of +10 °C over 10 minutes
-[10, 600] call ace_weather_fnc_setTemperatureShift;
+[10, 600, "my_mission"] call ace_weather_fnc_setTemperatureShift;
 
 // Reset the shift
-[0] call ace_weather_fnc_setTemperatureShift;
+[0, 0, "my_mission"] call ace_weather_fnc_setTemperatureShift;
 ```
+
+Shifts with different IDs are added up. Use the same ID to change or reset a shift. Without an ID, every call adds a new shift and returns its generated ID.
 
 | Arguments | Type | Optional (default value)
 ---| --------- | ---- | ------------------------
 0  | Temperature shift in °C | Number | Optional (default: `0`)
 1  | Transition duration in seconds, less than 1 is instant | Number | Optional (default: `0`)
-2  | Unique ID | Optional (default: `""`)
-**R** | None | None | Return value
+2  | Unique ID | String | Optional (default: `""`, generates a new ID)
+**R** | Unique ID | String | Return value
 
-Alternatively, the shift can be set instantly via `ace_weather_temperatureShiftAPI = -5`. Note that an ongoing transition started by `ace_weather_fnc_setTemperatureShift` will overwrite this value.
+Alternatively, the shift can be set instantly via `ace_weather_temperatureShiftAPI = -5`. Note that `ace_weather_fnc_setTemperatureShift` will overwrite this value, so don't use both.
+
+Multiple mods and missions can shift the temperature at the same time with the `ace_weather_temperature` target, see [Modifiers Framework](https://ace3.acemod.org/wiki/framework/modifiers-framework).
 
 ## 4. Config Values
 
