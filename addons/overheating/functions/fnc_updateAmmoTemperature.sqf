@@ -32,13 +32,13 @@ if (
     // open bolt, and not jammed, or jammed and type not failure to fire
     || {_closedBolt == 0 && {!_canUnjam || {_canUnjam && {!(_jamType in ["Fire","Dud"])}}}}
 ) exitWith {
-    private _ambientTemperature = ambientTemperature select 0;
+    private _ambientTemperature = call FUNC(getAmbientTemperature);
     _unit setVariable [format [QGVAR(%1_ammoTemp), _weapon], _ambientTemperature];
     _ambientTemperature
 };
 
 private _ammoTempVarName = format [QGVAR(%1_ammoTemp), _weapon];
-private _ammoTemperature = _unit getVariable [_ammoTempVarName, ambientTemperature select 0];
+private _ammoTemperature = _unit getVariable [_ammoTempVarName, call FUNC(getAmbientTemperature)];
 
 // heat or cool the ammo
 if (_ammoTemperature < _barrelTemperature) then {
@@ -54,7 +54,7 @@ if (_ammoTemperature > (GUNPOWDER_IGNITION_TEMP * GVAR(cookoffCoef))) then {
     [_unit, _weapon, _canUnjam, _jamType] call FUNC(cookoffWeapon);
 
     // since a cookoff happened then the next round should start at the ambient temperature.
-    _ammoTemperature = ambientTemperature select 0;
+    _ammoTemperature = call FUNC(getAmbientTemperature);
 };
 
 _unit setVariable [_ammoTempVarName, _ammoTemperature];
