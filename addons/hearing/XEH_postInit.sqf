@@ -51,20 +51,38 @@ GVAR(volume) = 1;
 GVAR(time3) = 0;
 GVAR(damageCoefficent) = 1;
 GVAR(volumeAttenuation) = 1;
+GVAR(volumeApplied) = false;
 GVAR(lastPlayerVehicle) = objNull;
 GVAR(ehpTimeout) = -1;
 
 ["CBA_settingsInitialized", {
     TRACE_1("settingInit - client",GVAR(enableCombatDeafness));
 
-    // Only run PFEH and install event handlers if combat deafness is enabled
-    if (!GVAR(enableCombatDeafness)) exitWith {};
+    // Only run PFEH and install event handlers if combat deafness is enabled or earplugs can be used without it
+    if (!EARPLUGS_ENABLED) exitWith {};
 
     // Spawn volume updating process
     [LINKFUNC(updateVolume), 1, false] call CBA_fnc_addPerFrameHandler;
 
+    // Raised when a loadout with hearing protection is applied
+    [QGVAR(updateVolume), {
+        UPDATE_HEARING call FUNC(updateHearingProtection);
+        _this call FUNC(updateVolume);
+    }] call CBA_fnc_addEventHandler;
+
+    // Reset deafness on respawn (or remote control player switch)
+    ["unit", {
+        GVAR(deafnessDV) = 0;
+        GVAR(deafnessPrior) = 0;
+        GVAR(time3) = 0;
+
+        UPDATE_HEARING call FUNC(updateHearingProtection);
+    }, true] call CBA_fnc_addPlayerEventHandler;
+
+    // Everything below causes deafness or handles headgear, goggles and electronic hearing protection
+    if (!GVAR(enableCombatDeafness)) exitWith {};
+
     [QGVAR(explosion), LINKFUNC(explosion)] call CBA_fnc_addEventHandler;
-    [QGVAR(updateVolume), LINKFUNC(updateVolume)] call CBA_fnc_addEventHandler;
 
     // Update veh attunation when player veh changes
     ["vehicle", {
@@ -90,13 +108,4 @@ GVAR(ehpTimeout) = -1;
 
     [QGVAR(firedNear), "FiredNear", LINKFUNC(firedNear), true] call CBA_fnc_addBISPlayerEventHandler;
     [QGVAR(slotItemChanged), "SlotItemChanged", {(_this select 2) call FUNC(updateHearingProtection)}, true] call CBA_fnc_addBISPlayerEventHandler;
-
-    // Reset deafness on respawn (or remote control player switch)
-    ["unit", {
-        GVAR(deafnessDV) = 0;
-        GVAR(deafnessPrior) = 0;
-        GVAR(time3) = 0;
-
-        UPDATE_HEARING call FUNC(updateHearingProtection);
-    }, true] call CBA_fnc_addPlayerEventHandler;
 }] call CBA_fnc_addEventHandler;
