@@ -231,6 +231,12 @@ MenuType: 0 = Interaction, 1 = Self Interaction
 | `ace_flags_placed` | [_unit, _flag, _item] | Local | Listen | After flag was placed and the item was removed from the inventory |
 | `ace_flags_pickedUp` | [_unit, _flag, _item] | Local | Listen | Before flag is deleted but after the item was added to the inventory |
 
+### 2.23 PPE (`ace_ppe`)
+
+| Event Key | Parameters | Locality | Type | Description |
+|---------- |------------|----------|------|-------------|
+| `ace_ppe_protectionChanged` | [_unit, _protection (HASHMAP)] | Local | Listen | Protection of the player or the player unit changed. Zones ("eyes", "airways", "head", "body") are the keys, levels (0-3) the values |
+
 ## 3. Usage
 Also Reference [CBA Events System](https://github.com/CBATeam/CBA_A3/wiki/Custom-Events-System){:target="_blank"} documentation.
 
