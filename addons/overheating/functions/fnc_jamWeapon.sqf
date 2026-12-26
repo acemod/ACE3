@@ -7,6 +7,7 @@
  * 0: Unit <OBJECT>
  * 1: Weapon <STRING> (default: primaryWeapon _unit)
  * 2: Jam Type <STRING> (default: ""), must be an allowed jam type for the weapon, if default or invalid selects randomly from allowed types
+ * 3: Play jamming sound <BOOL> (default: true)
  *
  * Return Value:
  * None
@@ -17,7 +18,7 @@
  * Public: No
  */
 
-params ["_unit", "", ["_jamType", "", [""]]];
+params ["_unit", "", ["_jamType", "", [""]], ["_playSound", true, [true]]];
 TRACE_2("params",_unit,_jamType);
 
 private _weapon = param [1, primaryWeapon _unit, [""]];
@@ -73,11 +74,13 @@ _unit setAmmo [_weapon, 0];
     _unit setAmmo [_weapon, _ammo];
 }, [_unit, _weapon, _ammo]] call CBA_fnc_execNextFrame;
 
-if (_weapon == primaryWeapon _unit) then {
-    playSound QGVAR(jamming_rifle);
-} else {
-    if (_weapon == handgunWeapon _unit) then {
-        playSound QGVAR(jamming_pistol);
+if (_playSound) then {
+    if (_weapon == primaryWeapon _unit) then {
+        playSound QGVAR(jamming_rifle);
+    } else {
+        if (_weapon == handgunWeapon _unit) then {
+            playSound QGVAR(jamming_pistol);
+        };
     };
 };
 

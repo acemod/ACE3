@@ -19,6 +19,8 @@ version:
 
 Adds a probability to jam a weapon when firing. The hotter a weapon gets, the more likely a jam is to occur.
 
+A weapon can also jam when it cools down below 0°C while it is exposed to rain or snow, as the water on it freezes (setting dependant). Vehicles and buildings keep the weapon dry.
+
 ### 1.2 Temperature simulation
 
 Introduces weapon temperature simulation depending on weapon and bullet mass. Hot weapons are more prone to jamming and will have an increase in their cyclic rate of fire. Depending on weapon type the accuracy and in extreme cases the muzzle velocity might be reduced on high temperatures. Adds smoke puff and heat refraction effects to indicate this.

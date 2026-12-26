@@ -18,6 +18,7 @@ PREP(getBarrelMass);
 PREP(getConsumableChildren);
 PREP(getWeaponData);
 PREP(getWeaponTemperature);
+PREP(handleFreezing);
 PREP(handleTakeEH);
 PREP(handleRespawn);
 PREP(jamWeapon);

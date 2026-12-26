@@ -35,7 +35,11 @@ _unit setVariable [QGVAR(trackedWeapons), _trackedWeapons];
 // Calculate cooling
 private _weaponData = [_weapon] call FUNC(getWeaponData);
 private _barrelMass = _weaponData select 7;
+private _oldTemperature = _temperature;
 _temperature = [_temperature, _barrelMass, CBA_missionTime - _lastTime, _weaponData select 6] call FUNC(calculateCooling);
+
+// Water on the weapon freezes when it cools down below the freezing point
+[_unit, _weapon, _oldTemperature, _temperature] call FUNC(handleFreezing);
 
 TRACE_1("cooledTo",_temperature);
 // Calculate heating

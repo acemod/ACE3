@@ -613,6 +613,14 @@
             <Chinesesimp>启用过热</Chinesesimp>
             <Ukrainian>Перегрів увімкнено</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Overheating_freezeJamChance_description">
+            <English>Chance that a weapon jams when it cools down below 0 °C while it is exposed to rain or snow.\nWater on the warm weapon freezes as it cools down.\nSet to 0 to disable. Has no effect if the Jam Chance Coefficient is 0.</English>
+            <German>Wahrscheinlichkeit, dass eine Waffe eine Ladehemmung bekommt, wenn sie bei Regen oder Schnee unter 0 °C abkühlt.\nWasser auf der warmen Waffe gefriert beim Abkühlen.\nAuf 0 setzen, um dies zu deaktivieren. Hat keine Wirkung, wenn der Koeffizient für Ladehemmung 0 ist.</German>
+        </Key>
+        <Key ID="STR_ACE_Overheating_freezeJamChance_displayName">
+            <English>Chance of Jam From Freezing</English>
+            <German>Wahrscheinlichkeit einer Ladehemmung durch Vereisung</German>
+        </Key>
         <Key ID="STR_ACE_Overheating_heatCoef_description">
             <English>Coefficient for the amount of heat a weapon generates per shot.\nHigher value increases heat.</English>
             <French>Coefficient impactant la quantité de chaleur générée par l'arme à chaque tir.</French>
