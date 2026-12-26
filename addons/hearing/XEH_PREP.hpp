@@ -1,4 +1,5 @@
 PREP(addEarPlugs);
+PREP(applySettings);
 PREP(canPutOnEHP);
 PREP(earRinging);
 PREP(explosion);
@@ -6,6 +7,8 @@ PREP(firedNear);
 PREP(getAmmoLoudness);
 PREP(handleRespawn);
 PREP(handleVehicleKilled);
+PREP(initDeafness);
+PREP(initVolume);
 PREP(moduleHearing);
 PREP(putInEarPlugs);
 PREP(putOnEHP);

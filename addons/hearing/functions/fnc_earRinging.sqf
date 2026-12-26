@@ -17,6 +17,8 @@
 
 params ["_strength"];
 
+// Can be called even if combat deafness is disabled (e.g. vehicle explosions, flashbangs)
+if (!GVAR(enableCombatDeafness)) exitWith {};
 if (_strength < 0.05) exitWith {};
 if (!isNull curatorCamera) exitWith {};
 if (!GVAR(enabledForZeusUnits) && {player != ACE_player}) exitWith {};
@@ -30,7 +32,8 @@ if (
     && {ACE_player getVariable ["ACE_hasEHP", false] || {ACE_player getVariable ["ACE_hasBuiltInEHP", false]}}
 ) then {
     if (GVAR(ehpTimeout) == -1) then {
-        [QGVAR(ehp), EHP_REDUCTION * GVAR(volumeAttenuation), true] call EFUNC(common,setHearingCapability);
+        private _volume = EHP_REDUCTION * GVAR(volumeAttenuation);
+        [QGVAR(ehp), _volume, true, 0, VOICE_VOLUME(_volume)] call EFUNC(common,setHearingCapability);
 
         [{
             CBA_missionTime >= GVAR(ehpTimeout)

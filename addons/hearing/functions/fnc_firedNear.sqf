@@ -22,6 +22,8 @@
  * Public: No
  */
 
+if (!GVAR(enableCombatDeafness)) exitWith {};
+
 params ["", "_firer", "_distance", "_weapon", "_muzzle", "_mode", "_ammo", "_gunner"];
 
 if (_weapon in ["Throw", "Put"]) exitWith {};

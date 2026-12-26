@@ -19,6 +19,12 @@
 
 #define UPDATE_HEARING -1
 
+// Earplugs can be used with combat deafness, or without it if explicitly allowed
+#define EARPLUGS_ENABLED (GVAR(enableCombatDeafness) || {GVAR(alwaysAllowEarplugs)})
+
+// Volume for ACRE/TFAR, based on the volume with hearing protection (0: not attenuated, 1: attenuated like the game)
+#define VOICE_VOLUME(VOLUME) (1 - (1 - (VOLUME)) * GVAR(voiceAttenuation))
+
 // Electronic hearing protection FX
 #define EHP_REDUCTION 0.3
 #define EHP_MIN_STRENGTH 0.07
