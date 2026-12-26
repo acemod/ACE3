@@ -2,8 +2,6 @@
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 GVAR(target) = objNull;
 GVAR(previousTarget) = objNull;
 GVAR(selectedBodyPart) = 0;

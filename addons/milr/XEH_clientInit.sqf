@@ -1,17 +1,10 @@
 #include "script_component.hpp"
-#include "\a3\ui_f\hpp\defineDIKCodes.inc"
 
 if (!hasInterface) exitWith {};
 
 GVAR(currentPointer) = "";
 GVAR(pfid) = -1;
 GVAR(data) = createHashMap;
-
-["ACE3 Equipment", QGVAR(range), [format ["MILR - %1", localize "str_a3_rscdisplayarsenal_stat_range"]], {
-    ["range", true] call FUNC(keyPress);
-}, {
-    ["range", false] call FUNC(keyPress);
-}, [DIK_TAB, [false, false, false]], false, 0] call CBA_fnc_addKeybind;
 
 private _fnc_updatePointer = {
     params ["_player"];

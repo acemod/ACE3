@@ -13,4 +13,8 @@ GVAR(blindfolds) = keys (uiNamespace getVariable QGVAR(blindfolds));
 
 #include "initSettings.inc.sqf"
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

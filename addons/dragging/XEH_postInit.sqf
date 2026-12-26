@@ -178,5 +178,3 @@ if (isNil QGVAR(maxWeightCarryRun)) then {
         [_owner, _container] call FUNC(dropObject);
     };
 }] call CBA_fnc_addEventHandler;
-
-#include "initKeybinds.inc.sqf"

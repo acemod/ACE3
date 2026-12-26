@@ -11,4 +11,8 @@ GVAR(throwModePFEH) = -1;
 
 #include "initSettings.inc.sqf"
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

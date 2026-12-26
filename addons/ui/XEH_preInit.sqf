@@ -23,4 +23,8 @@ GVAR(speedIndicatorIconHash) = createHashMapFromArray [
     [["eva", true], QPATHTOF(ui\speed_indicator\4_ca.paa)]
 ];
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

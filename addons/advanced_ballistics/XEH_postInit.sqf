@@ -5,8 +5,6 @@ GVAR(allBullets) = createHashMap;
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 ["CBA_settingsInitialized", {
     // If not enabled, dont't add PFH
     if (!GVAR(enabled)) exitWith {};

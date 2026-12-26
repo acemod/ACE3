@@ -1,4 +1,4 @@
-["ACE3 Common", QGVAR(openMedicalMenuKey), LLSTRING(OpenMedicalMenu), {
+[["ACE3 Common", LSTRING(Medical)], QGVAR(openMedicalMenuKey), LLSTRING(OpenMedicalMenu), {
     // Get target (cursorTarget, cursorObject, and lineIntersectsSurfaces along camera to maxDistance), if not valid then target is ACE_player
     TRACE_3("Open menu key",cursorTarget,cursorObject,ACE_player);
     private _target = cursorTarget;
@@ -36,7 +36,7 @@
     };
 }, [DIK_H, [false, false, false]], false, 0] call CBA_fnc_addKeybind;
 
-["ACE3 Common", QGVAR(peekMedicalInfoKey), LLSTRING(PeekMedicalInfo), {
+[["ACE3 Common", LSTRING(Medical)], QGVAR(peekMedicalInfoKey), LLSTRING(PeekMedicalInfo), {
     // Conditions: canInteract
     if !([ACE_player, objNull, ["isNotInside", "isNotSwimming", "isNotEscorting", "isNotDragging", "isNotCarrying", "isNotOnLadder"]] call EFUNC(common,canInteractWith)) exitWith {false};
 
