@@ -31,11 +31,12 @@ private _velocity = velocity _unit vectorMultiply 0.8; // Moving units slowly ov
 private _speed = 0.4 + 0.4 * _exertion;
 
 // Several particles with different speeds form an elongated cloud that starts at the mouth
+// Breath is warmer than the surrounding air, so it's slightly lighter (a weight of 1.275 floats) and rises
 {
     drop [
         ["\A3\data_f\ParticleEffects\Universal\Universal", 16, 12, 13, 0], "", "Billboard", 1, 0.8 + random 0.5,
         _position, _velocity vectorAdd (_direction vectorMultiply (_speed * _x)),
-        random 1, 1.275, 1, 0.2, [0.03, 0.15, 0.3],
+        random 1, 1.25, 1, 0.2, [0.03, 0.15, 0.3],
         [[1, 1, 1, _alpha], [1, 1, 1, _alpha * 0.5], [1, 1, 1, 0]],
         [1000], 0.2, 0.04, "", "", ""
     ];
