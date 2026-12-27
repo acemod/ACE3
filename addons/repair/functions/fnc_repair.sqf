@@ -21,6 +21,9 @@
 params ["_caller", "_target", "_hitPoint", "_className"];
 TRACE_4("params",_caller,_target,_hitPoint,_className);
 
+// Full repair has no progress bar while it waits for the server, another repair would run at the same time
+if (GVAR(fullRepairActive)) exitWith {false};
+
 private _config = (configFile >> "ACE_Repair" >> "Actions" >> _className);
 if !(isClass _config) exitWith {false}; // or go for a default?
 
@@ -243,7 +246,14 @@ if (getNumber (_config >> "forceDisplayName") isNotEqualTo 1) then {
 
 TRACE_4("display",_hitPoint,_hitPointClassname,_processText,_text);
 
-// Start repair
+// Start repair, some actions use more than one progress bar
+private _progressFunction = getText (_config >> "progressFunction");
+_progressFunction = if (_progressFunction == "") then {
+    EFUNC(common,progressBar)
+} else {
+    missionNamespace getVariable [_progressFunction, EFUNC(common,progressBar)]
+};
+
 [
     _repairTime,
     [_caller, _target, _hitPoint, _className, _items, _usersOfItems, _claimObjectsAvailable],
@@ -252,7 +262,7 @@ TRACE_4("display",_hitPoint,_hitPointClassname,_processText,_text);
     _text,
     _callbackProgress,
     ["isNotSwimming", "isNotOnLadder"]
-] call EFUNC(common,progressBar);
+] call _progressFunction;
 
 // Display Icon
 private _iconDisplayed = getText (_config >> "actionIconPath");

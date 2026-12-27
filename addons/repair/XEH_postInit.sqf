@@ -21,6 +21,24 @@
         };
     }] call CBA_fnc_addEventHandler;
 
+    // Full repair: the server assigns the parts, so that multiple units only work on the same one if there are no free ones left
+    [QGVAR(fullRepairAssigned), {
+        params ["_requestID", "_assignment"];
+        if (_requestID != GVAR(fullRepairRequestID)) exitWith {}; // repair was interrupted, part was already released
+        GVAR(fullRepairAssignment) = _assignment;
+    }] call CBA_fnc_addEventHandler;
+
+    [QGVAR(fullRepairStep), LINKFUNC(fullRepairStep)] call CBA_fnc_addEventHandler;
+
+    if (isServer) then {
+        [QGVAR(fullRepairRequest), LINKFUNC(fullRepairAssign)] call CBA_fnc_addEventHandler;
+        [QGVAR(fullRepairRelease), {
+            params ["_unit", "_vehicle"];
+            private _job = _vehicle getVariable QGVAR(fullRepairJob);
+            if (isNil "_job") exitWith {};
+            _job set ["reservations", (_job get "reservations") select {(_x select 0) != _unit}];
+        }] call CBA_fnc_addEventHandler;
+    };
 
     // placed in editor static objects don't trigger init
     {

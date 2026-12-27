@@ -2089,6 +2089,14 @@
             <Turkish>Tam Onarım</Turkish>
             <Ukrainian>Повний ремонт</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Repair_fullRepairERA">
+            <English>ERA</English>
+            <German>ERA</German>
+        </Key>
+        <Key ID="STR_ACE_Repair_fullRepairGlass">
+            <English>Glass</English>
+            <German>Scheiben</German>
+        </Key>
         <Key ID="STR_ACE_Repair_fullRepairLocation">
             <English>Full Repair Locations</English>
             <Czech>Oblast pro kompletní opravu</Czech>
@@ -2122,6 +2130,22 @@
             <Chinesesimp>什么位置可以完整维修载具？</Chinesesimp>
             <Ukrainian>У яких місцях транспорт може бути повністю відремонтований?</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Repair_fullRepairOthersWorking">
+            <English>The remaining parts are already being repaired</English>
+            <German>Die restlichen Teile werden bereits repariert</German>
+        </Key>
+        <Key ID="STR_ACE_Repair_fullRepairSlat">
+            <English>Slat Armor</English>
+            <German>Käfigpanzerung</German>
+        </Key>
+        <Key ID="STR_ACE_Repair_fullRepairStepDamage_description">
+            <English>How much damage every step of a Full Repair removes from a part.\nSmaller steps make a Full Repair take longer, because every step takes the same time.</English>
+            <German>Wie viel Schaden jeder Schritt einer vollständigen Reparatur an einem Teil behebt.\nKleinere Schritte verlängern die vollständige Reparatur, weil jeder Schritt gleich lange dauert.</German>
+        </Key>
+        <Key ID="STR_ACE_Repair_fullRepairStepDamage_name">
+            <English>Full Repair Damage per Step</English>
+            <German>Schaden pro Schritt der vollständigen Reparatur</German>
+        </Key>
         <Key ID="STR_ACE_Repair_fullyRepairing">
             <English>Repairing Vehicle...</English>
             <Czech>Opravuji vozidlo...</Czech>
@@ -2131,7 +2155,7 @@
             <Polish>Naprawianie pojazdu...</Polish>
             <Portuguese>Reparando veículo...</Portuguese>
             <Russian>Ремонт транспорта...</Russian>
-            <German>Entferne Fahrzeug...</German>
+            <German>Repariere Fahrzeug...</German>
             <Korean>차량 수리 중...</Korean>
             <Japanese>車両を修理しています・・・</Japanese>
             <Chinese>維修載具中...</Chinese>
