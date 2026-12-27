@@ -563,8 +563,8 @@
             <Ukrainian>Гучність без свідомості</Ukrainian>
         </Key>
         <Key ID="STR_ACE_Hearing_voiceAttenuation_Description">
-            <English>How much earplugs and other hearing protection lower the volume of ACRE2 and TFAR (radio and direct speech). 100%: same as the game volume, 0%: not at all.</English>
-            <German>Wie stark Ohrenstöpsel und anderer Gehörschutz die Lautstärke von ACRE2 und TFAR senken (Funk und direkte Sprache). 100%: wie die Spiellautstärke, 0%: gar nicht.</German>
+            <English>How much earplugs and other hearing protection lower the volume of ACRE2 and TFAR (radio and direct speech). 100%: fully, 0%: not at all.</English>
+            <German>Wie stark Ohrenstöpsel und anderer Gehörschutz die Lautstärke von ACRE2 und TFAR senken (Funk und direkte Sprache). 100%: voll, 0%: gar nicht.</German>
         </Key>
         <Key ID="STR_ACE_Hearing_voiceAttenuation_DisplayName">
             <English>Hearing Protection ACRE2/TFAR Attenuation</English>
