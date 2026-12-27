@@ -22,7 +22,7 @@ params ["", "_pfhID"];
 private _cameraPos = positionCameraToWorld [0, 0, 0];
 
 GVAR(timerScreens) = GVAR(timerScreens) select {
-    _x params ["_explosive", "_endTime", "_object", "_uiName", "_offset", "_placement"];
+    _x params ["_explosive", "_endTime", "_object", "_uiName", "_offset", "_placement", "_clockTarget"];
 
     // Detonated, defused or deleted, or the setting was turned off
     if (isNull _explosive || {!GVAR(showTimerScreen)}) then {
@@ -37,7 +37,14 @@ GVAR(timerScreens) = GVAR(timerScreens) select {
         private _display = findDisplay _uiName;
 
         if (!isNull _display && {_object distance _cameraPos < TIMER_SCREEN_RANGE}) then {
-            private _timeLeft = ceil ((_endTime - CBA_missionTime) max 0);
+            // Read off the in-game clock if the timer follows it, so that the screen only ticks faster or slower if the time multiplier changes
+            private _timeLeft = if (_clockTarget isEqualTo []) then {
+                _endTime - CBA_missionTime
+            } else {
+                _clockTarget call FUNC(getClockTimeLeft)
+            };
+
+            _timeLeft = ceil (_timeLeft max 0);
 
             // Hours and minutes if there are too many minutes for two digits
             if (_timeLeft >= 6000) then {

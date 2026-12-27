@@ -219,6 +219,16 @@ class CfgVehicles {
     class ACE_Explosives_TimerScreen_Satchel: ACE_Explosives_TimerScreen {
         _generalMacro = "ACE_Explosives_TimerScreen_Satchel";
         model = QPATHTOF(data\ace_timer_satchel.p3d);
+        hiddenSelections[] = {"screen", "cord_1", "cord_2", "cord_3", "cord_4", "cord_5", "cord_6"};
+        hiddenSelectionsTextures[] = {
+            "#(argb,8,8,3)color(0,0,0,1,CO)",
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa)
+        };
         GVAR(variants)[] = {"cord_1", "cord_2", "cord_3", "cord_4", "cord_5", "cord_6"}; // Only one of these selections is shown
     };
 

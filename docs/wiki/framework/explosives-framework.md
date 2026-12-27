@@ -239,4 +239,4 @@ ace_explosives_setShotParents = true;
 | Event Key | Parameters | Locality | Type | Description |
 |----------|---------|---------|---------|---------|
 |`ace_explosives_timerStarted` | [_explosive, _delay, _trigger, _unit] | Global | Listen | After a time bomb's timer set |
-|`ace_explosives_timerUpdated` | [_explosive, _detonationTime, _isCorrection] | Global | Listen | After a time bomb's timer set, and each time its detonation time (`CBA_missionTime`) changes because it follows the in-game clock. Also raised for players who join later |
+|`ace_explosives_timerUpdated` | [_explosive, _detonationTime, _isCorrection, _clockTarget] | Global | Listen | After a time bomb's timer set, and each time its detonation time (`CBA_missionTime`) changes because it follows the in-game clock. `_clockTarget` is the in-game day number and time of day (in hours) it detonates at, or an empty array if the timer runs in real time. Also raised for players who join later |

@@ -9,6 +9,7 @@
  * 0: Explosive <OBJECT>
  * 1: Detonation time (CBA_missionTime) <NUMBER>
  * 2: Detonation time of a running timer was corrected <BOOL> (default: false)
+ * 3: Day and time of day the explosive detonates at, counts down in in-game time if given <ARRAY> (default: [])
  *
  * Return Value:
  * None
@@ -19,8 +20,8 @@
  * Public: No
  */
 
-params [["_explosive", objNull, [objNull]], ["_endTime", 0, [0]], ["_isCorrection", false, [false]]];
-TRACE_3("setTimerScreen",_explosive,_endTime,_isCorrection);
+params [["_explosive", objNull, [objNull]], ["_endTime", 0, [0]], ["_isCorrection", false, [false]], ["_clockTarget", [], [[]]]];
+TRACE_4("setTimerScreen",_explosive,_endTime,_isCorrection,_clockTarget);
 
 // Explosive can already be gone for JIP clients
 if (isNull _explosive) exitWith {};
@@ -32,7 +33,10 @@ if (_index != -1) exitWith {
 
     // If the explosive has several timers, the first one to run out detonates it
     // A corrected time replaces the one shown, also if another timer of the explosive runs out earlier
-    _timerScreen set [1, [(_timerScreen select 1) min _endTime, _endTime] select _isCorrection];
+    if (_isCorrection || {_endTime < _timerScreen select 1}) then {
+        _timerScreen set [1, _endTime];
+        _timerScreen set [6, _clockTarget];
+    };
 };
 
 if (!GVAR(showTimerScreen)) exitWith {};
@@ -60,23 +64,30 @@ private _uiName = if (GVAR(timerScreensUnused) isEqualTo []) then {
 };
 
 // Put in place by the PFH, as explosives are still turned after their timer was started
-private _object = createSimpleObject [_class, [0, 0, 0], true];
+// Not a simple object, as the game often does not draw ones as small as this
+private _object = createVehicleLocal [_class, [0, 0, 0], [], 0, "CAN_COLLIDE"];
+_object enableSimulation false;
+_object allowDamage false;
 _object setObjectTexture [0, format ['#(rgb,256,128,1)ui("%1","%2")', QGVAR(timerScreenUI), _uiName]];
 
 // Show only one variant of the screen's model. It has to be the same one for all players, so it depends on the net ID
-private _variants = getArray (configFile >> "CfgVehicles" >> _class >> QGVAR(variants));
+private _screenConfig = configOf _object;
+private _variants = getArray (_screenConfig >> QGVAR(variants));
 
 if (_variants isNotEqualTo []) then {
     // Net IDs of explosives often have the same distance to each other, the golden ratio spreads them evenly
     private _id = parseNumber ((netId _explosive splitString ":") param [1, "0"]);
     private _shown = floor (((_id % 1000) * 0.618034 % 1) * count _variants);
+    private _selections = getArray (_screenConfig >> "hiddenSelections");
 
     {
-        _object hideSelection [_x, _forEachIndex != _shown];
+        if (_forEachIndex != _shown) then {
+            _object setObjectTexture [_selections find _x, ""];
+        };
     } forEach _variants;
 };
 
-GVAR(timerScreens) pushBack [_explosive, _endTime, _object, _uiName, [_position, vectorNormalized _vectorDir, vectorNormalized _vectorUp, _scale], []];
+GVAR(timerScreens) pushBack [_explosive, _endTime, _object, _uiName, [_position, vectorNormalized _vectorDir, vectorNormalized _vectorUp, _scale], [], _clockTarget];
 
 if (count GVAR(timerScreens) == 1) then {
     [LINKFUNC(updateTimerScreens), 0.25] call CBA_fnc_addPerFrameHandler;

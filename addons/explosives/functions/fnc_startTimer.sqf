@@ -29,16 +29,24 @@ if (!isServer) exitWith {
     [QGVAR(startTimer), _this] call CBA_fnc_serverEvent;
 };
 
+// Detonates at a day and time of day, so that changes to the time multiplier and skipped time are accounted for
+// Time of day is not limited to 24 hours if the explosive detonates on a later day
+private _clockTarget = [];
+
+if (_followClock) then {
+    (call FUNC(getClockTime)) params ["_day", "_dayTime"];
+    _clockTarget = [_day, _dayTime + _delay * timeMultiplier / 3600];
+};
+
 // Tell everyone when the explosive detonates, also JIP clients, for as long as it exists
 private _endTime = CBA_missionTime + _delay;
-private _jipID = [QGVAR(timerUpdated), [_explosive, _endTime, false]] call CBA_fnc_globalEventJIP;
+private _jipID = [QGVAR(timerUpdated), [_explosive, _endTime, false, _clockTarget]] call CBA_fnc_globalEventJIP;
 [_jipID, _explosive] call CBA_fnc_removeGlobalEventJIP;
 
 if (_followClock) then {
-    // Time left is counted in in-game time, so that changes to the time multiplier and skipped time are accounted for
     [{
         params ["_args", "_pfhID"];
-        _args params ["_explosive", "_trigger", "_unit", "_jipID", "_endTime", "_clockTimeLeft", "_lastDay", "_lastDayTime", "_lastCorrection"];
+        _args params ["_explosive", "_trigger", "_unit", "_jipID", "_endTime", "_clockTarget", "_lastCorrection"];
 
         if (isNull _explosive) exitWith {
             _pfhID call CBA_fnc_removePerFrameHandler;
@@ -46,9 +54,7 @@ if (_followClock) then {
         };
 
         // Clock can also be set back or to another day
-        (call FUNC(getClockTime)) params ["_day", "_dayTime"];
-
-        _clockTimeLeft = _clockTimeLeft - ((_day - _lastDay) * 24 + _dayTime - _lastDayTime) * 3600;
+        private _clockTimeLeft = _clockTarget call FUNC(getClockTimeLeft);
 
         if (_clockTimeLeft <= 0) exitWith {
             TRACE_1("Explosive detonating from clock timer",_explosive);
@@ -59,20 +65,16 @@ if (_followClock) then {
             [_unit, -1, [_explosive, 0], _trigger] call FUNC(detonateExplosive);
         };
 
-        _args set [5, _clockTimeLeft];
-        _args set [6, _day];
-        _args set [7, _dayTime];
-
-        // Correct the countdown if the clock runs differently than expected
+        // Correct the detonation time if the clock runs differently than expected
         // At most once a second, as missions can also speed up time by skipping it in small steps
         private _newEndTime = CBA_missionTime + _clockTimeLeft / timeMultiplier;
 
         if (abs (_newEndTime - _endTime) > 1 && {CBA_missionTime - _lastCorrection >= 1}) then {
             _args set [4, _newEndTime];
-            _args set [8, CBA_missionTime];
-            [QGVAR(timerUpdated), [_explosive, _newEndTime, true], _jipID] call CBA_fnc_globalEventJIP;
+            _args set [6, CBA_missionTime];
+            [QGVAR(timerUpdated), [_explosive, _newEndTime, true, _clockTarget], _jipID] call CBA_fnc_globalEventJIP;
         };
-    }, 0.25, [_explosive, _trigger, _unit, _jipID, _endTime, _delay * timeMultiplier] + call FUNC(getClockTime) + [-1]] call CBA_fnc_addPerFrameHandler;
+    }, 0.25, [_explosive, _trigger, _unit, _jipID, _endTime, _clockTarget, -1]] call CBA_fnc_addPerFrameHandler;
 } else {
     [{
         params ["_explosive", "_trigger", "_unit", "_jipID"];

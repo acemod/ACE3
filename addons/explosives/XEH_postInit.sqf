@@ -114,7 +114,10 @@ if (!hasInterface) exitWith {};
 
 #include "initKeybinds.inc.sqf"
 
-[QGVAR(timerUpdated), LINKFUNC(setTimerScreen)] call CBA_fnc_addEventHandler;
+// Units play a gesture when they place the explosive, its screen turns on when their hand reaches it
+[QGVAR(timerUpdated), {
+    [LINKFUNC(setTimerScreen), _this, TIMER_GESTURE_DELAY] call CBA_fnc_waitAndExecute;
+}] call CBA_fnc_addEventHandler;
 
 ["ace_interactMenuOpened", {
     // Cancel placement if interact menu opened
