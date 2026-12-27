@@ -46,7 +46,9 @@ private _validItem = if (_item isEqualType "") then {
     {_ignoreInteraction || {([_item, _vehicle] call EFUNC(interaction,getInteractionDistance)) < MAX_LOAD_DISTANCE}} &&
     {!(_item getVariable [QEGVAR(cookoff,isCookingOff), false])} && // do not load items that are cooking off
     {isNull (_item getVariable [QEGVAR(refuel,nozzle), objNull])} && // objects which have a refueling nozzle connected to them cannot be loaded
-    {isNull (_item getVariable [QEGVAR(refuel,ownedNozzle), objNull])} // fuel sources which have their nozzle out cannot be loaded
+    {isNull (_item getVariable [QEGVAR(refuel,ownedNozzle), objNull])} && // fuel sources which have their nozzle out cannot be loaded
+    {isNull (_item getVariable [QEGVAR(rewater,nozzle), objNull])} && // same for water tanks
+    {isNull (_item getVariable [QEGVAR(rewater,ownedNozzle), objNull])}
 };
 
 _validItem &&

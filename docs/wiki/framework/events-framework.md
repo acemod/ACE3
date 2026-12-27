@@ -112,6 +112,15 @@ MenuType: 0 = Interaction, 1 = Self Interaction
 |`ace_refuel_tick` | [_source, _target, _amount, _refuelContainer, _nozzle] | Local | Listen | Amount of fuel transferred in a tick |
 |`ace_refuel_stopped` | [_source, _target, _nozzle] | Local | Listen | Refuelling has stopped |
 
+### 2.9 Rewater (`ace_rewater`)
+
+| Event Key | Parameters | Locality | Type | Description |
+|---------- |------------|----------|------|-------------|
+|`ace_rewater_sourceInitialized` | [_source] | Global | Listen | Object was made into a water source by script, not raised for objects that already are a water source from config |
+|`ace_rewater_started` | [_source, _target, _nozzle, _unit] | Global | Listen | Pumping has started |
+|`ace_rewater_tick` | [_source, _target, _amount, _nozzle] | Server | Listen | Amount of water transferred in a tick |
+|`ace_rewater_stopped` | [_source, _target, _nozzle, _reason, _amount] | Global | Listen | Pumping has stopped, reason is `"full"`, `"empty"`, `"manual"` or `"disconnected"` |
+
 ### 2.10 Cook Off (`ace_cookoff`)
 
 | Event Key | Parameters | Locality | Type | Description |
