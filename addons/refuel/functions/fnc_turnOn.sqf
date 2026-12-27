@@ -32,4 +32,4 @@ _nozzle setVariable [QGVAR(user), _unit, true];
 // Only play start/stop sounds for nozzles
 if (_nozzle getVariable [QGVAR(jerryCan), false]) exitWith {};
 
-[_nozzle, QGVAR(nozzle_start), nil, true, false, true] call CBA_fnc_globalSay3D;
+[_nozzle] call FUNC(startSound);
