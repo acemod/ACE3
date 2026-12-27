@@ -35,7 +35,8 @@ private _category = format ["ACE %1", LLSTRING(Module_DisplayName)];
     [LSTRING(earplugsVolume_DisplayName), LSTRING(earplugsVolume_Description)],
     _category,
     [0, 1, 0.5, 1],
-    1
+    1,
+    {call FUNC(applySettings)}
 ] call CBA_fnc_addSetting;
 
 [
