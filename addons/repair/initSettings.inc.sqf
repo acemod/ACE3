@@ -61,6 +61,14 @@ private _catFullRepair = [_category, LLSTRING(fullRepair)];
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(spareTrackRepairAmount), "SLIDER",
+    [LSTRING(spareTrackRepairAmount_DisplayName), LSTRING(spareTrackRepairAmount_Description)],
+    _category,
+    [0.05, 1, 1, 0, true],
+    true // isGlobal
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(repairDamageThreshold), "SLIDER",
     [LSTRING(repairDamageThreshold_name), LSTRING(repairDamageThreshold_description)],
     _category,

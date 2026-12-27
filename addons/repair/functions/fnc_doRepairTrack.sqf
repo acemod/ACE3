@@ -34,10 +34,17 @@ if ((damage _track) >= 1) exitWith {};
 
 // get current hitpoint damage
 private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
-private _damageRepaired = (1 - (damage _track)) / 4; // require 4 tracks to fully replace one side
+// A damaged spare track repairs less
+private _damageRepaired = GVAR(spareTrackRepairAmount) * (1 - (damage _track));
+
+_hitPointDamage = _hitPointDamage - _damageRepaired;
+
+// Also prevents a tiny rest from rounding, which would require another track
+if (_hitPointDamage < 0.01) then {
+    _hitPointDamage = 0;
+};
 
 // don't die by spawning / moving the wheel
-_hitPointDamage = (_hitPointDamage - _damageRepaired) min 0;
 deleteVehicle _track;
 
 // raise event to set the new hitpoint damage

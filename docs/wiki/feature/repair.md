@@ -36,6 +36,7 @@ Adds a more realistic repair system.
 - Drag the spare next to the wheel/track that needs replacing
 - Remove the damaged wheel (not needed for track repair)
 - Install new wheel or track
+- By default, one undamaged spare track repairs a damaged or destroyed track fully, a damaged spare track repairs less. The setting `Spare Track Repair Amount` (`ace_repair_spareTrackRepairAmount`) changes how much each spare track repairs.
 
 ### 2.2 Repairing hitpoints
 
