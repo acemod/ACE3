@@ -47,7 +47,7 @@ Code is run each time ACE3 calculates the value, so keep it short. That is every
 
 Works in `config.cpp` of mods and `description.ext` of missions. No dependency on ACE3 is needed, sources for targets that don't exist are ignored.
 
-`code` is the name of a function or code. The unit is passed as `_this` (`objNull` for the temperature) and a number has to be returned.
+`code` is a number, the name of a function or code. For functions and code, the unit is passed as `_this` (`objNull` for the temperature) and a number has to be returned. Functions have to exist before the target is used for the first time, so define them in `CfgFunctions` or preInit.
 
 ```cpp
 class CBA_Modifiers {
@@ -61,7 +61,7 @@ class CBA_Modifiers {
     class ace_weather_temperature {
         class Sources {
             class my_mission {
-                code = "-5";
+                code = -5;
             };
         };
     };
