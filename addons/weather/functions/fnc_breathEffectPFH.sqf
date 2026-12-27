@@ -67,9 +67,12 @@ private _canDetectSpeaking = !isNil QEFUNC(nametags,isSpeaking);
         // Randomize so that units don't breathe in sync
         private _interval = linearConversion [0, 1, _exertion, 4, 1.5, true];
 
-        // Same interval as the breathing sounds of advanced fatigue. The player's own breath is triggered by the sounds
-        if (!_isPlayer && {_fatigue > 0.4}) then {
-            _interval = _interval min (1 max (floor (9 - 10 * _fatigue) + 1));
+        if (_fatigue > 0.4) then {
+            // Same interval as the breathing sounds of advanced fatigue
+            private _soundInterval = 1 max (floor (9 - 10 * _fatigue) + 1);
+
+            // The player's own breath is triggered by the sounds, so wait for the next one instead of breathing in between
+            _interval = [_interval min _soundInterval, _soundInterval + 1.5] select _isPlayer;
         };
 
         _x setVariable [QGVAR(nextBreath), CBA_missionTime + _interval * (0.85 + random 0.3)];
