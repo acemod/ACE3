@@ -23,11 +23,11 @@ TRACE_4("params",_unit,_weapon,_canUnjam,_jamType);
 
 // a weapon with a failure to fire or dud type jam will be unjammed from cooking off
 // this is first so that the fired event from the cookoff can also cause a jam
-if (_canUnjam && {_jamType in ["Fire","Dud"]}) then {
+if (_canUnjam && {_jamType in ["fire", "dud"]}) then {
     [_unit, currentMuzzle _unit, true] call FUNC(clearJam);
 
     // clearJam will remove a dud round, but so will the forced fire, so give back the lost round and shoot it
-    if (_jamType isEqualTo "Dud") then {
+    if (_jamType isEqualTo "dud") then {
         _unit setAmmo [_weapon, (_unit ammo _weapon) + 1];
     };
 };

@@ -53,9 +53,9 @@ if (_weapon in _jammedWeapons) then {
             _unit setVariable [QGVAR(jammedWeapons), _jammedWeapons];
 
             // If the round is a dud eject the round
-            if (_unit getVariable [format [QGVAR(%1_jamType), _weapon], "None"] isEqualTo "Dud") then {
+            if (_unit getVariable [format [QGVAR(%1_jamType), _weapon], "None"] isEqualTo "dud") then {
                 private _ammo = _unit ammo _weapon;
-                _unit setAmmo [_weapon, _ammo - 1];
+                _unit setAmmo [_weapon, (_ammo - 1) max 0]; // a negative count would fill the magazine
             };
 
             _unit setVariable [format [QGVAR(%1_jamType), _weapon], "None"];
