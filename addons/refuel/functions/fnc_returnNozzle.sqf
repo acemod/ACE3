@@ -55,11 +55,11 @@ if (isNull _nozzle || {_source != _nozzle getVariable [QGVAR(source), objNull]})
 
         [_source, "blockEngine", QUOTE(ADDON), false] call EFUNC(common,statusEffect_set);
     },
+    {},
+    LLSTRING(returnAction),
     {
         ((_this select 0) call EFUNC(interaction,getInteractionDistance)) <= REFUEL_ACTION_DISTANCE &&
         {(_this select 0) call FUNC(canReturnNozzle)}
     },
-    LLSTRING(returnAction),
-    {true},
     [INTERACT_EXCEPTIONS]
 ] call EFUNC(common,progressBar);
