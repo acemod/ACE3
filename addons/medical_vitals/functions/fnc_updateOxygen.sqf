@@ -66,7 +66,7 @@ private _capture = 1 max ((_po2 / IDEAL_PPO2) ^ (-_po2 * 3));
 private _positiveChange = _heartRate * 0.00368 * _oxygenSaturation * _capture;
 
 private _breathingEffectiveness = 1;
-// Only used with older CBA versions
+// Factors added with FUNC(addSpO2DutyFactor)
 {
     _breathingEffectiveness = if (_y isEqualType 0) then {
         _breathingEffectiveness * _y

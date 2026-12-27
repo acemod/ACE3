@@ -24,7 +24,7 @@ params ["_gearMass", "_terrainGradient", "_terrainFactor", "_speed"];
 // Get the current duty
 private _duty = GVAR(animDuty);
 
-// Only used with older CBA versions
+// Factors added with FUNC(addDutyFactor)
 {
     _duty = if (_x isEqualType 0) then {
         _duty * _x

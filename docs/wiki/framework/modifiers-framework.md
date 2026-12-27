@@ -16,7 +16,7 @@ version:
 
 Some values in ACE3 can be changed by any number of mods and missions at the same time. This uses CBA Modifiers and requires a CBA version that includes `CBA_fnc_addModifier`. With older versions of CBA the entries below have no effect.
 
-The functions `ace_advanced_fatigue_fnc_addDutyFactor`, `ace_medical_vitals_fnc_addSpO2DutyFactor`, `ace_common_fnc_addSwayFactor` and `ace_weather_fnc_setTemperatureShift` still work. They add their factor to the same targets, so don't add the same factor twice.
+The functions `ace_advanced_fatigue_fnc_addDutyFactor`, `ace_medical_vitals_fnc_addSpO2DutyFactor`, `ace_common_fnc_addSwayFactor` and `ace_weather_fnc_setTemperatureShift` still work. Their factors are combined with the sources of the same target, so don't add the same factor twice. They have to be removed with the matching ACE3 function, not with `CBA_fnc_removeModifier`.
 
 | Target | Combined by | Meaning |
 | ------ | ----------- | ------- |
