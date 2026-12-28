@@ -2466,8 +2466,8 @@
             <Ukrainian>Двигун має бути вимкнений для ремонту</Ukrainian>
         </Key>
         <Key ID="STR_ACE_Repair_spareTrackRepairAmount_Description">
-            <English>How much of a damaged or destroyed track one undamaged spare track repairs. A damaged spare track repairs less.\n100% means one spare track repairs all damage.</English>
-            <German>Wie viel einer beschädigten oder zerstörten Kette eine unbeschädigte Ersatzkette repariert. Eine beschädigte Ersatzkette repariert weniger.\n100% bedeutet, dass eine Ersatzkette den gesamten Schaden repariert.</German>
+            <English>How much of a damaged or destroyed track one undamaged spare track repairs. A damaged spare track repairs less.\n100% means one spare track repairs all damage. At 0%, a spare track is used up without repairing anything.</English>
+            <German>Wie viel einer beschädigten oder zerstörten Kette eine unbeschädigte Ersatzkette repariert. Eine beschädigte Ersatzkette repariert weniger.\n100% bedeutet, dass eine Ersatzkette den gesamten Schaden repariert. Bei 0% wird eine Ersatzkette verbraucht, ohne etwas zu reparieren.</German>
         </Key>
         <Key ID="STR_ACE_Repair_spareTrackRepairAmount_DisplayName">
             <English>Spare Track Repair Amount</English>

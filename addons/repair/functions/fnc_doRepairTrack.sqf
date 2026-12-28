@@ -29,13 +29,16 @@ if ((isNull _track) || {!([_unit, _track, ["isNotDragging", "isNotCarrying", "is
     ERROR_1("Bad Track %1",_claimedObjects);
 };
 
+// get track's damage
+private _trackDamage = damage _track;
+
 // can't use a destroyed track
-if ((damage _track) >= 1) exitWith {};
+if (_trackDamage >= 1) exitWith {};
 
 // get current hitpoint damage
 private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
 // A damaged spare track repairs less
-private _damageRepaired = GVAR(spareTrackRepairAmount) * (1 - (damage _track));
+private _damageRepaired = GVAR(spareTrackRepairAmount) * (1 - _trackDamage);
 
 _hitPointDamage = _hitPointDamage - _damageRepaired;
 
