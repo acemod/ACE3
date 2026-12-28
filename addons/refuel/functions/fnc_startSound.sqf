@@ -26,7 +26,7 @@ if (isNull _nozzle) exitWith {};
 
 TRACE_1("startSound",_nozzle);
 
-if (isNil {_nozzle getVariable QGVAR(soundID)}) then {
+if (_nozzle isNil QGVAR(soundID)) then {
     _nozzle addEventHandler ["Deleted", {
         params ["_nozzle"];
 
