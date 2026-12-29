@@ -91,23 +91,21 @@ private _temp = 1 max (_unit getVariable [format [QGVAR(%1_temp), _weapon], 0]);
     };
 }, true]) params ["_jamTypesAllowed", "_weights"];
 
-private _index = _jamTypesAllowed find "dud";
-
-if (_index != -1) then {
-    _weights set [_index, (_weights select _index) * 5 / (_temp / 5)];
-};
-
 // if _jamType was given as a param when the function called check validity and select randomly if not valid.
 private _lowerJamType = toLowerANSI _jamType;
+
 if !(_lowerJamType in _jamTypesAllowed) then {
-if !(_lowerJamType in _jamTypesAllowed) then {
+    if (_jamType != "") then {
+        ERROR_2("Weapon '%1' has attempted to jam with unexpected value '%2'. Expected values are 'Eject', 'Extract', 'Feed', 'Fire', 'Dud'.",_weapon,_jamType);
+    };
+
     private _index = _jamTypesAllowed find "dud";
+
     if (_index != -1) then {
         _weights = +_weights;
         _weights set [_index, (_weights select _index) * 25 / _temp];
     };
-        ERROR_2("Weapon '%1' has attempted to jam with unexpected value '%2'. Expected values are 'Eject', 'Extract', 'Feed', 'Fire', 'Dud'.",_weapon,_jamType);
-    };
+
     _lowerJamType = _jamTypesAllowed selectRandomWeighted _weights;
 };
 
