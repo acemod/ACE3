@@ -84,6 +84,11 @@ class CfgPatches {
             QGVAR(RemoveFullAceArsenal)
         };
     };
+    class GVAR(phone): ADDON {
+        units[] = {
+            QGVAR(modulePhoneMessage)
+        };
+    };
     class GVAR(fire): ADDON {
         units[] = {
             QGVAR(moduleBurn)
@@ -110,6 +115,7 @@ class ACE_Curator {
     GVAR(fastroping) = "ace_fastroping";
     GVAR(pylons) = "ace_pylons";
     GVAR(arsenal) = "ace_arsenal";
+    GVAR(phone) = "ace_phone";
     GVAR(fire) = "ace_fire";
     GVAR(trenches) = "ace_trenches";
     GVAR(spectator) = "ace_spectator";
