@@ -48,6 +48,22 @@
             <Turkish>Bloke Edilmiş</Turkish>
             <Ukrainian>Заблоковано</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Explosives_CellphoneRingsMax_Description">
+            <English>Maximum number of times an explosive rings before it is detonated by a cellphone.</English>
+            <German>Wie oft ein Sprengsatz höchstens klingelt, bevor er per Telefon gezündet wird.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_CellphoneRingsMax_DisplayName">
+            <English>Maximum Rings Before Detonation</English>
+            <German>Maximales Klingeln vor der Zündung</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_CellphoneRingsMin_Description">
+            <English>Minimum number of times an explosive rings before it is detonated by a cellphone.</English>
+            <German>Wie oft ein Sprengsatz mindestens klingelt, bevor er per Telefon gezündet wird.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_CellphoneRingsMin_DisplayName">
+            <English>Minimum Rings Before Detonation</English>
+            <German>Minimales Klingeln vor der Zündung</German>
+        </Key>
         <Key ID="STR_ACE_Explosives_Clear">
             <English>Clear</English>
             <Czech>Čistý</Czech>

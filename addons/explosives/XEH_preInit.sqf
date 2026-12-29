@@ -12,6 +12,7 @@ PREP_RECOMPILE_END;
 
 GVAR(defusalKits) = keys (uiNamespace getVariable QGVAR(defusalKits));
 GVAR(detonators) = keys (uiNamespace getVariable QGVAR(detonators));
+GVAR(detonatorAliases) = uiNamespace getVariable QGVAR(detonatorAliases);
 
 GVAR(activeTrigger) = "";
 
@@ -19,6 +20,7 @@ GVAR(detonationHandlers) = [];
 GVAR(excludedMines) = [];
 
 GVAR(placedCount) = 0;
+GVAR(lastDialTone) = -DIAL_TONE_INTERVAL; // Mission time
 GVAR(cellphoneIEDs) = createHashMap;
 
 if (hasInterface) then {

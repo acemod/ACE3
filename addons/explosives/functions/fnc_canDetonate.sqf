@@ -17,4 +17,4 @@
 
 params [["_unit", objNull, [objNull]]];
 
-alive _unit && {_unit call FUNC(hasPlacedExplosives)} && {(GVAR(detonators) findAny (_unit call EFUNC(common,uniqueItems))) != -1} // return
+alive _unit && {_unit call FUNC(hasPlacedExplosives)} && {(_unit call FUNC(getDetonators)) isNotEqualTo []} // return
