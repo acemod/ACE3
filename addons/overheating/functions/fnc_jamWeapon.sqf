@@ -100,7 +100,12 @@ if (_index != -1) then {
 // if _jamType was given as a param when the function called check validity and select randomly if not valid.
 private _lowerJamType = toLowerANSI _jamType;
 if !(_lowerJamType in _jamTypesAllowed) then {
-    if (_lowerJamType != "") then {
+if !(_lowerJamType in _jamTypesAllowed) then {
+    private _index = _jamTypesAllowed find "dud";
+    if (_index != -1) then {
+        _weights = +_weights;
+        _weights set [_index, (_weights select _index) * 25 / _temp];
+    };
         ERROR_2("Weapon '%1' has attempted to jam with unexpected value '%2'. Expected values are 'Eject', 'Extract', 'Feed', 'Fire', 'Dud'.",_weapon,_jamType);
     };
     _lowerJamType = _jamTypesAllowed selectRandomWeighted _weights;
