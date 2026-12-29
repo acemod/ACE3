@@ -23,6 +23,8 @@ Adds a mobile phone. Every phone has its own number and keeps it when it changes
 - Call numbers set up by the mission or send messages to them, e.g. to open a gate.
 - Find contacts in the mission, e.g. on documents or laptops.
 - Detonate explosives, in the same way as the Cellphone of ACE Explosives.
+- Use the alarm and the timer.
+- Play Snake.
 
 ## 2. Usage
 
@@ -119,7 +121,31 @@ Phones of other players show all contacts on the phone, but only those from the 
 
 Explosives with a cellphone are in the folder `Explosives` at the top of the contacts. It is only shown while there are any. Their numbers are saved on the phone, so whoever has it can detonate them.
 
-### 2.9 Modules
+### 2.9 Alarm and timer
+They are in the menu under `Apps`. Enter four digits and press the left key. The left key also deletes an alarm or stops a timer that is running.
+
+- The alarm uses the time of the mission and rings once, today or tomorrow. It also rings if the time was skipped.
+- The timer uses minutes and seconds.
+- `Real Time` shows the time of your computer. Enter four digits for an alarm that uses this time.
+
+The alarm and the timer are shown on the start screen. All of them keep running when the phone is put away. The phone rings with its ringtone and volume, so people nearby can hear it. The left key, the call key or the end key stops it.
+
+There is no sound if the phone is switched off, or if the player doesn't carry it anymore. An alarm or timer that is due in the meantime is lost. Somebody else who gets the phone doesn't get its alarm or timer.
+
+The alarm in `Real Time` belongs to the player instead of the phone. It is saved in the player profile and stays set after respawning and in other missions. It beeps like an alarm clock instead of playing the ringtone, but also depends on the volume. If the player has no phone that is switched on, or another alarm is not confirmed yet, it rings up to an hour later as soon as possible.
+
+### 2.10 Snake
+Select `Apps` and then `Snake` in the menu. Eat to grow and get points, and don't hit the walls or yourself. The snake gets faster over time.
+
+| Key | Keyboard |
+| --- | -------- |
+| 2 and 8, or up and down | <kbd>↑</kbd> and <kbd>↓</kbd>, or <kbd>Num 8</kbd> and <kbd>Num 2</kbd> |
+| 4 and 6 for left and right | <kbd>←</kbd> and <kbd>→</kbd>, or <kbd>Num 4</kbd> and <kbd>Num 6</kbd> |
+| Left key below the display to start, pause and continue | <kbd>Enter</kbd> or <kbd>Num Enter</kbd> |
+
+Incoming calls, alarms, leaving the game and closing the phone pause it. It can be continued later in the same mission. The best result is saved in the player profile, also from games that are not finished.
+
+### 2.11 Modules
 Mission makers can use these modules in Eden Editor:
 
 - `Phone Number`: Something happens when the number is called or gets a message.
@@ -137,7 +163,7 @@ The first phone of a player is their personal one. By default, its number is bas
 Every number only exists once. If a player without their personal phone gets a new one, e.g. after respawning or because the old one was stolen, the number moves to the new phone together with all messages, contacts and explosives. If the old phone still exists, its SIM card is blocked:
 
 - It has no number and no network anymore, so it can't call, be called, send messages, detonate explosives or be tracked. A call ends at once.
-- Everything that was on it until then can still be read, except for contacts on the card. Applications still work.
+- Everything that was on it until then can still be read, except for contacts on the card. The alarm, the timer and the applications still work.
 - It stays blocked, also if the owner gets it back.
 
 The personal phone in a saved loadout counts as a new one if the old phone still exists.

@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: OverlordZorn
- * Handles a key while a call is shown. Calls of the mission can be answered or declined, everything else is silenced.
+ * Handles a key while a call or an alarm is shown. Calls of the mission can be answered or declined, everything else is silenced.
  *
  * Arguments:
  * 0: Key <STRING>

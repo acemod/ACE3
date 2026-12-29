@@ -51,7 +51,7 @@ if (!_isOn) then {
 
 private _field = []; // Arguments of FUNC(drawField)
 
-// Calls are shown on the start screen and in applications
+// Calls and alarms are shown on the start screen and in applications
 private _notice = if (GVAR(state) == STATE_APP || {GVAR(state) == STATE_IDLE && {GVAR(input) == ""}}) then {
     call FUNC(getNotice)
 } else {
@@ -99,6 +99,17 @@ switch ([GVAR(state), SCREEN_NOTICE] select (_notice isNotEqualTo [])) do {
             };
         };
         _softkey = LLSTRING(Menu);
+
+        // Alarm and timer that are set
+        private _alarms = [];
+        {
+            private _time = [GVAR(device), _x] call FUNC(getAlarmText);
+
+            if (_time != "") then {
+                _alarms pushBack format ["%1 %2", [LLSTRING(Alarm), LLSTRING(Timer)] select _x, _time];
+            };
+        } forEach [CLOCK_ALARM, CLOCK_TIMER];
+        _detail = _alarms joinString "  ";
     };
     case STATE_LIST: {
         _softkeyRight = LLSTRING(Back);

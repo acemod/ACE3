@@ -492,7 +492,7 @@ All of them are only executed for the player who uses the phone, in the unschedu
 
 - `onKey` gets `[_key]`: `"0"` - `"9"`, `"*"`, `"#"`, `"up"`, `"down"`, `"select"` (left key and call key) or `"clear"` (right key). The right key goes back, unless `onKey` returns `true` for it. The end key always closes the application.
 - `onDraw` is called after each key and twice a second. Call `ace_phone_fnc_updateDisplay` to update the display in the meantime.
-- Incoming calls are shown instead of the application. It doesn't get any keys until then. `ace_phone_fnc_getNotice` returns an empty array if there is nothing like that, e.g. to pause a game.
+- Incoming calls and alarms are shown instead of the application. It doesn't get any keys until then. `ace_phone_fnc_getNotice` returns an empty array if there is nothing like that, e.g. to pause a game.
 
 `onDraw` returns an array. Everything can be left out:
 

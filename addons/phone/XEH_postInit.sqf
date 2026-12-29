@@ -229,6 +229,11 @@ if (!hasInterface) exitWith {};
 
     GVAR(incoming) set [_device, [_caller, _ringID, _canAnswer]];
 
+    // An alarm continues after the call
+    if (_device in GVAR(dueAlarms)) then {
+        [QGVAR(stopRinging), [format ["%1_%2", _device, clientOwner], GVAR(alarmID)]] call CBA_fnc_globalEvent;
+    };
+
     [true, false, _device, _ringID] call FUNC(playAlert);
     call FUNC(updateDisplay);
 }] call CBA_fnc_addEventHandler;
@@ -257,6 +262,10 @@ if (!hasInterface) exitWith {};
     if !(_device in GVAR(carried)) exitWith {};
 
     (GVAR(carried) get _device) set [5, _isOn];
+
+    if (!_isOn) then {
+        [_device] call FUNC(stopAlarm);
+    };
 
     if (_device == GVAR(device)) then {
         stopSound GVAR(sound);
@@ -320,6 +329,8 @@ if (!hasInterface) exitWith {};
 // Savegames contain the contacts from back then, saving another one would overwrite newer ones in the profile
 addMissionEventHandler ["Loaded", {
     call FUNC(loadContacts);
+    GVAR(snakeBest) = SAVED_SNAKE_BEST;
+    call FUNC(loadRealAlarm);
 
     {
         if (_y select 4) then {
@@ -327,6 +338,8 @@ addMissionEventHandler ["Loaded", {
         };
     } forEach GVAR(carried);
 }];
+
+[LINKFUNC(checkAlarms), ALARM_INTERVAL] call CBA_fnc_addPerFrameHandler;
 
 if (GVAR(voiceOrder) isNotEqualTo []) then {
     [LINKFUNC(reportVoiceRooms), VOICE_ROOM_INTERVAL] call CBA_fnc_addPerFrameHandler;

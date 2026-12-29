@@ -134,6 +134,25 @@
 #define FIELD_COLUMNS 20
 #define FIELD_ROWS 9
 
+// Alarm and timer
+#define CLOCK_ALARM 0
+#define CLOCK_TIMER 1
+#define CLOCK_REAL 2 // Alarm with the time of the computer
+#define REAL_ALARM_KEY "" // Belongs to the player instead of a phone
+#define REAL_ALARM_MAX_DELAY 60 // Minutes, e.g. if the game wasn't running
+#define ALARM_INTERVAL 0.5 // Between two checks
+#define ALARM_RINGS 3 // Each one takes RING_DURATION
+
+// Snake
+#define SNAKE_LENGTH 4 // At the start
+#define SNAKE_SCORE (count GVAR(snake) - SNAKE_LENGTH)
+#define SNAKE_INTERVAL ((0.3 - 0.005 * SNAKE_SCORE) max 0.12) // Seconds between two steps
+#define SNAKE_TURNS_MAX 2 // Turns that can be entered ahead of time
+#define SAVED_SNAKE_BEST (([profileNamespace getVariable [QGVAR(snakeBest), 0]] param [0, 0, [0]]) max 0)
+#define SNAKE_OVER 0
+#define SNAKE_PAUSED 1
+#define SNAKE_RUNNING 2
+
 // Entering text
 #define LIST_ROWS 3
 #define TEXT_COLUMNS 18

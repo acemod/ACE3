@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: OverlordZorn
- * Returns what the open phone rings for: an incoming call.
+ * Returns what the open phone rings for: an incoming call, the alarm or the timer.
  *
  * Arguments:
  * None
@@ -23,6 +23,12 @@ if (GVAR(device) in GVAR(incoming)) exitWith {
     };
 
     [LLSTRING(IncomingCall), _caller call FUNC(getName), LLSTRING(Silence)]
+};
+
+if (GVAR(device) in GVAR(dueAlarms)) exitWith {
+    (GVAR(dueAlarms) get GVAR(device)) params ["_title", "_time"];
+
+    [_title, _time, LLSTRING(Stop)]
 };
 
 [] // return

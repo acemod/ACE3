@@ -126,6 +126,20 @@ if (hasInterface) then {
         } forEach ("true" configClasses (_x >> "ACE_Phone_Apps"));
     } forEach [configFile, missionConfigFile];
 
+    GVAR(alarms) = createHashMap; // Device class -> [day, minute] of the mission, see FUNC(getDate)
+    GVAR(timers) = createHashMap; // Device class -> mission time
+    call FUNC(loadRealAlarm);
+    GVAR(dueAlarms) = createHashMap; // Device class -> [title, time, ID, sound file or ""], until the player confirms it
+    GVAR(alarmID) = 0;
+
+    GVAR(snake) = []; // Cells from head to tail
+    GVAR(snakeState) = SNAKE_OVER;
+    GVAR(snakeDirection) = [1, 0];
+    GVAR(snakeTurns) = []; // Directions of the next steps
+    GVAR(snakeFood) = -1; // Cell
+    GVAR(snakeID) = 0; // Increases when a game starts or continues, so that older steps are ignored
+    GVAR(snakeBest) = SAVED_SNAKE_BEST;
+
     #include "initKeys.inc.sqf"
     #include "initText.inc.sqf"
 

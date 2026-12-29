@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="ACE">
     <Package name="Phone">
+        <Key ID="STR_ACE_Phone_Alarm">
+            <English>Alarm</English>
+            <German>Wecker</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Alarm_Format">
+            <English>Hours:Minutes</English>
+            <German>Stunden:Minuten</German>
+        </Key>
         <Key ID="STR_ACE_Phone_Answer">
             <English>Answer</English>
             <German>Annehmen</German>
@@ -553,6 +561,10 @@
             <English>Read</English>
             <German>Lesen</German>
         </Key>
+        <Key ID="STR_ACE_Phone_RealTime">
+            <English>Real Time</English>
+            <German>Echtzeit</German>
+        </Key>
         <Key ID="STR_ACE_Phone_RemoveFromCard">
             <English>Remove from card</English>
             <German>Von Karte löschen</German>
@@ -637,6 +649,30 @@
             <English>SIM blocked</English>
             <German>SIM gesperrt</German>
         </Key>
+        <Key ID="STR_ACE_Phone_Snake">
+            <English>Snake</English>
+            <German>Snake</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_Best">
+            <English>Best</English>
+            <German>Rekord</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_NewGame">
+            <English>New game</English>
+            <German>Neues Spiel</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_Over">
+            <English>Game over</English>
+            <German>Spiel vorbei</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_Pause">
+            <English>Pause</English>
+            <German>Pause</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Start">
+            <English>Start</English>
+            <German>Start</German>
+        </Key>
         <Key ID="STR_ACE_Phone_Stop">
             <English>Stop</English>
             <German>Stopp</German>
@@ -656,6 +692,14 @@
         <Key ID="STR_ACE_Phone_TakePhone">
             <English>Take phone</English>
             <German>Telefon nehmen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Timer">
+            <English>Timer</English>
+            <German>Timer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Timer_Format">
+            <English>Minutes:Seconds</English>
+            <German>Minuten:Sekunden</German>
         </Key>
         <Key ID="STR_ACE_Phone_Unavailable">
             <English>Unknown number</English>

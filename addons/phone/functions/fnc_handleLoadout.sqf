@@ -40,6 +40,7 @@ private _phones = (items _unit) select {IS_PHONE(_x)};
 // Forget phones that are gone
 {
     GVAR(carried) deleteAt _x;
+    [_x] call FUNC(stopAlarm);
 } forEach ((keys GVAR(carried)) - _phones);
 
 if (GVAR(device) != "" && {!(GVAR(device) in _phones)}) then {
