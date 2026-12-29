@@ -2,8 +2,6 @@
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 // Inventory context menu of the watch that is worn
 [
     "ACE_Wristwatch",

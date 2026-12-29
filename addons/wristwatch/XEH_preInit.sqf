@@ -13,9 +13,9 @@ if (hasInterface) then {
     GVAR(setField) = -1; // Index of the value that is being set, -1 if none
     GVAR(lastAdjustTime) = -1;
     // The watch keeps these three between missions
-    GVAR(use24h) = profileNamespace getVariable [QGVAR(use24h), true];
-    GVAR(useFahrenheit) = profileNamespace getVariable [QGVAR(useFahrenheit), false];
-    GVAR(dayFirst) = profileNamespace getVariable [QGVAR(dayFirst), false]; // Date page shows day-month
+    GVAR(use24h) = profileNamespace getVariable [QGVAR(use24h), true] isEqualTo true;
+    GVAR(useFahrenheit) = profileNamespace getVariable [QGVAR(useFahrenheit), false] isEqualTo true;
+    GVAR(dayFirst) = profileNamespace getVariable [QGVAR(dayFirst), false] isEqualTo true; // Date page shows day-month
     GVAR(muted) = false; // Buttons don't beep, alarm and timer only beep once
 
     GVAR(alarmTime) = [6, 0]; // Hour, minute
@@ -36,6 +36,8 @@ if (hasInterface) then {
     GVAR(displayPFH) = -1;
     GVAR(monitorPFH) = -1;
     GVAR(ringPFH) = -1;
+
+    #include "initKeybinds.inc.sqf"
 };
 
 ADDON = true;
