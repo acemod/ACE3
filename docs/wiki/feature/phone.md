@@ -72,7 +72,7 @@ Callers can't reach phones that are switched off or that nobody carries, and con
 
 Phones without reception can't call, be called or send messages. Messages arrive once there is reception again. The bars on the left side of the screen show it.
 
-Phones transmit during calls, when messages are sent or arrive, when they are switched on or off, and every few minutes to stay connected to the network (setting `Network Connection Interval`).
+Phones transmit during calls, when messages are sent or arrive, when they are switched on or off, and every few minutes to stay connected to the network (setting `Network Connection Interval`). With the mod Crows Electronic Warfare they can be tracked in the meantime, using the experimental antenna at 890 - 915 MHz. Every phone keeps its frequency during a mission. Only switching a phone off makes it invisible.
 
 ### 2.5 Ringtone and volume
 - Press the left key on the start screen to open the menu.
