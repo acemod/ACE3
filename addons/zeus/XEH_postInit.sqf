@@ -82,6 +82,15 @@ if (isServer) then {
 };
 
 if (hasInterface) then {
+    [QEGVAR(phone,messagesSent), {
+        params ["_count"];
+
+        if (_count == 0) exitWith {
+            [LSTRING(ModulePhoneMessage_NoPhone)] call FUNC(showMessage);
+        };
+
+        [LSTRING(ModulePhoneMessage_Sent), _count] call FUNC(showMessage);
+    }] call CBA_fnc_addEventHandler;
     [QGVAR(zeusCreated), {
         params ["_zeus"];
         GVAR(zeus) = _zeus;

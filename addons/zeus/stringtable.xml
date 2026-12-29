@@ -939,6 +939,54 @@
             <Turkish>Devriye ayarla</Turkish>
             <Ukrainian>Патрулювати зону</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_All">
+            <English>All players</English>
+            <German>Alle Spieler</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_DisplayName">
+            <English>Phone Message</English>
+            <German>Telefonnachricht</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Group">
+            <English>Group</English>
+            <German>Gruppe</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_NoPhone">
+            <English>No recipient has a phone</English>
+            <German>Kein Empfänger hat ein Telefon</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_NoText">
+            <English>The message has no text</English>
+            <German>Die Nachricht hat keinen Text</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Recipients">
+            <English>Recipients</English>
+            <German>Empfänger</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Sender">
+            <English>Sender</English>
+            <German>Absender</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Sender_Tooltip">
+            <English>Name or number. Only numbers can be called or answered.</English>
+            <German>Name oder Nummer. Nur Nummern können angerufen werden oder eine Antwort bekommen.</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Sent">
+            <English>Phones that get the message: %1</English>
+            <German>Telefone, die die Nachricht bekommen: %1</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Side">
+            <English>Side</English>
+            <German>Seite</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Text">
+            <English>Text</English>
+            <German>Text</German>
+        </Key>
+        <Key ID="STR_ACE_Zeus_ModulePhoneMessage_Unit">
+            <English>This unit</English>
+            <German>Diese Einheit</German>
+        </Key>
         <Key ID="STR_ACE_Zeus_ModuleRemoveACEArsenal_DisplayName">
             <English>Remove ACE Arsenal</English>
             <Czech>Odebrat plný ACE Arzenál</Czech>
