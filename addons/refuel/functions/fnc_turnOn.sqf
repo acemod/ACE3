@@ -32,4 +32,4 @@ _nozzle setVariable [QGVAR(user), _unit, true];
 // Only play start/stop sounds for nozzles
 if (_nozzle getVariable [QGVAR(jerryCan), false]) exitWith {};
 
-[_nozzle] call FUNC(startSound);
+_nozzle call FUNC(startSound);

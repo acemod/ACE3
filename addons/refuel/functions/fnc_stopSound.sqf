@@ -28,7 +28,7 @@ TRACE_1("stopSound",_nozzle);
 
 deleteVehicle (_nozzle getVariable [QGVAR(soundSource), objNull]);
 
-if (!isNil {_nozzle getVariable QGVAR(soundID)}) then {
+if !(_nozzle isNil QGVAR(soundID)) then {
     _nozzle setVariable [QGVAR(soundID), (_nozzle getVariable QGVAR(soundID)) + 1];
 };
 
