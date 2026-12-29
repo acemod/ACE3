@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACE">
+    <Package name="Phone">
+        <Key ID="STR_ACE_Phone_Alarm">
+            <English>Alarm</English>
+            <German>Wecker</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Alarm_Format">
+            <English>Hours:Minutes</English>
+            <German>Stunden:Minuten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Answer">
+            <English>Answer</English>
+            <German>Annehmen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Answered">
+            <English>Answered</English>
+            <German>Angenommen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Apps">
+            <English>Apps</English>
+            <German>Apps</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Back">
+            <English>Back</English>
+            <German>Zurück</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Busy">
+            <English>Busy</English>
+            <German>Besetzt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_CallEnded">
+            <English>Call ended</English>
+            <German>Anruf beendet</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_CallList">
+            <English>Calls</English>
+            <German>Anrufe</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Calling">
+            <English>Calling...</English>
+            <German>Rufe an...</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Connected">
+            <English>Connected</English>
+            <German>Verbunden</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ContactSaved">
+            <English>Contact saved: %1, %2</English>
+            <German>Kontakt gespeichert: %1, %2</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Contacts">
+            <English>Contacts</English>
+            <German>Kontakte</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Continue">
+            <English>Continue</English>
+            <German>Weiter</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Decline">
+            <English>Decline</English>
+            <German>Ablehnen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Delete">
+            <English>Delete</English>
+            <German>Löschen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Deleted">
+            <English>Deleted</English>
+            <German>Gelöscht</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DeliveryReports_Description">
+            <English>Shows the sender with a symbol if a message has arrived. This also tells them that the other phone is switched on.</English>
+            <German>Zeigt dem Absender mit einem Symbol, ob eine Nachricht angekommen ist. Das verrät auch, dass das andere Telefon eingeschaltet ist.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DeliveryReports_DisplayName">
+            <English>Delivery Reports</English>
+            <German>Zustellberichte</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DeliveryTime_Description">
+            <English>Messages take a random time of up to this many seconds. It is different for every phone, also if a mission sends a message to everybody.</English>
+            <German>Nachrichten brauchen eine zufällige Zeit bis zu dieser Anzahl an Sekunden. Sie ist für jedes Telefon anders, auch wenn eine Mission eine Nachricht an alle schickt.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DeliveryTime_DisplayName">
+            <English>Maximum Message Delivery Time</English>
+            <German>Maximale Laufzeit von Nachrichten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Description">
+            <English>Mobile phone with its own number.&lt;br/&gt;Can call other phones and detonate explosives.</English>
+            <German>Mobiltelefon mit eigener Nummer.&lt;br/&gt;Kann andere Telefone anrufen und Sprengsätze zünden.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Dialed">
+            <English>Dialed</English>
+            <German>Gewählt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DirectInput_Description">
+            <English>Write messages with the letters of the keyboard instead of pressing the keys of the phone repeatedly.</English>
+            <German>Nachrichten mit den Buchstaben der Tastatur schreiben, statt die Tasten des Telefons mehrfach zu drücken.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DirectInput_DisplayName">
+            <English>Direct Keyboard Input</English>
+            <German>Direkte Tastatureingabe</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_DisplayName">
+            <English>Mobile Phone</English>
+            <German>Mobiltelefon</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Empty">
+            <English>Empty</English>
+            <German>Leer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Explosives">
+            <English>Explosives</English>
+            <German>Sprengsätze</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_IncomingCall">
+            <English>Incoming call</English>
+            <German>Anruf von</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Key_Call">
+            <English>Call</English>
+            <German>Anrufen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Key_Clear">
+            <English>Delete / Back</English>
+            <German>Löschen / Zurück</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Key_Down">
+            <English>Down</English>
+            <German>Runter</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Key_End">
+            <English>End</English>
+            <German>Auflegen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Key_End_Tooltip">
+            <English>End (hold: switch on/off)</English>
+            <German>Auflegen (halten: ein-/ausschalten)</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Key_Up">
+            <English>Up</English>
+            <German>Hoch</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_MemoryFull">
+            <English>Memory full</English>
+            <German>Speicher voll</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Menu">
+            <English>Menu</English>
+            <German>Menü</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_MessageLength_Description">
+            <English>Maximum number of characters in a message written by a player. Messages sent by the mission can be longer.</English>
+            <German>Maximale Anzahl an Zeichen in einer Nachricht von Spielern. Nachrichten der Mission können länger sein.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_MessageLength_DisplayName">
+            <English>Maximum Message Length</English>
+            <German>Maximale Nachrichtenlänge</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_MessageSent">
+            <English>Message sent</English>
+            <German>Gesendet</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Messages">
+            <English>Messages</English>
+            <German>Nachrichten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Missed">
+            <English>Missed</English>
+            <German>Verpasst</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Attempts">
+            <English>Attempts</English>
+            <German>Versuche</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Attempts_Tooltip">
+            <English>How often the phone is called if nobody answers, -1 until somebody does. Phones that can't be reached are called later.</English>
+            <German>Wie oft angerufen wird, wenn niemand rangeht, -1 bis jemand rangeht. Telefone, die nicht erreichbar sind, werden später angerufen.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Caller">
+            <English>Caller</English>
+            <German>Anrufer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Caller_Tooltip">
+            <English>Name or number. Only numbers can be called back.</English>
+            <German>Name oder Nummer. Nur Nummern können zurückgerufen werden.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Code">
+            <English>Code When Answered</English>
+            <German>Code beim Annehmen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Code_Tooltip">
+            <English>Executed on the server when a player answers. Passed parameters: [unit, their number, caller, module]</English>
+            <German>Wird auf dem Server ausgeführt, wenn ein Spieler rangeht. Übergebene Parameter: [Einheit, deren Nummer, Anrufer, Modul]</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Condition_Tooltip">
+            <English>Checked on the server for every recipient. They are not called if it doesn't return true. Passed parameters: [unit, their number, module]</English>
+            <German>Wird auf dem Server für jeden Empfänger geprüft. Wenn sie nicht true ergibt, wird er nicht angerufen. Übergebene Parameter: [Einheit, deren Nummer, Modul]</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Delay_Tooltip">
+            <English>Seconds until the first attempt.</English>
+            <German>Sekunden bis zum ersten Versuch.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Description">
+            <English>Calls phones at the start of the mission, or every time the synchronized triggers are activated. Players can answer and hear a sound.</English>
+            <German>Ruft Telefone an, zum Missionsstart oder jedes Mal, wenn die synchronisierten Auslöser aktiviert werden. Spieler können rangehen und hören einen Ton.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_DisplayName">
+            <English>Phone Call</English>
+            <German>Telefonanruf</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_EndCode">
+            <English>Code At The End</English>
+            <German>Code am Ende</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_EndCode_Tooltip">
+            <English>Executed on the server at the end. Passed parameters: [unit, their number, caller, module, result]. Results: "completed", "ended" (hung up by the player) and "missed" (no attempts left)</English>
+            <German>Wird am Ende auf dem Server ausgeführt. Übergebene Parameter: [Einheit, deren Nummer, Anrufer, Modul, Ergebnis]. Ergebnisse: "completed", "ended" (vom Spieler aufgelegt) und "missed" (keine Versuche übrig)</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Pause">
+            <English>Pause</English>
+            <German>Pause</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleCall_Pause_Tooltip">
+            <English>Seconds between two attempts.</English>
+            <German>Sekunden zwischen zwei Versuchen.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleContact_ContactName_Tooltip">
+            <English>Up to 14 characters.</English>
+            <German>Bis zu 14 Zeichen.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleContact_Description">
+            <English>Adds a contact to phones for this mission. Players can also save it by interacting with synchronized objects. With synchronized triggers it is added once they are activated.</English>
+            <German>Fügt Telefonen für diese Mission einen Kontakt hinzu. Spieler können ihn auch durch Interaktion mit synchronisierten Objekten speichern. Mit synchronisierten Auslösern wird er hinzugefügt, sobald diese aktiviert werden.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleContact_DisplayName">
+            <English>Phone Contact</English>
+            <German>Telefonkontakt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Condition_Tooltip">
+            <English>Checked on the server for every recipient. They don't get the message if it doesn't return true. Passed parameters: [unit, their number, text, module]</English>
+            <German>Wird auf dem Server für jeden Empfänger geprüft. Wenn sie nicht true ergibt, bekommt er die Nachricht nicht. Übergebene Parameter: [Einheit, deren Nummer, Text, Modul]</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Delay">
+            <English>Delay</English>
+            <German>Verzögerung</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Delay_Tooltip">
+            <English>Seconds until the message is sent.</English>
+            <German>Sekunden, bis die Nachricht gesendet wird.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Description">
+            <English>Sends a message to phones at the start of the mission, or every time the synchronized triggers are activated.</English>
+            <German>Sendet eine Nachricht an Telefone, zum Missionsstart oder jedes Mal, wenn die synchronisierten Auslöser aktiviert werden.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_DisplayName">
+            <English>Phone Message</English>
+            <German>Telefonnachricht</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Numbers">
+            <English>Numbers</English>
+            <German>Nummern</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Numbers_Tooltip">
+            <English>Separated by commas. Only used for the option "Entered numbers".</English>
+            <German>Durch Kommas getrennt. Nur für die Option "Eingetragene Nummern".</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Recipients">
+            <English>Recipients</English>
+            <German>Empfänger</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Sender">
+            <English>Sender</English>
+            <German>Absender</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Sender_Tooltip">
+            <English>Name or number. Only numbers can be called or answered.</English>
+            <German>Name oder Nummer. Nur Nummern können angerufen werden oder eine Antwort bekommen.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleMessage_Text">
+            <English>Text</English>
+            <German>Text</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Code">
+            <English>Code</English>
+            <German>Code</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Code_Tooltip">
+            <English>Executed on the server. Passed parameters: [unit, their number, this number, module, text of the message]</English>
+            <German>Wird auf dem Server ausgeführt. Übergebene Parameter: [Einheit, deren Nummer, diese Nummer, Modul, Text der Nachricht]</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Condition_Tooltip">
+            <English>Checked on the server with the same parameters as the code. If it doesn't return true, callers get a busy signal and messages have no effect.</English>
+            <German>Wird auf dem Server mit denselben Parametern wie der Code geprüft. Wenn sie nicht true ergibt, hören Anrufer das Besetztzeichen und Nachrichten bewirken nichts.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_ContactName_Tooltip">
+            <English>Up to 14 characters. Leave empty to add no contact.</English>
+            <German>Bis zu 14 Zeichen. Leer lassen, um keinen Kontakt hinzuzufügen.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Cooldown">
+            <English>Cooldown</English>
+            <German>Wartezeit</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Cooldown_Tooltip">
+            <English>Seconds until the number can be used again. Busy in the meantime.</English>
+            <German>Sekunden, bis die Nummer wieder verwendet werden kann. Solange ist sie besetzt.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Description">
+            <English>Creates a phone number that does something when it is called or gets a message. With synchronized triggers it only works while they are active.</English>
+            <German>Erstellt eine Telefonnummer, bei der etwas passiert, wenn sie angerufen wird oder eine Nachricht bekommt. Mit synchronisierten Auslösern funktioniert sie nur, solange diese aktiv sind.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_DisplayName">
+            <English>Phone Number</English>
+            <German>Telefonnummer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Keyword">
+            <English>Keyword</English>
+            <German>Stichwort</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Keyword_Tooltip">
+            <English>Text a message must have, upper and lower case don't matter. Leave empty for any text.</English>
+            <German>Text, den eine Nachricht haben muss, Groß- und Kleinschreibung ist egal. Leer lassen für jeden Text.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Reply">
+            <English>Answer</English>
+            <German>Antwort</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Reply_Tooltip">
+            <English>Message the caller or sender gets from this number. Leave empty for none.</English>
+            <German>Nachricht, die der Anrufer oder Absender von dieser Nummer bekommt. Leer lassen für keine.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Sound">
+            <English>Announcement</English>
+            <German>Ansage</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Text">
+            <English>Announcement Text</English>
+            <German>Text der Ansage</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Trigger">
+            <English>Reacts To</English>
+            <German>Reagiert auf</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Trigger_Both">
+            <English>Calls and messages</English>
+            <German>Anrufe und Nachrichten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Trigger_Call">
+            <English>Calls</English>
+            <German>Anrufe</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Trigger_Message">
+            <English>Messages</English>
+            <German>Nachrichten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Uses">
+            <English>Uses</English>
+            <German>Anzahl</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleNumber_Uses_Tooltip">
+            <English>How often the number can be used, -1 for unlimited. Busy afterwards.</English>
+            <German>Wie oft die Nummer verwendet werden kann, -1 für unbegrenzt. Danach ist sie besetzt.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Calls">
+            <English>Calls</English>
+            <German>Anrufe</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Calls_Tooltip">
+            <English>One per line, oldest first: 22:30 | 5550100. The time is optional. Missed calls by default, dialed ones have a &gt; in front of the number.</English>
+            <German>Einer pro Zeile, älteste zuerst: 22:30 | 5550100. Die Uhrzeit ist optional. Normalerweise verpasste Anrufe, gewählte haben ein &gt; vor der Nummer.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Code_Tooltip">
+            <English>Executed on the server when the phone is taken. Passed parameters: [unit, number of the phone, object, module]</English>
+            <German>Wird auf dem Server ausgeführt, wenn das Telefon genommen wird. Übergebene Parameter: [Einheit, Nummer des Telefons, Objekt, Modul]</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Contacts">
+            <English>Contacts</English>
+            <German>Kontakte</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Contacts_Tooltip">
+            <English>One per line: Boris | 5550100</English>
+            <German>Einer pro Zeile: Boris | 5550100</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_DeleteObject">
+            <English>Delete Object</English>
+            <German>Objekt löschen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_DeleteObject_Tooltip">
+            <English>The object disappears when the phone is taken.</English>
+            <German>Das Objekt verschwindet, wenn das Telefon genommen wird.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Description">
+            <English>Hides a phone with contents in one of the synchronized objects, a random one if there are several. Players can take it with an interaction. With synchronized triggers it only appears once they are activated.</English>
+            <German>Versteckt ein Telefon mit Inhalt in einem der synchronisierten Objekte, bei mehreren in einem zufälligen. Spieler können es per Interaktion nehmen. Mit synchronisierten Auslösern ist es erst da, sobald diese aktiviert werden.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_DisplayName">
+            <English>Phone Object</English>
+            <German>Telefon-Objekt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Messages">
+            <English>Messages</English>
+            <German>Nachrichten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Messages_Tooltip">
+            <English>One per line, oldest first: 22:30 | Boris | Text. The time is optional. Sent ones have a &gt; in front of the name: &gt; Boris | Text</English>
+            <German>Eine pro Zeile, älteste zuerst: 22:30 | Boris | Text. Die Uhrzeit ist optional. Gesendete haben ein &gt; vor dem Namen: &gt; Boris | Text</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleObject_Number_Tooltip">
+            <English>Number of the phone. Leave empty for a random one.</English>
+            <German>Nummer des Telefons. Leer lassen für eine zufällige.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleReception_BlocksExplosives">
+            <English>Block Explosives</English>
+            <German>Sprengsätze blockieren</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleReception_BlocksExplosives_Tooltip">
+            <English>Phones can't detonate explosives in the area, including the Cellphone of ACE Explosives.</English>
+            <German>Telefone können im Gebiet keine Sprengsätze zünden, auch nicht das Handy von ACE Explosives.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleReception_Description">
+            <English>Area with bad or no reception for phones. With synchronized objects it is around them until they are destroyed, e.g. jammers. With synchronized triggers it only exists while they are active.</English>
+            <German>Gebiet mit schlechtem oder keinem Empfang für Telefone. Mit synchronisierten Objekten liegt es um diese herum, bis sie zerstört sind, z. B. Störsender. Mit synchronisierten Auslösern gibt es das Gebiet nur, solange diese aktiv sind.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleReception_DisplayName">
+            <English>Phone Reception</English>
+            <German>Telefonempfang</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleReception_Reception">
+            <English>Reception</English>
+            <German>Empfang</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_ModuleReception_Reception_Tooltip">
+            <English>Highest number of bars in the area, from 0 to 5. Phones only stop working at 0.</English>
+            <German>Höchste Zahl der Balken im Gebiet, von 0 bis 5. Nur bei 0 funktionieren Telefone nicht mehr.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Condition">
+            <English>Condition</English>
+            <German>Bedingung</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_ContactName">
+            <English>Contact Name</English>
+            <German>Kontaktname</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_ContactRecipients">
+            <English>Contact For</English>
+            <German>Kontakt für</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Number">
+            <English>Number</English>
+            <German>Nummer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Number_Tooltip">
+            <English>Up to 12 characters of 0-9, * and #. Avoid four digits, they are used by explosives.</English>
+            <German>Bis zu 12 Zeichen aus 0-9, * und #. Vier Ziffern vermeiden, die werden von Sprengsätzen verwendet.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Recipients_All">
+            <English>All players</English>
+            <German>Alle Spieler</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Recipients_Nobody">
+            <English>Nobody</English>
+            <German>Niemanden</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Recipients_Numbers">
+            <English>Entered numbers</English>
+            <German>Eingetragene Nummern</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Recipients_Synced">
+            <English>Synchronized units</English>
+            <German>Synchronisierte Einheiten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Sound">
+            <English>Sound</English>
+            <German>Ton</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Sound_Tooltip">
+            <English>Class from CfgSounds, or a file with its extension, e.g. sounds\call.ogg in the mission folder. Only the player with the phone hears it. The call ends with it.</English>
+            <German>Klasse aus CfgSounds oder eine Datei mit Endung, z. B. sounds\call.ogg im Missionsordner. Nur der Spieler am Telefon hört ihn. Danach endet der Anruf.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Module_Text_Tooltip">
+            <English>Shown on the phone during the call. Without a sound the call lasts until the player hangs up.</English>
+            <German>Wird während des Anrufs auf dem Telefon angezeigt. Ohne Ton dauert der Anruf, bis der Spieler auflegt.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_MyNumber">
+            <English>My number</English>
+            <German>Meine Nummer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NewContact">
+            <English>New contact</English>
+            <German>Neuer Kontakt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NoAnswer">
+            <English>No answer</English>
+            <German>Keine Antwort</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NoNetwork">
+            <English>No network</English>
+            <German>Kein Netz</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Number">
+            <English>Number</English>
+            <German>Nummer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumberMode_Description">
+            <English>Applies to phones that have never been used.\nPersonal: Every player always has the same number, in all missions and on all servers. If the old phone still exists, e.g. after respawning, its SIM card is blocked.\nRandom: Every new phone has a new number. Old phones keep working.</English>
+            <German>Gilt für Telefone, die noch nie benutzt wurden.\nPersönlich: Jeder Spieler hat immer dieselbe Nummer, in allen Missionen und auf allen Servern. Gibt es das alte Telefon noch, z. B. nach dem Respawn, wird dessen SIM-Karte gesperrt.\nZufällig: Jedes neue Telefon hat eine neue Nummer. Alte Telefone funktionieren weiter.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumberMode_DisplayName">
+            <English>Number of New Phones</English>
+            <German>Nummer neuer Telefone</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumberMode_Personal">
+            <English>Personal</English>
+            <German>Persönlich</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumberMode_Random">
+            <English>Random</English>
+            <German>Zufällig</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Number_3DEN_Description">
+            <English>Phone number of this unit's first phone, up to 12 characters of 0-9, * and #. Leave empty for an automatic number.</English>
+            <German>Telefonnummer des ersten Telefons dieser Einheit, bis zu 12 Zeichen aus 0-9, * und #. Leer lassen für eine automatische Nummer.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Number_3DEN_DisplayName">
+            <English>Phone Number</English>
+            <German>Telefonnummer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumpadLayout_Description">
+            <English>Defines which keys of the phone the numpad uses while writing. Numbers are always entered by digit.</English>
+            <German>Legt fest, welche Tasten des Telefons der Ziffernblock beim Schreiben benutzt. Nummern werden immer nach Ziffer eingegeben.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumpadLayout_Digits">
+            <English>By digit</English>
+            <German>Nach Ziffer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumpadLayout_DisplayName">
+            <English>Numpad When Writing</English>
+            <German>Ziffernblock beim Schreiben</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_NumpadLayout_Position">
+            <English>By position</English>
+            <German>Nach Position</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Open">
+            <English>Open Mobile Phone</English>
+            <German>Mobiltelefon öffnen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Options">
+            <English>Options</English>
+            <German>Optionen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_PingInterval_Description">
+            <English>Phones that are switched on transmit from time to time to stay connected to the network, on average once in this many minutes. Mods for electronic warfare can detect that. 0 disables it.</English>
+            <German>Eingeschaltete Telefone senden ab und zu, um mit dem Netz verbunden zu bleiben, im Schnitt einmal in dieser Anzahl an Minuten. Mods für elektronische Kampfführung können das orten. 0 schaltet es ab.</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_PingInterval_DisplayName">
+            <English>Network Connection Interval</English>
+            <German>Abstand der Netzverbindungen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Read">
+            <English>Read</English>
+            <German>Lesen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_RealTime">
+            <English>Real Time</English>
+            <German>Echtzeit</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_RemoveFromCard">
+            <English>Remove from card</English>
+            <German>Von Karte löschen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Removed">
+            <English>Removed</English>
+            <German>Entfernt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Rename">
+            <English>Rename</English>
+            <German>Umbenennen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Reply">
+            <English>Reply</English>
+            <German>Antworten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone">
+            <English>Ringtone</English>
+            <German>Klingelton</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Badinerie">
+            <English>Badinerie</English>
+            <German>Badinerie</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Beep">
+            <English>Beep</English>
+            <German>Piepen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Classic">
+            <English>Ring Ring</English>
+            <German>Ring Ring</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Elise">
+            <English>Für Elise</English>
+            <German>Für Elise</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Oriental">
+            <English>Oriental</English>
+            <German>Orientalisch</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Symphony">
+            <English>Symphony 40</English>
+            <German>Sinfonie 40</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Ringtone_Toccata">
+            <English>Toccata</English>
+            <German>Toccata</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Save">
+            <English>Save</English>
+            <German>Speichern</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_SaveContact">
+            <English>Save contact</English>
+            <German>Speichern</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_SaveNumberOf">
+            <English>Save number of %1</English>
+            <German>Nummer von %1 speichern</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Saved">
+            <English>Saved</English>
+            <German>Gespeichert</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Select">
+            <English>Select</English>
+            <German>Auswählen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Send">
+            <English>Send</English>
+            <German>Senden</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Sending">
+            <English>Sending...</English>
+            <German>Sende...</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Silence">
+            <English>Silence</English>
+            <German>Stumm</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_SimBlocked">
+            <English>SIM blocked</English>
+            <German>SIM gesperrt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake">
+            <English>Snake</English>
+            <German>Snake</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_Best">
+            <English>Best</English>
+            <German>Rekord</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_NewGame">
+            <English>New game</English>
+            <German>Neues Spiel</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_Over">
+            <English>Game over</English>
+            <German>Spiel vorbei</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Snake_Pause">
+            <English>Pause</English>
+            <German>Pause</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Start">
+            <English>Start</English>
+            <German>Start</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Stop">
+            <English>Stop</English>
+            <German>Stopp</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_StoreOnCard">
+            <English>Store on card</English>
+            <German>Auf Karte sichern</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_SwitchOff">
+            <English>Switch off</English>
+            <German>Ausschalten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_SwitchOn">
+            <English>Switch on</English>
+            <German>Einschalten</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_TakePhone">
+            <English>Take phone</English>
+            <German>Telefon nehmen</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Timer">
+            <English>Timer</English>
+            <German>Timer</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Timer_Format">
+            <English>Minutes:Seconds</English>
+            <German>Minuten:Sekunden</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Unavailable">
+            <English>Unknown number</English>
+            <German>Nicht vergeben</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_UnknownSender">
+            <English>Unknown</English>
+            <German>Unbekannt</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Unreachable">
+            <English>Not reachable</English>
+            <German>Nicht erreichbar</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Volume">
+            <English>Volume</English>
+            <German>Lautstärke</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Volume_Silent">
+            <English>Silent</English>
+            <German>Lautlos</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_Volume_Vibrate">
+            <English>Vibrate</English>
+            <German>Vibration</German>
+        </Key>
+        <Key ID="STR_ACE_Phone_WriteMessage">
+            <English>Write message</English>
+            <German>Schreiben</German>
+        </Key>
+    </Package>
+</Project>

@@ -27,6 +27,25 @@ private _categoryStr = format ["ACE %1", LLSTRING(Menu)];
     1
 ] call CBA_fnc_addSetting;
 
+// How often an explosive rings before it detonates
+[
+    QGVAR(cellphoneRingsMin),
+    "SLIDER",
+    [LLSTRING(CellphoneRingsMin_DisplayName), LLSTRING(CellphoneRingsMin_Description)],
+    [_categoryStr, LLSTRING(cellphone_displayName)],
+    [1, 10, 1, -1],
+    1
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(cellphoneRingsMax),
+    "SLIDER",
+    [LLSTRING(CellphoneRingsMax_DisplayName), LLSTRING(CellphoneRingsMax_Description)],
+    [_categoryStr, LLSTRING(cellphone_displayName)],
+    [1, 10, 3, -1],
+    1
+] call CBA_fnc_addSetting;
+
 // Variable names to preserve https://github.com/acemod/ACE3/pull/6882
 [
     QGVAR(customTimerMin),
