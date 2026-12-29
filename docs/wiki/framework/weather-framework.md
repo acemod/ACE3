@@ -124,3 +124,15 @@ The config hierarchy is as follows:
 1. `missionConfigFile >> mapName`
 2. `missionConfigFile >> "Any"`
 3. `configFile >> mapName`
+
+## 5. Visible Breath
+
+### 5.1 Disabling the breath of a unit
+
+The visible breath of a single unit can be disabled, for example if it wears a closed helmet. The breath is created on each client, so the variable has to be set globally.
+
+```sqf
+_unit setVariable ["ace_weather_disableBreath", true, true];
+```
+
+Set it to `false` to show the breath again.

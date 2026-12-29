@@ -90,6 +90,14 @@
             <Hungarian>Széladatok mutatása (pecek)</Hungarian>
             <Ukrainian>Показати інформацію про вітер (перем.)</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Weather_breathEffectAiming_Description">
+            <English>Shows your own visible breath while aiming down sights or through optics, as dense as in first person.</English>
+            <German>Zeigt den eigenen sichtbaren Atem beim Zielen über Kimme und Korn oder durch Optiken, so dicht wie in der Egoperspektive.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectAiming_DisplayName">
+            <English>Own Breath While Aiming</English>
+            <German>Eigener Atem beim Zielen</German>
+        </Key>
         <Key ID="STR_ACE_Weather_breathEffectDistance_Description">
             <English>Maximum distance in meters at which the breath of units is shown.</English>
             <German>Maximale Entfernung in Metern, bis zu der der Atem von Einheiten angezeigt wird.</German>

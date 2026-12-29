@@ -45,12 +45,12 @@ if (hasInterface) then {
         // Match the breathing sounds of exhausted players
         [QEGVAR(advanced_fatigue,heavyBreath), LINKFUNC(breatheWithSound)] call CBA_fnc_addEventHandler;
 
-        // Match the breathing sounds of injured units, only raised where the unit is local
+        // Match the vanilla breathing sounds of exhausted (1) and injured (2) players. AI units have none
         ["CAManBase", "SoundPlayed", {
             params ["_unit", "_soundID"];
 
-            if (_soundID == 2) then {
-                // The sounds start with inhaling, but it's unknown which one is played. Exhaling starts after 0.5 to 1.2 s
+            if (_soundID in [1, 2]) then {
+                // The sounds start with inhaling, but it's unknown which one is played. Exhaling starts after 0.3 to 1.2 s
                 [_unit, 0.7] call FUNC(breatheWithSound);
             };
         }] call CBA_fnc_addClassEventHandler;

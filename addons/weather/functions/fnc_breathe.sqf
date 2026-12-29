@@ -29,15 +29,18 @@ private _interval = if (_hasSound) then {
     linearConversion [0, 1, _exertion, 4, 1.5, true] * (0.85 + random 0.3)
 };
 
-_unit setVariable [QGVAR(nextBreath), [CBA_missionTime + _interval, CBA_missionTime + 0.6 + random 0.6]];
+_unit setVariable [QGVAR(nextBreath), [CBA_missionTime + _interval, CBA_missionTime + random 0.5]];
 
 if (
     ((eyePos _unit) select 2) > 0 && // underwater command is not reliable for units
     {!(_unit getVariable [QEGVAR(medical,inCardiacArrest), false])} &&
+    {!(_unit getVariable [QGVAR(disableBreath), false])} && // API, e.g. for units with closed helmets
     {!isObjectHidden _unit} &&
     {!(_unit isKindOf "VirtualMan_F")} && // Invisible units, e.g. Zeus, spectator and headless client
-    {_unit != ACE_player || {cameraView != "GUNNER"}} // Don't obstruct view through optics
+    {GVAR(breathEffectAiming) || {_unit != ACE_player} || {cameraView != "GUNNER"}}
 ) then {
-    // Speaking results in more frequent, but thinner clouds
-    [_unit, GVAR(breathIntensity), _exertion, [1, 0.5] select _isSpeaking] call FUNC(createBreath);
+    // Calm units breathe through their nose
+    private _isNose = !_isSpeaking && {!_hasSound} && {_exertion < BREATH_NOSE_EXERTION};
+
+    [_unit, GVAR(breathIntensity), _exertion, _isSpeaking, _isNose] call FUNC(createBreath);
 };

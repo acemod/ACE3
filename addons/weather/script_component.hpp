@@ -31,4 +31,5 @@
 #define BREATH_TEMP_MAX_EFFECT -15
 #define BREATH_MAX_UNITS 20
 #define BREATH_RECOVERY_TIME 60 // Seconds from exhausted to rested
+#define BREATH_NOSE_EXERTION 0.3 // Units breathe through their nose below this exertion, walking is about 0.2
 #define BREATH_SOUND_TIMEOUT 7.5 // Longer than the pause between two breathing sounds

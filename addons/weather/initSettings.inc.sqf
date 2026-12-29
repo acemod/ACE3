@@ -60,3 +60,10 @@ private _category = [format ["ACE %1", LLSTRING(Module_DisplayName)]];
     _category,
     [0, 1, 0.2, 0, true] // [min, max, default value, trailing decimals, is percentage]
 ] call CBA_fnc_addSetting;
+
+[
+    QGVAR(breathEffectAiming), "CHECKBOX",
+    [LSTRING(breathEffectAiming_DisplayName), LSTRING(breathEffectAiming_Description)],
+    _category,
+    true // default value
+] call CBA_fnc_addSetting;
