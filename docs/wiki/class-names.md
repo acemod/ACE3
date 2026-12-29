@@ -313,6 +313,14 @@ ACE_1Rnd_82mm_Mo_Illum | 82mm Illumination Round | Magazine |
 ACE_1Rnd_82mm_Mo_HE_Guided | 82mm Guided HE Round | Magazine |
 ACE_1Rnd_82mm_Mo_HE_LaserGuided | 82mm Laser Guided HE Round | Magazine |
 
+### Mobile Phone
+
+`Added in 3.22.0`
+
+Class Name | In-Game Name | Type   |
+---------- | --------- | ---------
+ACE_Phone | Mobile Phone | ACE_ItemCore |
+
 ### MX2A
 
 `Added in 3.1.1`
