@@ -41,18 +41,16 @@ private _jamTypesAllowed = getArray (configFile >> 'CfgWeapons' >> _weapon >> QG
 if (_jamTypesAllowed isEqualTo []) then {
     _jamTypesAllowed = ["eject", 1, "extract", 1, "feed", 1, "fire", 1, "dud", (5 / (_temp / 5))];
 } else {
-    // add a weight after each jam type, from back to front to keep the indices of the remaining ones
-    for "_i" from (count _jamTypesAllowed - 1) to 0 step -1 do {
+    for "_i" from count _jamTypesAllowed -2 to 0 step -2 do {
         private _jamCurretType = toLowerANSI (_jamTypesAllowed select _i);
         if !(_jamCurretType in ["eject", "extract", "feed", "fire", "dud"]) exitWith { // check config values and switch to default values if unusual value found
             ERROR_3("Weapon '%1' has unexpected value %2 in '%3'. Expected values are 'Eject', 'Extract', 'Feed', 'Fire', 'Dud'.",_weapon,_jamCurretType,QGVAR(jamTypesAllowed));
             _jamTypesAllowed = ["eject", 1, "extract", 1, "feed", 1, "fire", 1, "dud", (5 / (_temp / 5))];
         };
-        _jamTypesAllowed set [_i, _jamCurretType];
         if (_jamCurretType == "dud") then {
-            _jamTypesAllowed insert [_i + 1, [5 / (_temp / 5)]];
+            _jamTypesAllowed insert [_i, [5 / (_temp / 5)]];
         } else {
-            _jamTypesAllowed insert [_i + 1, [1]];
+            _jamTypesAllowed insert [_i, [1]];
         };
     };
 };
