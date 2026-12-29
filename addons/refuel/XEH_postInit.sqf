@@ -80,6 +80,8 @@ if (hasInterface) then {
         addMissionEventHandler ["HandleDisconnect", {call FUNC(handleDisconnect)}];
 
         [QGVAR(refuel), LINKFUNC(refuel)] call CBA_fnc_addEventHandler;
+        [QGVAR(startSound), LINKFUNC(startSound)] call CBA_fnc_addEventHandler;
+        [QGVAR(stopSound), LINKFUNC(stopSound)] call CBA_fnc_addEventHandler;
     };
 
     private _staticClasses = keys (uiNamespace getVariable QGVAR(cacheRefuelClassesStatic));

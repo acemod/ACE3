@@ -56,6 +56,8 @@ ace_refuel_fuelCapacity
 ace_refuel_fuelCargo
 ace_refuel_hooks
 ace_repair_hitpointPositions
+ace_rewater_hooks
+ace_rewater_waterCargo
 ace_tagging_canTag
 ace_trenches_diggingDuration
 ace_trenches_grassCuttingPoints

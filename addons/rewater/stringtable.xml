@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACE">
+    <Package name="Rewater">
+        <Key ID="STR_ACE_Rewater_DisplayName">
+            <English>Rewater</English>
+            <German>Wasserversorgung</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_Nozzle">
+            <English>Water Hose Nozzle</English>
+            <German>Wasserschlauch-Zapfpistole</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_Water">
+            <English>Water</English>
+            <Czech>Voda</Czech>
+            <French>Eau</French>
+            <Spanish>Agua</Spanish>
+            <Italian>Acqua</Italian>
+            <Polish>Woda</Polish>
+            <Portuguese>Água</Portuguese>
+            <Russian>Вода</Russian>
+            <German>Wasser</German>
+            <Korean>물</Korean>
+            <Japanese>水</Japanese>
+            <Chinese>水</Chinese>
+            <Chinesesimp>水</Chinesesimp>
+            <Turkish>Su</Turkish>
+            <Hungarian>Víz</Hungarian>
+        </Key>
+        <Key ID="STR_ACE_Rewater_checkWater">
+            <English>Check water level</English>
+            <German>Wasserstand prüfen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_checkWaterAction">
+            <English>Checking water level...</English>
+            <German>Prüfe Wasserstand...</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_checkWaterCounter">
+            <English>Check water counter</English>
+            <German>Wasserzähler ablesen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_connect">
+            <English>Connect water hose</English>
+            <German>Wasserschlauch anschließen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_connectAction">
+            <English>Connecting water hose...</English>
+            <German>Schließe Wasserschlauch an...</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_couldNotTurnOn">
+            <English>Couldn't start pumping</English>
+            <German>Pumpen konnte nicht gestartet werden</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_disconnect">
+            <English>Disconnect water hose</English>
+            <German>Wasserschlauch abnehmen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_failed">
+            <English>Failed</English>
+            <German>Gescheitert</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_Completed">
+            <English>The water tank is full.</English>
+            <German>Der Wasserspeicher ist voll.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_Empty">
+            <English>There is no water left.</English>
+            <German>Es ist kein Wasser übrig.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_RemainingWater">
+            <English>%1 of %2 liters</English>
+            <German>%1 von %2 Litern</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_SourceEmpty">
+            <English>The water source is empty.</English>
+            <German>Die Wasserquelle ist leer.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_Started">
+            <English>Pumping started</English>
+            <German>Pumpen gestartet</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_Stopped">
+            <English>Pumping stopped</English>
+            <German>Pumpen gestoppt</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_TooFar">
+            <English>Maximum water hose length reached.</English>
+            <German>Maximale Schlauchlänge erreicht.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hint_WaterCounter">
+            <English>%1 liters have been pumped.</English>
+            <German>%1 Liter wurden gepumpt.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_hoseLength_DisplayName">
+            <English>Water hose length</English>
+            <German>Länge des Wasserschlauchs</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_progressDuration_Description">
+            <English>How long water hose interactions take in seconds.</English>
+            <German>Wie lange Interaktionen mit dem Wasserschlauch in Sekunden dauern.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_progressDuration_DisplayName">
+            <English>Water hose interaction time</English>
+            <German>Interaktionszeit des Wasserschlauchs</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_rate_Description">
+            <English>How many liters of water are pumped per second.</English>
+            <German>Wie viele Liter Wasser pro Sekunde gepumpt werden.</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_rate_DisplayName">
+            <English>Flow rate</English>
+            <German>Durchflussrate</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_return">
+            <English>Return water hose</English>
+            <German>Wasserschlauch zurückhängen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_returnAction">
+            <English>Returning water hose...</English>
+            <German>Hänge Wasserschlauch zurück...</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_takeNozzle">
+            <English>Take water hose</English>
+            <German>Wasserschlauch nehmen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_takeNozzleAction">
+            <English>Taking water hose...</English>
+            <German>Nehme Wasserschlauch...</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_turnOff">
+            <English>Stop pumping</English>
+            <German>Pumpen stoppen</German>
+        </Key>
+        <Key ID="STR_ACE_Rewater_turnOn">
+            <English>Start pumping</English>
+            <German>Pumpen starten</German>
+        </Key>
+    </Package>
+</Project>

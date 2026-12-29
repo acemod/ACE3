@@ -14,6 +14,13 @@ class CfgNonAIVehicles {
 };
 
 class CfgVehicles {
+    class Sound;
+    class GVAR(nozzleLoop): Sound {
+        author = ECSTRING(common,ACETeam);
+        scope = 1;
+        sound = QGVAR(nozzle_loop);
+    };
+
     class ACE_Module;
     class ACE_moduleRefuelSettings: ACE_Module {
         scope = 1;

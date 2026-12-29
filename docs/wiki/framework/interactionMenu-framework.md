@@ -95,6 +95,7 @@ Interaction exceptions are defined by several components:
 | `interaction` | `"isNotSwimming"` | Can interact while swimming/diving |
 |  | `"isNotOnLadder"` | Can interact while climbing a ladder |
 | `refuel` | `"isNotRefueling"` | Can interact while carrying refueling nozzle |
+| `rewater` | `"isNotCarryingWaterNozzle"` | Can interact while carrying water nozzle |
 | `sitting` | `"isNotSitting"` | Can interact while sitting in a chair |
 
 ### 2.2 Vehicle interactions based on animations
