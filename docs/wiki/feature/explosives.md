@@ -38,6 +38,7 @@ APERS/VS-50 `(Toe-Popper)` variant will only do damage to a unit's legs (if ace 
 - Interact with the explosive <kbd>⊞&nbsp;Win</kbd> (ACE3 default key bind `Interact Key`).
 - Choose the arming method.
 - For clackers use Self Interaction `Explosives` &rarr; `Detonate` and choose the corresponding Firing Device.
+- Explosives triggered by a cellphone ring one or several times before they detonate. The settings `Minimum Rings Before Detonation` and `Maximum Rings Before Detonation` define how often.
 - Alternatively, use <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> (ACE3 default key bind `Detonate All on Active Clacker`) to detonate all explosives tied to the `Active Detonator`, which can be changed via the `Set Active Detonator` interaction on the desired Clacker / Dead Man Switch.
 
 ### 2.3 Defusing explosives

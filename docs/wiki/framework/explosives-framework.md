@@ -58,9 +58,9 @@ class CfgAmmo {
         ace_explosives_explodeOnDefuseChance = 0.02;  // (Optional) Add a chance for the explosive to detonate after being disarmed (in percent) (default: 0)
         ace_explosives_defuseObjectPosition[] = {-1.415, 0, 0.12};  // (Optional) The position relative to the model where the defuse helper object will be attached and thus the interaction point will be rendered (default: [0, 0, 0])
         ace_explosives_size = 0;  // (Optional) Setting to 1 will use a defusal action with a larger radius (useful for large mines or mines with a wide pressure plane trigger area) (default: 0)
-        ace_explosives_ringtones[] = {{"\z\ace\addons\explosives\Data\Audio\Cellphone_Ring.wss", 0.75, 3.15, 1, 75}};  // (Optional) Defines IED ringtone(s) to be randomly selected upon detonation by cellphone. Each entry includes a sound file path, duration (in seconds), volume (optional: default 3.16228), pitch (optional: default 1), and maximum audible distance (optional: default 75).
-        ace_explosives_callConnectTime[] = {1, 8};  // (Optional) Defines the connection delay range (in seconds) for a dialled explosive, where the first value sets the minimum time and the second value sets the maximum time before detonation.
-        ace_explosives_detonationTimingOffset = 0.75;  // (Optional) Defines the maximum random deviation (in seconds) for detonation timing, allowing the explosive to detonate up to this value earlier or later than the ringtone's end.
+        ace_explosives_ringtones[] = {{"\z\ace\addons\explosives\Data\Audio\Cellphone_Ring.wss", 0.75, 3.15, 1, 75}};  // (Optional) Defines IED ringtone(s) to be randomly selected upon detonation by cellphone (default: ringtones of the Mobile Phone). Each entry includes a sound file path, duration (in seconds), volume (optional: default 3.16228), pitch (optional: default 1), and maximum audible distance (optional: default 75).
+        ace_explosives_callConnectTime[] = {1, 8};  // (Optional) Defines the delay (in seconds) before a dialled explosive starts to ring. The first value is fixed, the second one is the maximum of a random part added to it (default: {1, 8}). How often it rings is set by the settings `Minimum Rings Before Detonation` and `Maximum Rings Before Detonation`.
+        ace_explosives_detonationTimingOffset = 0.75;  // (Optional) Defines the maximum random deviation (in seconds) for detonation timing, allowing the explosive to detonate up to this value earlier or later than the end of the last ring.
     };
 };
 ```
@@ -118,6 +118,19 @@ class CfgWeapons {
         picture = "";  // Path to the item's picture
         ace_explosives_range = 9000;  // Explosives activation range in meters
         ace_explosives_triggerType = "Command";  // Trigger type, see below
+    };
+};
+```
+
+### 3.1 Replacing the cellphone
+
+Items with their own interface for calling numbers can be used in place of the `ACE_Cellphone`. Call explosives with `ace_explosives_fnc_dialPhone`.
+
+```cpp
+class CfgWeapons {
+    class ACE_ItemCore;
+    class banana_phone: ACE_ItemCore {
+        ace_explosives_detonatorAlias = "ACE_Cellphone";
     };
 };
 ```
