@@ -24,7 +24,7 @@ TRACE_3("params",_unit,_weapon,_heatIncrement);
 // each weapon has it's own variable. Can't store the temperature in the weapon since they are not objects unfortunately.
 private _tempVarName = format [QGVAR(%1_temp), _weapon];
 private _timeVarName = format [QGVAR(%1_time), _weapon];
-private _temperature = _unit getVariable [_tempVarName, 0];
+private _temperature = _unit getVariable [_tempVarName, call FUNC(getAmbientTemperature)];
 private _lastTime = _unit getVariable [_timeVarName, 0];
 
 // keep track of weapons that have heat, so they can be set to ambient temperaure on killed/respawn
@@ -35,7 +35,11 @@ _unit setVariable [QGVAR(trackedWeapons), _trackedWeapons];
 // Calculate cooling
 private _weaponData = [_weapon] call FUNC(getWeaponData);
 private _barrelMass = _weaponData select 7;
+private _oldTemperature = _temperature;
 _temperature = [_temperature, _barrelMass, CBA_missionTime - _lastTime, _weaponData select 6] call FUNC(calculateCooling);
+
+// Water on the weapon freezes when it cools down below the freezing point
+[_unit, _weapon, _oldTemperature, _temperature] call FUNC(handleFreezing);
 
 TRACE_1("cooledTo",_temperature);
 // Calculate heating

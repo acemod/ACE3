@@ -71,7 +71,7 @@ if (hasInterface) then {
         ["CAManBase", "Reloaded", {
             params ["_unit", "_weapon", "_muzzle"];
             if (_muzzle == _weapon) then {
-                _unit setVariable [format [QGVAR(%1_ammoTemp), _weapon], ambientTemperature select 0];
+                _unit setVariable [format [QGVAR(%1_ammoTemp), _weapon], call FUNC(getAmbientTemperature)];
             };
         }] call CBA_fnc_addClassEventHandler;
     };
@@ -80,7 +80,7 @@ if (hasInterface) then {
     ["CAManBase", "Killed", {
         params ["_unit"];
         {
-            _unit setVariable [_x, ambientTemperature select 0];
+            _unit setVariable [_x, call FUNC(getAmbientTemperature)];
         } forEach (_unit getVariable [QGVAR(trackedWeapons), []]);
         _unit setVariable [QGVAR(trackedWeapons), []];
     }] call CBA_fnc_addClassEventHandler;

@@ -23,7 +23,7 @@ TRACE_2("params",_unit,_weapon);
 private _tempVarName = format [QGVAR(%1_temp), _weapon];
 private _temperature = _unit getVariable [_tempVarName, 0];
 
-private _scaledTemperature = (_temperature / 1000) min 1;
+private _scaledTemperature = linearConversion [0, 1000, _temperature, 0, 1, true];
 
 private _color = [
     2 * (_scaledTemperature * 2 min 1) min 1,

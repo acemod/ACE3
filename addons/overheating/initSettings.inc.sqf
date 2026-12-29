@@ -105,6 +105,14 @@ private _category = [ELSTRING(common,ACEKeybindCategoryWeapons), LSTRING(Display
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(freezeJamChance), "SLIDER",
+    [LSTRING(freezeJamChance_displayName), LSTRING(freezeJamChance_description)],
+    _category,
+    [0, 1, 0.05, 2, true],
+    1
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(unJamOnreload), "CHECKBOX",
     [LSTRING(unJamOnreload_displayName), LSTRING(unJamOnreload_description)],
     _category,

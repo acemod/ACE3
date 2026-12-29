@@ -7,6 +7,7 @@
  * 0: Unit <OBJECT>
  * 1: Weapon <STRING> (default: primaryWeapon _unit)
  * 2: Jam Type <STRING> (default: ""), must be an allowed jam type for the weapon, if default or invalid selects randomly from allowed types
+ * 3: Jammed by frozen water <BOOL> (default: false), jams without a sound and tells the reason when trying to fire
  *
  * Return Value:
  * None
@@ -17,7 +18,7 @@
  * Public: No
  */
 
-params ["_unit", "", ["_jamType", "", [""]]];
+params ["_unit", "", ["_jamType", "", [""]], ["_frozen", false, [false]]];
 TRACE_2("params",_unit,_jamType);
 
 private _weapon = param [1, primaryWeapon _unit, [""]];
@@ -64,6 +65,7 @@ if !(_jamType in _jamTypesAllowed) then {
 };
 
 _unit setVariable [format [QGVAR(%1_jamType), _weapon], _jamType];
+_unit setVariable [format [QGVAR(%1_frozen), _weapon], _frozen];
 
 // Stop current burst
 _unit setAmmo [_weapon, 0];
@@ -73,11 +75,13 @@ _unit setAmmo [_weapon, 0];
     _unit setAmmo [_weapon, _ammo];
 }, [_unit, _weapon, _ammo]] call CBA_fnc_execNextFrame;
 
-if (_weapon == primaryWeapon _unit) then {
-    playSound QGVAR(jamming_rifle);
-} else {
-    if (_weapon == handgunWeapon _unit) then {
-        playSound QGVAR(jamming_pistol);
+if (!_frozen) then {
+    if (_weapon == primaryWeapon _unit) then {
+        playSound QGVAR(jamming_rifle);
+    } else {
+        if (_weapon == handgunWeapon _unit) then {
+            playSound QGVAR(jamming_pistol);
+        };
     };
 };
 
@@ -109,6 +113,9 @@ if (_unit getVariable [QGVAR(JammingActionID), -1] == -1) then {
                 case "extract": {LLSTRING(FailureToExtract)};
                 case "feed": {LLSTRING(FailureToFeed)};
                 default {LLSTRING(FailureToFire)};
+            };
+            if (_unit getVariable [format [QGVAR(%1_frozen), currentWeapon _unit], false]) then {
+                _jamMessage = LLSTRING(WeaponFrozen);
             };
             [
                 [LLSTRING(WeaponJammed)],
