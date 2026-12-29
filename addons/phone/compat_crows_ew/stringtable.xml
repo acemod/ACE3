@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACE">
+    <Package name="Compat_Crows_EW">
+        <Key ID="STR_ACE_Compat_Crows_EW_PhoneRange_Description">
+            <English>Distance in meters up to which a transmitting phone can be detected with the spectrum device of Crows Electronic Warfare. 0 disables it.</English>
+            <German>Entfernung in Metern, bis zu der ein sendendes Telefon mit dem Spektrumgerät von Crows Electronic Warfare geortet werden kann. 0 schaltet es ab.</German>
+        </Key>
+        <Key ID="STR_ACE_Compat_Crows_EW_PhoneRange_DisplayName">
+            <English>Signal Range (Crows Electronic Warfare)</English>
+            <German>Signalreichweite (Crows Electronic Warfare)</German>
+        </Key>
+    </Package>
+</Project>

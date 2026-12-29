@@ -4,6 +4,7 @@ class RscText;
 class RscListBox;
 class RscCombo;
 class RscEdit;
+class RscEditMulti;
 class RscXSliderH;
 class RscCheckBox;
 class RscActivePicture;
@@ -1133,6 +1134,82 @@ class GVAR(RscSpectator): RscDisplayAttributes {
                                     y = QUOTE(H_PART(2.2));
                                 };
                             };
+                        };
+                    };
+                };
+            };
+        };
+        class ButtonOK: ButtonOK {};
+        class ButtonCancel: ButtonCancel {};
+    };
+};
+
+class GVAR(RscPhoneMessage): RscDisplayAttributes {
+    onLoad = QUOTE([ARR_3('onLoad',_this,QQGVAR(RscPhoneMessage))] call FUNC(zeusAttributes));
+    onUnload = QUOTE([ARR_3('onUnload',_this,QQGVAR(RscPhoneMessage))] call FUNC(zeusAttributes));
+    class Controls: Controls {
+        class Background: Background {};
+        class Title: Title {};
+        class Content: Content {
+            class Controls {
+                class phoneMessage: RscControlsGroupNoScrollbars {
+                    onSetFocus = QUOTE(call FUNC(ui_phoneMessage));
+                    idc = 93530;
+                    x = 0;
+                    y = 0;
+                    w = QUOTE(W_PART(26));
+                    h = QUOTE(H_PART(9.4));
+                    class controls {
+                        class RecipientsLabel: RscText {
+                            idc = -1;
+                            text = CSTRING(ModulePhoneMessage_Recipients);
+                            x = 0;
+                            y = 0;
+                            w = QUOTE(W_PART(26));
+                            h = QUOTE(H_PART(1));
+                            colorBackground[] = {0, 0, 0, 0.5};
+                        };
+                        class RecipientsUnit: ctrlToolbox {
+                            idc = 93531;
+                            x = 0;
+                            y = QUOTE(H_PART(1));
+                            w = QUOTE(W_PART(26));
+                            h = QUOTE(H_PART(1));
+                            rows = 1;
+                            columns = 4;
+                            strings[] = {CSTRING(ModulePhoneMessage_Unit), CSTRING(ModulePhoneMessage_Group), CSTRING(ModulePhoneMessage_Side), CSTRING(ModulePhoneMessage_All)};
+                        };
+                        class RecipientsGround: RecipientsUnit {
+                            idc = 93532;
+                            columns = 5;
+                            strings[] = {"$STR_WEST", "$STR_EAST", "$STR_guerrila", "$STR_Civilian", CSTRING(ModulePhoneMessage_All)};
+                        };
+                        class SenderLabel: RecipientsLabel {
+                            text = CSTRING(ModulePhoneMessage_Sender);
+                            tooltip = CSTRING(ModulePhoneMessage_Sender_Tooltip);
+                            y = QUOTE(H_PART(2.2));
+                            w = QUOTE(W_PART(10));
+                        };
+                        class Sender: RscEdit {
+                            idc = 93533;
+                            x = QUOTE(W_PART(10.1));
+                            y = QUOTE(H_PART(2.2));
+                            w = QUOTE(W_PART(15.9));
+                            h = QUOTE(H_PART(1));
+                            autocomplete = "";
+                        };
+                        class TextLabel: RecipientsLabel {
+                            text = CSTRING(ModulePhoneMessage_Text);
+                            y = QUOTE(H_PART(3.3));
+                        };
+                        class Text: RscEditMulti {
+                            idc = 93534;
+                            x = QUOTE(pixelW);
+                            y = QUOTE(H_PART(4.4));
+                            w = QUOTE(W_PART(26) - 2 * pixelW);
+                            h = QUOTE(H_PART(4.9));
+                            sizeEx = QUOTE(H_PART(0.9));
+                            autocomplete = "";
                         };
                     };
                 };

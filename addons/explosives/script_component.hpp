@@ -38,3 +38,7 @@
 #define MINE_PITCH_UP 90
 
 #define CELLPHONE_MAX_COUNT 10000
+#define DIAL_TONE_INTERVAL 3.5 // Same as in ace_phone
+#define DIAL_TONE_VOLUME 0.17
+#define DIAL_TONE_RANGE 2.5 // Meters for each step of the volume above 1, others only
+#define RING_PAUSE 1 // Between two rings, ringtones of the mobile phone already have one

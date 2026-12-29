@@ -256,6 +256,13 @@ class CfgVehicles {
         displayName = CSTRING(ModuleSimulation_DisplayName);
         function = QFUNC(moduleSimulation);
     };
+    class GVAR(modulePhoneMessage): GVAR(moduleBase) {
+        curatorCanAttach = 1;
+        category = QGVAR(Utility);
+        displayName = CSTRING(ModulePhoneMessage_DisplayName);
+        curatorInfoType = QGVAR(RscPhoneMessage);
+        icon = QPATHTOEF(explosives,Data\UI\Cellphone_UI.paa);
+    };
     class GVAR(moduleSpectator): GVAR(moduleBase) {
         curatorCanAttach = 1;
         category = QGVAR(Utility);

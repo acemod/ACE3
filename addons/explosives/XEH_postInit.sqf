@@ -112,6 +112,20 @@ if (isServer) then {
 
 if (!hasInterface) exitWith {};
 
+// Somebody else is calling
+[QGVAR(dialTone), {
+    params ["_unit", "_volume", "_range"];
+
+    private _vehicle = objectParent _unit;
+
+    // 3D sounds stay where they are created, a moving vehicle would leave them behind
+    if (!isNull _vehicle && {_vehicle == objectParent ACE_player}) exitWith {
+        playSoundUI [QPATHTOF(Data\Audio\DialTone.wss), DIAL_TONE_VOLUME * _volume / 10];
+    };
+
+    playSound3D [QPATHTO_R(Data\Audio\DialTone.wss), objNull, false, eyePos _unit, 0.2 * _volume, 1, _range, 0, true];
+}] call CBA_fnc_addEventHandler;
+
 #include "initKeybinds.inc.sqf"
 
 ["ace_interactMenuOpened", {
@@ -133,6 +147,7 @@ if (!hasInterface) exitWith {};
 // Remove explosives from respawned unit, because respawn module copies them without our consent
 [QGVAR(removeExplosivesOnRespawn), "Respawn", {
     (_this select 0) setVariable [QGVAR(clackers), nil, true];
+    (_this select 0) setVariable [QGVAR(dialing), nil, true]; // The call of the old unit doesn't end for the new one
 }] call CBA_fnc_addBISPlayerEventHandler;
 
 ["ace_allowDefuse", LINKFUNC(allowDefuse)] call CBA_fnc_addEventHandler;
