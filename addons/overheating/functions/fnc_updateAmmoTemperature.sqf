@@ -23,6 +23,7 @@ TRACE_3("params",_unit,_weapon,_barrelTemperature);
 private _closedBolt = ([_weapon] call FUNC(getWeaponData)) select 6;
 private _canUnjam = [_unit] call FUNC(canUnjam);
 private _jamType = _unit getVariable [format [QGVAR(%1_jamType), _weapon], "None"];
+private _ambientTemperature = call FUNC(getAmbientTemperature);
 
 // Skip if no ammo in chamber
 if (
@@ -32,13 +33,12 @@ if (
     // open bolt, and not jammed, or jammed and type not failure to fire
     || {_closedBolt == 0 && {!_canUnjam || {_canUnjam && {!(_jamType in ["Fire","Dud"])}}}}
 ) exitWith {
-    private _ambientTemperature = call FUNC(getAmbientTemperature);
     _unit setVariable [format [QGVAR(%1_ammoTemp), _weapon], _ambientTemperature];
     _ambientTemperature
 };
 
 private _ammoTempVarName = format [QGVAR(%1_ammoTemp), _weapon];
-private _ammoTemperature = _unit getVariable [_ammoTempVarName, call FUNC(getAmbientTemperature)];
+private _ammoTemperature = _unit getVariable [_ammoTempVarName, _ambientTemperature];
 
 // heat or cool the ammo
 if (_ammoTemperature < _barrelTemperature) then {
@@ -54,7 +54,7 @@ if (_ammoTemperature > (GUNPOWDER_IGNITION_TEMP * GVAR(cookoffCoef))) then {
     [_unit, _weapon, _canUnjam, _jamType] call FUNC(cookoffWeapon);
 
     // since a cookoff happened then the next round should start at the ambient temperature.
-    _ammoTemperature = call FUNC(getAmbientTemperature);
+    _ammoTemperature = _ambientTemperature;
 };
 
 _unit setVariable [_ammoTempVarName, _ammoTemperature];
