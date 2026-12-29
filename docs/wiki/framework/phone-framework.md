@@ -519,7 +519,7 @@ class ACE_Phone_Apps {
 ```
 
 ## 6. Voice systems
-Players can only talk to each other on the phone with a voice system. Without one, or if one of them can't use it, the caller gets a busy signal and the other player a missed call. Addons and missions can add their own ones. For missions the class belongs in `description.ext`.
+Players can only talk to each other on the phone with a voice system. Without one, or if one of them can't use it, the caller gets a busy signal and the other player a missed call. TFAR is supported by using its intercom, so the reception does not change the quality and players who use a radio are not heard on the phone in the meantime. Addons and missions can add their own ones. For missions the class belongs in `description.ext`.
 
 ```cpp
 class ACE_Phone_VoiceSystems {
