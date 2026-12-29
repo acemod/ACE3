@@ -30,3 +30,5 @@
 #define BREATH_TEMP_HUMID 10 // Breath becomes visible below this temperature in humid air
 #define BREATH_TEMP_MAX_EFFECT -15
 #define BREATH_MAX_UNITS 20
+#define BREATH_RECOVERY_TIME 60 // Seconds from exhausted to rested
+#define BREATH_SOUND_TIMEOUT 7.5 // Longer than the pause between two breathing sounds

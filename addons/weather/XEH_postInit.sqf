@@ -33,20 +33,27 @@ if (hasInterface) then {
     ["CBA_settingsInitialized", {
         if (!GVAR(enabled)) exitWith {};
 
-        [LINKFUNC(breathEffectPFH), 0.25] call CBA_fnc_addPerFrameHandler;
+        // Disabled for everyone. If only this client disabled it, the player's fatigue still has to be shared with others
+        if (!GVAR(breathEffect) && {(QGVAR(breathEffect) call CBA_settings_fnc_priority) != "client"}) exitWith {};
 
-        // Show breath when the player exhales in the breathing sounds
-        [QEGVAR(advanced_fatigue,heavyBreath), {
-            params ["_unit", "_exhaleDelay"];
+        // The effect only runs while it's cold enough
+        GVAR(breathEffectHandle) = -1;
+        GVAR(breathIntensity) = 0;
+        call FUNC(checkBreathTemperature);
+        [LINKFUNC(checkBreathTemperature), 30] call CBA_fnc_addPerFrameHandler;
 
-            // No breath while inhaling
-            private _exhaleTime = CBA_missionTime + _exhaleDelay;
-            _unit setVariable [QGVAR(nextBreath), _exhaleTime];
-            _unit setVariable [QGVAR(nextSpeakingBreath), _exhaleTime];
+        // Match the breathing sounds of exhausted players
+        [QEGVAR(advanced_fatigue,heavyBreath), LINKFUNC(breatheWithSound)] call CBA_fnc_addEventHandler;
 
-            // The regular interval of the handler is too long to match the sound
-            [LINKFUNC(breathEffectPFH), [], _exhaleDelay] call CBA_fnc_waitAndExecute;
-        }] call CBA_fnc_addEventHandler;
+        // Match the breathing sounds of injured units, only raised where the unit is local
+        ["CAManBase", "SoundPlayed", {
+            params ["_unit", "_soundID"];
+
+            if (_soundID == 2) then {
+                // The sounds start with inhaling, but it's unknown which one is played. Exhaling starts after 0.5 to 1.2 s
+                [_unit, 0.7] call FUNC(breatheWithSound);
+            };
+        }] call CBA_fnc_addClassEventHandler;
 
         // Fatigue is no longer updated for the old unit
         ["unit", {
