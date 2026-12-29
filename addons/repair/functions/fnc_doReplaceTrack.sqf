@@ -42,7 +42,7 @@ private _trackDamage = damage _track;
 if (_trackDamage >= 1) exitWith {};
 
 // A damaged spare track repairs less
-private _newHitPointDamage = 1 - GVAR(spareTrackRepairAmount) * (1 - _trackDamage);
+private _newHitPointDamage = 1 - (1 - _trackDamage) / GVAR(spareTracksRequired);
 
 deleteVehicle _track;
 

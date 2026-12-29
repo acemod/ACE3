@@ -61,10 +61,10 @@ private _catFullRepair = [_category, LLSTRING(fullRepair)];
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(spareTrackRepairAmount), "SLIDER",
-    [LSTRING(spareTrackRepairAmount_DisplayName), LSTRING(spareTrackRepairAmount_Description)],
+    QGVAR(spareTracksRequired), "SLIDER",
+    [LSTRING(spareTracksRequired_DisplayName), LSTRING(spareTracksRequired_Description)],
     _category,
-    [0, 1, 1, 0, true],
+    [1, 10, 1, -1], // whole numbers only
     true // isGlobal
 ] call CBA_fnc_addSetting;
 

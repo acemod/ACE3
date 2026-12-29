@@ -38,7 +38,7 @@ if (_trackDamage >= 1) exitWith {};
 // get current hitpoint damage
 private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
 // A damaged spare track repairs less
-private _damageRepaired = GVAR(spareTrackRepairAmount) * (1 - _trackDamage);
+private _damageRepaired = (1 - _trackDamage) / GVAR(spareTracksRequired);
 
 _hitPointDamage = _hitPointDamage - _damageRepaired;
 
