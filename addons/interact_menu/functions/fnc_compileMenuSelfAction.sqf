@@ -119,7 +119,8 @@ private _actions = [
                 {},
                 "Spine3",
                 10,
-                [false,true,false,false,false]
+                [false,true,false,false,false],
+                {}
             ],
             [_actionsCfg] call _recurseFnc
         ]
