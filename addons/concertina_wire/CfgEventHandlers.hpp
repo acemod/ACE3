@@ -1,4 +1,3 @@
-
 class Extended_PreStart_EventHandlers {
     class ADDON {
         init = QUOTE(call COMPILE_SCRIPT(XEH_preStart));
@@ -6,29 +5,14 @@ class Extended_PreStart_EventHandlers {
 };
 
 class Extended_PreInit_EventHandlers {
-  class ADDON {
-    init = QUOTE(call COMPILE_SCRIPT(XEH_preInit));
-  };
+    class ADDON {
+        init = QUOTE(call COMPILE_SCRIPT(XEH_preInit));
+    };
 };
 
 class Extended_PostInit_EventHandlers {
     class ADDON {
         init = QUOTE(call COMPILE_SCRIPT(XEH_postInit));
-    };
-};
-
-class Extended_Killed_EventHandlers {
-    // TODO: Probably needs handledamage eh for better tracking what killed the wire
-    // Also disallow wire becoming destroyed by small explosives e.g. 40mm
-    class ACE_ConcertinaWire {
-        class ADDON {
-            killed = QUOTE(call FUNC(handleKilled));
-        };
-    };
-    class Land_Razorwire_F {
-        class ADDON {
-            killed = QUOTE(call FUNC(handleKilled));
-        };
     };
 };
 

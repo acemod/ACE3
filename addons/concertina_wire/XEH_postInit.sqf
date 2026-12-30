@@ -9,5 +9,3 @@ GVAR(deployPFH) = -1;
         GVAR(placer) setVariable [QGVAR(wireDeployed), true];
     };
 }] call CBA_fnc_addEventHandler;
-
-[QGVAR(vehicleDamage), LINKFUNC(vehicleDamage)] call CBA_fnc_addEventHandler;

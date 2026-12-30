@@ -1,12 +1,7 @@
-
-class CBA_Extended_EventHandlers;
-
 class CfgVehicles {
     class Fence;
     class ACE_ConcertinaWireNoGeo: Fence {
-        class EventHandlers {
-            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers {};
-        };
+        XEH_ENABLED;
 
         scope = 1;
         displayName = "";
@@ -99,9 +94,7 @@ class CfgVehicles {
 
     class ThingX;
     class ACE_ConcertinaWireCoil: ThingX {
-        class EventHandlers {
-            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers {};
-        };
+        XEH_ENABLED;
 
         scope = 2;
         displayName = CSTRING(Coil_DisplayName);
@@ -135,7 +128,7 @@ class CfgVehicles {
                     displayName = CSTRING(RollWire);
                     distance = 4;
                     condition = "true";
-                    //wait a frame to handle "Do When releasing action menu key" option:
+                    // Wait a frame to handle "Do When releasing action menu key" option:
                     statement = QUOTE([ARR_2({call FUNC(deploy)},[ARR_2(_target,_player)])] call CBA_fnc_execNextFrame);
                     showDisabled = 0;
                     exceptions[] = {};
@@ -147,8 +140,43 @@ class CfgVehicles {
 
     class NonStrategic;
     class Land_Razorwire_F: NonStrategic {
-        class EventHandlers {
-            class CBA_Extended_EventHandlers: CBA_Extended_EventHandlers {};
+        XEH_ENABLED;
+    };
+
+    class LandVehicle;
+    class Car: LandVehicle {
+        class ACE_Actions {
+            class ACE_MainActions {
+                class GVAR(untangleWire) {
+                    displayName = CSTRING(untangleWire);
+                    condition = QUOTE(alive _target && {[ARR_3(_player,_target,[])] call EFUNC(common,canInteractWith)} && {_target getVariable [ARR_2(QQGVAR(wireTangled),false)]});
+                    statement = QUOTE(call FUNC(untangleWire));
+                };
+            };
+        };
+    };
+
+    class Motorcycle: LandVehicle {
+        class ACE_Actions {
+            class ACE_MainActions {
+                class GVAR(untangleWire) {
+                    displayName = CSTRING(untangleWire);
+                    condition = QUOTE(alive _target && {[ARR_3(_player,_target,[])] call EFUNC(common,canInteractWith)} && {_target getVariable [ARR_2(QQGVAR(wireTangled),false)]});
+                    statement = QUOTE(call FUNC(untangleWire));
+                };
+            };
+        };
+    };
+
+    class Tank: LandVehicle {
+        class ACE_Actions {
+            class ACE_MainActions {
+                class GVAR(untangleWire) {
+                    displayName = CSTRING(untangleWire);
+                    condition = QUOTE(alive _target && {[ARR_3(_player,_target,[])] call EFUNC(common,canInteractWith)} && {_target getVariable [ARR_2(QQGVAR(wireTangled),false)]});
+                    statement = QUOTE(call FUNC(untangleWire));
+                };
+            };
         };
     };
 };
