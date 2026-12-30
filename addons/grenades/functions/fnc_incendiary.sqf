@@ -22,7 +22,7 @@
 #define PARTICLE_LIFE_TIME 2
 #define PARTICLE_DENSITY 20
 #define PARTICLE_SIZE 1
-#define PARTICLE_SPEED 1
+#define PARTICLE_SPEED 0.4
 
 #define PARTICLE_SMOKE_LIFE_TIME 5
 #define PARTICLE_SMOKE_DENSITY 5
@@ -35,7 +35,7 @@
 #define EXPANSION 1
 
 #define DESTRUCTION_RADIUS 1.8
-#define SEARCH_RADIUS 5
+#define SEARCH_RADIUS 10
 
 params ["_projectile", "_timeToLive", "_center"];
 
@@ -45,10 +45,10 @@ private _position = position _projectile;
 
 // Alert nearby hostile AI
 {
-    if (local _x && {[_center, side group _x] call BIS_fnc_sideIsEnemy} && {behaviour _x in ["SAFE", "AWARE"]}) then { // WE WANT THE OBJECT'S SIDE HERE!
+    if (local _x && {behaviour _x in ["SAFE", "AWARE"]} && {[_center, side group _x] call BIS_fnc_sideIsEnemy}) then { // WE WANT THE OBJECT'S SIDE HERE!
         _x setBehaviour "COMBAT";
     };
-} forEach ([_position, ALERT_NEAR_ENEMY_RANGE, ALERT_NEAR_ENEMY_RANGE, 0, false] nearEntities [["CAManBase"], false, true, true]);
+} forEach ([_position, ALERT_NEAR_ENEMY_RANGE, ALERT_NEAR_ENEMY_RANGE, 0, false, ALERT_NEAR_ENEMY_RANGE] nearEntities [["CAManBase"], false, true, true]);
 
 // Fire particles
 private _fire = "#particlesource" createVehicleLocal _position;
@@ -60,7 +60,7 @@ _fire setParticleParams [
     1,
     PARTICLE_LIFE_TIME,
     [0,0,0],
-    [0, 0, 0.4 * PARTICLE_SPEED],
+    [0, 0, PARTICLE_SPEED],
     0,
     0.0565,
     0.05,
@@ -205,8 +205,3 @@ if (isServer) then {
         deleteVehicle _x;
     };
 } forEach ((_position nearObjects DESTRUCTION_RADIUS) select {local _x && {isDamageAllowed _x}});
-
-{
-    // Damage vehicles (locality is checked in FUNC(damageEngineAndWheels))
-    [_x, _position] call FUNC(damageEngineAndWheels);
-} forEach (_position nearEntities ["Car", SEARCH_RADIUS]);
