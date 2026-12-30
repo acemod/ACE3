@@ -46,8 +46,8 @@ if (GVAR(shiftState)) then {
     // Export singular loadout
     private _loadout = GVAR(center) call CBA_fnc_getLoadout;
 
-    // Same as when saving a loadout: Replace unique items with their bases and replace weapons with their base weapons (edits the array in place)
-    [_loadout] call FUNC(replaceUniqueItemsLoadout);
+    // Replace unique items with their bases and replace weapons with their base weapons (edits the array in place)
+    _loadout = [_loadout] call FUNC(replaceUniqueItemsLoadout);
 
     private _export = str _loadout;
     "ace" callExtension ["clipboard:append", [_export]];
