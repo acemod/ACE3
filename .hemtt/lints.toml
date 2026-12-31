@@ -31,8 +31,7 @@ enabled = true
 options.check_orphan_code = true
 
 [sqf.unused]
-enabled = true
-#options.check_calls = false #going to have some false positives for funcs that use upper scope vars
+#enabled = true #many false positives without DEBUG_MODE_FULL
 options.check_params = false
 
 [sqf.shadowed]
