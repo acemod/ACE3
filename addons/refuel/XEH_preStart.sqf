@@ -14,6 +14,9 @@ private _cacheRefuelCargo = createHashMap;
     if (_fuelCargo in [0, REFUEL_DISABLED_FUEL]) then {continue};
 
     private _sourceClass = configName _x;
+
+    // class Bomb:Strategic has transportFuel; nothing inherits from this class, just ignore
+    if (_sourceClass == "Bomb") then {continue};
     private _hasXEH = isText (_x >> "EventHandlers" >> "CBA_Extended_EventHandlers" >> "init");
     private _isPublic = getNumber (_x >> "scope") > 0;
     private _isStatic = _sourceClass isKindOf "Static";
