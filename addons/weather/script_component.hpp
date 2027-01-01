@@ -25,3 +25,11 @@
 #define SPECIFIC_GAS_CONSTANT_DRY_AIR 287.058
 #define TO_CELSIUS(t) ((t - 32) / 1.8)
 #define TO_FAHRENHEIT(t) (t * 1.8 + 32)
+
+#define BREATH_TEMP_DRY 7 // Breath becomes visible below this temperature in dry air
+#define BREATH_TEMP_HUMID 10 // Breath becomes visible below this temperature in humid air
+#define BREATH_TEMP_MAX_EFFECT -15
+#define BREATH_MAX_UNITS 20
+#define BREATH_RECOVERY_TIME 60 // Seconds from exhausted to rested
+#define BREATH_NOSE_EXERTION 0.3 // Units breathe through their nose below this exertion, walking is about 0.2
+#define BREATH_SOUND_TIMEOUT 7.5 // Longer than the pause between two breathing sounds

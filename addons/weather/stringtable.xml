@@ -90,6 +90,38 @@
             <Hungarian>Széladatok mutatása (pecek)</Hungarian>
             <Ukrainian>Показати інформацію про вітер (перем.)</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Weather_breathEffectAiming_Description">
+            <English>Shows your own visible breath while aiming down sights or through optics, as dense as in first person.</English>
+            <German>Zeigt den eigenen sichtbaren Atem beim Zielen über Kimme und Korn oder durch Optiken, so dicht wie in der Egoperspektive.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectAiming_DisplayName">
+            <English>Own Breath While Aiming</English>
+            <German>Eigener Atem beim Zielen</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectDistance_Description">
+            <English>Maximum distance in meters at which the breath of units is shown.</English>
+            <German>Maximale Entfernung in Metern, bis zu der der Atem von Einheiten angezeigt wird.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectDistance_DisplayName">
+            <English>Visible Breath Distance</English>
+            <German>Sichtweite des Atems</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectFirstPerson_Description">
+            <English>Density of your own visible breath in first person. 0% hides it, 100% is as dense as the breath of others.</English>
+            <German>Dichte des eigenen sichtbaren Atems in der Egoperspektive. 0% blendet ihn aus, bei 100% ist er so dicht wie der Atem anderer.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffectFirstPerson_DisplayName">
+            <English>Own Breath in First Person</English>
+            <German>Eigener Atem in der Egoperspektive</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffect_Description">
+            <English>Shows the breath of nearby units as a cloud in cold weather. Humid air makes breath visible at higher temperatures.</English>
+            <German>Zeigt bei Kälte den Atem naher Einheiten als Dunstwolke. Bei feuchter Luft ist der Atem schon bei höheren Temperaturen sichtbar.</German>
+        </Key>
+        <Key ID="STR_ACE_Weather_breathEffect_DisplayName">
+            <English>Visible Breath</English>
+            <German>Sichtbarer Atem</German>
+        </Key>
         <Key ID="STR_ACE_Weather_enabled_Description">
             <English>Expands the existing weather by temperature, humidity and air pressure.</English>
             <Czech>Rozšiřuje stávající počasí o teplotu, vlhkost a tlak vzduchu.</Czech>
