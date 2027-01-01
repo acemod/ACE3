@@ -44,7 +44,12 @@ if (GVAR(shiftState)) then {
     [_display, LLSTRING(exportDefault)] call FUNC(message);
 } else {
     // Export singular loadout
-    private _export = str (GVAR(center) call CBA_fnc_getLoadout);
+    private _loadout = GVAR(center) call CBA_fnc_getLoadout;
+
+    // Replace unique items with their bases and replace weapons with their base weapons (edits the array in place)
+    _loadout = [_loadout] call FUNC(replaceUniqueItemsLoadout);
+
+    private _export = str _loadout;
     "ace" callExtension ["clipboard:append", [_export]];
     "ace" callExtension ["clipboard:complete", []];
 

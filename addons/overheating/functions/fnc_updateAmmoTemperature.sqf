@@ -28,9 +28,9 @@ private _jamType = _unit getVariable [format [QGVAR(%1_jamType), _weapon], "None
 if (
     _unit ammo _weapon < 1
     // closed bolt, and jammed and type not failure to fire
-    || {_closedBolt == 1 && {_canUnjam} && {!(_jamType in ["Fire","Dud"])}}
+    || {_closedBolt == 1 && {_canUnjam} && {!(_jamType in ["fire", "dud"])}}
     // open bolt, and not jammed, or jammed and type not failure to fire
-    || {_closedBolt == 0 && {!_canUnjam || {_canUnjam && {!(_jamType in ["Fire","Dud"])}}}}
+    || {_closedBolt == 0 && {!_canUnjam || {_canUnjam && {!(_jamType in ["fire", "dud"])}}}}
 ) exitWith {
     private _ambientTemperature = ambientTemperature select 0;
     _unit setVariable [format [QGVAR(%1_ammoTemp), _weapon], _ambientTemperature];

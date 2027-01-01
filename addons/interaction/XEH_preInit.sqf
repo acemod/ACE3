@@ -20,4 +20,8 @@ if (hasInterface) then {
     GVAR(replaceTerrainModels) = createHashMapFromArray call (uiNamespace getVariable QGVAR(cacheReplaceTerrainModels));
 };
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;
