@@ -55,6 +55,15 @@ private _categoryStr = format ["ACE %1", LLSTRING(Menu)];
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(requireClock),
+    "CHECKBOX",
+    [LLSTRING(RequireClock_DisplayName), LLSTRING(RequireClock_Description)],
+    [_categoryStr, LLSTRING(ExplosiveTimer)],
+    true,
+    1
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(showTimerScreen),
     "CHECKBOX",
     [LLSTRING(ShowTimerScreen_DisplayName), LLSTRING(ShowTimerScreen_Description)],

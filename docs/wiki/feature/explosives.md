@@ -43,7 +43,7 @@ APERS/VS-50 `(Toe-Popper)` variant will only do damage to a unit's legs (if ace 
 ### 2.3 Using the timer
 - Choose `Timer` as the arming method.
 - Set the `Countdown` with its slider or the scroll wheel (hold <kbd>Ctrl</kbd> for bigger steps).
-- With a watch in the watch slot, or a DAGR, MicroDAGR or Kestrel 4500, the dialog also shows the current in-game time and the `Time of detonation`, e.g. 10:30, which has its own slider. Changing one side changes the other. Without one of these items, only the countdown can be set and the dialog shows `Time not available` instead of the time.
+- With a watch in the watch slot, or a DAGR, MicroDAGR or Kestrel 4500, the dialog also shows the current in-game time and the `Time of detonation`, e.g. 10:30, which has its own slider. Changing one side changes the other. Without one of these items, only the countdown can be set and the dialog shows `Time not available` instead of the time. The setting `Require Watch for Time of Detonation` turns this requirement off.
 - The side that was changed last is brighter, is shown as the mode in the title bar and stays as it is, the other one moves on with the clock until the timer is started.
 - The minimum and maximum time in the settings apply to both sides, always in real time.
 - If time is accelerated or slowed down, the dialog shows the time multiplier, its tooltip explains it. With `Countdown in in-game time` a countdown runs in in-game time instead of real time. A time of detonation always runs in in-game time.

@@ -840,6 +840,14 @@
             <Hungarian>Nem-specialisták büntetése?</Hungarian>
             <Ukrainian>Штраф не-фахівцям?</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Explosives_RequireClock_Description">
+            <English>Timers can only be set to a time of detonation with a watch or another item that shows the time. If disabled, no item is needed.</English>
+            <German>Zeitzünder können nur mit einer Uhr oder einem anderen Gegenstand, der die Uhrzeit anzeigt, auf einen Zeitpunkt der Detonation eingestellt werden. Wenn deaktiviert, wird kein Gegenstand benötigt.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_RequireClock_DisplayName">
+            <English>Require Watch for Time of Detonation</English>
+            <German>Uhr für Zeitpunkt der Detonation erforderlich</German>
+        </Key>
         <Key ID="STR_ACE_Explosives_RequireSpecialist_Description">
             <English>Require explosive specialists to disable explosives? Default: No</English>
             <Czech>Vyžadovat specialistu na zneškodnění výbušniny? Výchozí: Ne</Czech>
