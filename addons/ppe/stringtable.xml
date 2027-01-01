@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACE">
+    <Package name="PPE">
+        <Key ID="STR_ACE_PPE_Airways">
+            <English>Airways</English>
+            <German>Atemwege</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_Body">
+            <English>Body</English>
+            <German>Körper</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_CustomItems_Description">
+            <English>Protection levels for items without config support. Array of [class name, eyes, airways, head, body].\n0: None, 1: Covered, 2: Dust and smoke, 3: Gas-tight, -1: Use config value.\nExample: [["My_Mask", 3, 3, -1, -1]]</English>
+            <German>Schutzstufen für Gegenstände ohne Config-Unterstützung. Array aus [Klassenname, Augen, Atemwege, Kopf, Körper].\n0: Kein Schutz, 1: Bedeckt, 2: Staub und Rauch, 3: Gasdicht, -1: Wert aus der Config.\nBeispiel: [["My_Mask", 3, 3, -1, -1]]</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_CustomItems_DisplayName">
+            <English>Custom items</English>
+            <German>Eigene Gegenstände</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_DisplayName">
+            <English>Personal Protective Equipment</English>
+            <German>Persönliche Schutzausrüstung</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_Eyes">
+            <English>Eyes</English>
+            <German>Augen</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_Head">
+            <English>Head</English>
+            <German>Kopf</German>
+        </Key>
+        <Key ID="STR_ACE_PPE_statProtection">
+            <English>Protection level</English>
+            <German>Schutzstufe</German>
+        </Key>
+    </Package>
+</Project>
