@@ -42,4 +42,8 @@ PREP_RECOMPILE_END;
     };
 }] call CBA_fnc_addEventHandler;
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

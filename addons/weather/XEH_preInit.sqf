@@ -14,4 +14,8 @@ GVAR(temperatureShiftAPI) = 0;
 // Make sure this data is read before client/server postInit
 call FUNC(getMapData);
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

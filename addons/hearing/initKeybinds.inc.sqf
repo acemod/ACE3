@@ -1,4 +1,4 @@
-["ACE3 Equipment", QGVAR(putOrRemoveEarplugs), LLSTRING(PutOrRemoveEarplugs), {
+[["ACE3 Equipment", LSTRING(Module_DisplayName)], QGVAR(putOrRemoveEarplugs), LLSTRING(PutOrRemoveEarplugs), {
     // Conditions: specific
     if !([ACE_player, objNull, ["isNotSwimming", "isNotInside", "isNotSitting"]] call EFUNC(common,canInteractWith)) exitWith {false};
 
@@ -17,7 +17,7 @@
     false // return
 }] call CBA_fnc_addKeybind; // UNBOUND
 
-["ACE3 Equipment", QGVAR(putOrRemoveEHP), LLSTRING(PutOrRemoveEHP), {
+[["ACE3 Equipment", LSTRING(Module_DisplayName)], QGVAR(putOrRemoveEHP), LLSTRING(PutOrRemoveEHP), {
     // Conditions: specific
     if !([ACE_player, objNull, ["isNotSwimming", "isNotInside", "isNotSitting"]] call EFUNC(common,canInteractWith)) exitWith {false};
 

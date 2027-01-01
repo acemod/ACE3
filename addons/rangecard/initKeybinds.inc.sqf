@@ -1,4 +1,4 @@
-["ACE3 Equipment", QGVAR(RangeCardDialogKey), LLSTRING(OpenRangeCard),
+[["ACE3 Equipment", LSTRING(Name)], QGVAR(RangeCardDialogKey), LLSTRING(OpenRangeCard),
 {
     // Conditions: canInteract, canShow
     if !([ACE_player, objNull, ["notOnMap", "isNotInside"]] call EFUNC(common,canInteractWith)) exitWith {
@@ -22,7 +22,7 @@
 {false},
 [0, [false, false, false]], false, 0] call CBA_fnc_addKeybind; // (empty default key)
 
-["ACE3 Equipment", QGVAR(RangeCardCopyDialogKey), LLSTRING(OpenRangeCardCopy),
+[["ACE3 Equipment", LSTRING(Name)], QGVAR(RangeCardCopyDialogKey), LLSTRING(OpenRangeCardCopy),
 {
     // Conditions: canInteract, canShowCopy
     if !([ACE_player, objNull, ["notOnMap", "isNotInside"]] call EFUNC(common,canInteractWith)) exitWith {
