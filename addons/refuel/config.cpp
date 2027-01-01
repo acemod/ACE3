@@ -18,6 +18,7 @@ class CfgPatches {
 #include "Cfg3DEN.hpp"
 #include "CfgEventHandlers.hpp"
 #include "CfgVehicles.hpp"
+#include "CfgSFX.hpp"
 #include "CfgSounds.hpp"
 
 class ACE_Tests {

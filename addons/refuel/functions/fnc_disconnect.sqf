@@ -28,7 +28,7 @@ if (!isNull _sink) then {
 
 // If the nozzle was providing fuel whilst abruptly disconnected, play stop sound (stops refilling sound)
 if (_nozzle getVariable [QGVAR(isRefueling), false] && {!(_nozzle getVariable [QGVAR(jerryCan), false])}) then {
-    [_nozzle, QGVAR(nozzle_stop), nil, true, true, true] call CBA_fnc_globalSay3D;
+    _nozzle call FUNC(stopSound);
 };
 
 if (_nozzle isKindOf "Land_CanisterFuel_F") then {

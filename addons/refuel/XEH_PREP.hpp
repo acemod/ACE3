@@ -28,6 +28,8 @@ PREP(refuel);
 PREP(returnNozzle);
 PREP(setFuel);
 PREP(startNozzleInHandsPFH);
+PREP(startSound);
+PREP(stopSound);
 PREP(takeNozzle);
 PREP(turnOff);
 PREP(turnOn);
