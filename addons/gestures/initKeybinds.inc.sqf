@@ -1,7 +1,3 @@
-#include "script_component.hpp"
-
-if (!hasInterface) exitWith {};
-
 // Add keybinds
 {
     _x params ["_currentName", "_key", ["_vanillaKey", false] ];

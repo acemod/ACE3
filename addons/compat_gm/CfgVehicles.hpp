@@ -422,10 +422,16 @@ class CfgVehicles {
         EGVAR(refuel,fuelCargo) = 4600;
         EGVAR(refuel,hooks)[] = {{-0.60,-3.44,-0.919689},{0.60,-3.44,-0.919689}};
     };
+    class gm_kat1_451_reammo_base: gm_kat1_451_base {
+        EGVAR(rearm,defaultSupply) = 1200;
+    };
 
     class gm_kat1_454_base;
     class gm_kat1_454_cargo_base: gm_kat1_454_base {
         EGVAR(cargo,space) = 10;
+    };
+    class gm_kat1_454_reammo_base: gm_kat1_454_cargo_base {
+        EGVAR(rearm,defaultSupply) = 1200;
     };
 
     class gm_fuchs_base: gm_wheeled_APC_base {

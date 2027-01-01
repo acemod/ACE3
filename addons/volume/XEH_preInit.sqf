@@ -12,4 +12,8 @@ GVAR(isLowered) = false;
 GVAR(initialGameVolume) = soundVolume;
 GVAR(initialMusicVolume) = musicVolume;
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

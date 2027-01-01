@@ -50,4 +50,8 @@ GVAR(debug_drawGuidanceInfo) = true;
 GVAR(debug_enableMissileCamera) = true;
 #endif
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

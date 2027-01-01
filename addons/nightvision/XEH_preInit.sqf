@@ -11,4 +11,8 @@ PREP_RECOMPILE_END;
 // #9781 - register effects layer ASAP
 QGVAR(display) cutText ["", "PLAIN"];
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

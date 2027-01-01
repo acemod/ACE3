@@ -31,8 +31,7 @@ if (_fireMode isEqualTo "") then {
         {
             private _defaultModes = getArray (configFile >> "CfgWeapons" >> _muzzle >> "modes");
             TRACE_3("setting default mode",_csw,_muzzle,_defaultModes);
-            if (_defaultModes isEqualTo []) exitWith { "" };
-            _defaultModes select 0
+            _defaultModes param [0, ""]
         },
         true
     ];
