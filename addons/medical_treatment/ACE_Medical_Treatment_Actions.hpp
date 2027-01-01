@@ -1,4 +1,4 @@
-// #pragma hemtt ignore_variables ["_patient", "_bodyPart"]
+#pragma hemtt ignore_variables ["_patient", "_bodyPart"]
 class GVAR(actions) {
     // - Bandages -------------------------------------------------------------
     class BasicBandage {

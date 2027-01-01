@@ -9,7 +9,7 @@
  * Arguments:
  * 0: Unit (player) <OBJECT>
  * 1: Vehicle <OBJECT>
- * 2: Function Type <OBJECT>
+ * 2: Function Type <STRING>
  *
  * Return Value:
  * "canLockpick" <BOOL>

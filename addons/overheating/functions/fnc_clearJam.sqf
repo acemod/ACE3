@@ -6,7 +6,7 @@
  * Arguments:
  * 0: Player <OBJECT>
  * 1: Weapon <STRING>
- * 2: Skip anim? <BOOL>
+ * 2: Skip anim? <BOOL> (default: false)
  *
  * Return Value:
  * None
