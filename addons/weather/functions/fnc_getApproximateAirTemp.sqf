@@ -25,16 +25,10 @@ if (isNil {_unit getVariable "ACE_airTemperatureBias"}) then {
 private _temperature = ((getPosASL _unit) select 2) call EFUNC(weather,calculateTemperatureAtHeight);
 private _humidity = EGVAR(weather,currentHumidity);
 private _heatIndex = [_temperature, _humidity] call EFUNC(weather,calculateHeatIndex);
-private _chill = [_temperature, _humidity] call EFUNC(weather,calculateWindChill);
+private _windSpeed = [eyePos _unit, true, true, true] call FUNC(calculateWindSpeed);
+private _chill = [_temperature, _windSpeed] call EFUNC(weather,calculateWindChill);
 
 private _e = 2^(1/(ln 2));
-
-/*
-// Windchill calc with wind vars; https://en.wikipedia.org/wiki/Wind_chill#Australian_Apparent_Temperature
-private _windspeed = [getPosASL _unit, true, true, true] call EFUNC(weather,calculateWindSpeed);
-private _water_vapor_pressure = _humidity * 6.105 *(_e ^ ((17.27 * _temperature)/(237.7 + _temperature))) / 100;
-private _chill = _temperature + (0.33 * _water_vapor_pressure) - (0.70 * _windspeed) - 400;
-*/
 
 // sigmoid = f(x) = L / (1 + e^(-k * (x - x_0)));
 // L max value, e = euler, k = steepness,
