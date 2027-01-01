@@ -29,15 +29,25 @@ if ((isNull _track) || {!([_unit, _track, ["isNotDragging", "isNotCarrying", "is
     ERROR_1("Bad Track %1",_claimedObjects);
 };
 
+// get track's damage
+private _trackDamage = damage _track;
+
 // can't use a destroyed track
-if ((damage _track) >= 1) exitWith {};
+if (_trackDamage >= 1) exitWith {};
 
 // get current hitpoint damage
 private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
-private _damageRepaired = (1 - (damage _track)) / 4; // require 4 tracks to fully replace one side
+// A damaged spare track repairs less
+private _damageRepaired = (1 - _trackDamage) / GVAR(spareTracksRequired);
+
+_hitPointDamage = _hitPointDamage - _damageRepaired;
+
+// Also prevents a tiny rest from rounding, which would require another track
+if (_hitPointDamage < 0.01) then {
+    _hitPointDamage = 0;
+};
 
 // don't die by spawning / moving the wheel
-_hitPointDamage = (_hitPointDamage - _damageRepaired) min 0;
 deleteVehicle _track;
 
 // raise event to set the new hitpoint damage

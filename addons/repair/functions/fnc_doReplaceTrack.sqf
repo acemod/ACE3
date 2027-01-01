@@ -36,10 +36,13 @@ private _hitPointDamage = _vehicle getHitPointDamage _hitPoint;
 if (_hitPointDamage < 1) exitWith {};
 
 // get track's damage
-private _newHitPointDamage = damage _track;
+private _trackDamage = damage _track;
 
-// can't replace with a destroyed wheel
-if (_newHitPointDamage >= 1) exitWith {};
+// can't replace with a destroyed track
+if (_trackDamage >= 1) exitWith {};
+
+// A damaged spare track repairs less
+private _newHitPointDamage = 1 - (1 - _trackDamage) / GVAR(spareTracksRequired);
 
 deleteVehicle _track;
 
