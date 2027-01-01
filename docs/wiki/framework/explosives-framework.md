@@ -57,6 +57,7 @@ class CfgAmmo {
         ace_explosives_defuseTime = 5; // (Optional) Time it takes to defuse explosive (in seconds, default: 5)
         ace_explosives_explodeOnDefuseChance = 0.02;  // (Optional) Add a chance for the explosive to detonate after being disarmed (in percent) (default: 0)
         ace_explosives_defuseObjectPosition[] = {-1.415, 0, 0.12};  // (Optional) The position relative to the model where the defuse helper object will be attached and thus the interaction point will be rendered (default: [0, 0, 0])
+        ace_explosives_timerScreen[] = {{0, 0, 0.1}, {0, 1, 0}, {0, 0, 1}, 1, "ACE_Explosives_TimerScreen"};  // (Optional) Where the screen with the countdown is put when a timer is running: position of its center on the model's surface, direction the top edge of the screen points to (default: {0, 1, 0}), direction the screen faces (default: {0, 0, 1}), scale (default: 1, the screen is 30 mm x 15 mm), class of the screen in CfgVehicles (default: `ACE_Explosives_TimerScreen`). Has to fit the model, so a class that inherits the entry only makes use of it if it has the same model. No countdown is shown without it.
         ace_explosives_size = 0;  // (Optional) Setting to 1 will use a defusal action with a larger radius (useful for large mines or mines with a wide pressure plane trigger area) (default: 0)
         ace_explosives_ringtones[] = {{"\z\ace\addons\explosives\Data\Audio\Cellphone_Ring.wss", 0.75, 3.15, 1, 75}};  // (Optional) Defines IED ringtone(s) to be randomly selected upon detonation by cellphone. Each entry includes a sound file path, duration (in seconds), volume (optional: default 3.16228), pitch (optional: default 1), and maximum audible distance (optional: default 75).
         ace_explosives_callConnectTime[] = {1, 8};  // (Optional) Defines the connection delay range (in seconds) for a dialled explosive, where the first value sets the minimum time and the second value sets the maximum time before detonation.
@@ -118,6 +119,19 @@ class CfgWeapons {
         picture = "";  // Path to the item's picture
         ace_explosives_range = 9000;  // Explosives activation range in meters
         ace_explosives_triggerType = "Command";  // Trigger type, see below
+    };
+};
+```
+
+### 3.1 Items that show the time
+
+Timers can only be set to a time of day by units that can read the time, unless the setting `ace_explosives_requireClock` is disabled. Watches (items that inherit from `ItemWatch`) count when they are in the watch slot. Other items count when they are carried and have this entry:
+
+```cpp
+class CfgWeapons {
+    class ACE_ItemCore;
+    class banana_gps: ACE_ItemCore {
+        ace_explosives_showsTime = 1;  // Item shows the time of day (default: 0)
     };
 };
 ```
@@ -225,3 +239,4 @@ ace_explosives_setShotParents = true;
 | Event Key | Parameters | Locality | Type | Description |
 |----------|---------|---------|---------|---------|
 |`ace_explosives_timerStarted` | [_explosive, _delay, _trigger, _unit] | Global | Listen | After a time bomb's timer set |
+|`ace_explosives_timerUpdated` | [_explosive, _detonationTime, _isCorrection, _clockTarget] | Global | Listen | After a time bomb's timer set, and each time its detonation time (`CBA_missionTime`) changes because it follows the in-game clock. `_clockTarget` is the in-game day number and time of day (in hours) it detonates at, or an empty array if the timer runs in real time. Also raised for players who join later |

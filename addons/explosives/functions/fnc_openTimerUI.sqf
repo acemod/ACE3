@@ -21,19 +21,50 @@ TRACE_1("Opening timer UI",_explosive);
 createDialog QGVAR(timerUI);
 private _display = uiNamespace getVariable [QGVAR(timerDisplay), displayNull];
 
-// Update slider speed to 1s
-(_display displayCtrl IDC_TIMER_SLIDER) sliderSetSpeed [1, 1];
-(_display displayCtrl IDC_TIMER_SLIDER) sliderSetRange [GVAR(customTimerMin), GVAR(customTimerMax)];
-(_display displayCtrl IDC_TIMER_SLIDER) sliderSetPosition (GVAR(customTimerDefault) max GVAR(customTimerMin) min GVAR(customTimerMax));
-
-// Add confirm button action
 GVAR(explosive) = _explosive;
 
+// Countdown is stored in seconds, time of detonation in minutes of the day. Whichever was set last is stored and determines the other one
+_display setVariable [QGVAR(clockTime), dayTime * 60];
+_display setVariable [QGVAR(clockMode), false];
+_display setVariable [QGVAR(timerValue), GVAR(customTimerDefault) max GVAR(customTimerMin) min GVAR(customTimerMax)];
+
+// Keep the dialog in the center if only its left half is shown
+if !(ACE_player call FUNC(hasClock)) then {
+    {
+        _x ctrlSetPositionX ((ctrlPosition _x select 0) + 6.5 * GUI_GRID_W);
+        _x ctrlCommit 0;
+    } forEach ((allControls _display) select {isNull ctrlParentControlsGroup _x});
+};
+
+{
+    private _slider = _display displayCtrl _x;
+
+    // Update slider speed to 1s / 1min
+    _slider sliderSetSpeed [1, 1];
+
+    // Not raised if the position is set by script
+    _slider ctrlAddEventHandler ["SliderPosChanged", {
+        params ["_slider", "_position"];
+
+        [ctrlParent _slider, ctrlIDC _slider == IDC_TIMER_CLOCK_SLIDER, _position] call FUNC(setTimerValue);
+    }];
+} forEach [IDC_TIMER_SLIDER, IDC_TIMER_CLOCK_SLIDER];
+
+// Add confirm button action
 (_display displayCtrl IDC_TIMER_CONFIRM) ctrlAddEventHandler ["ButtonClick", {
     params ["_button"];
 
-    private _slider = ctrlParent _button displayCtrl IDC_TIMER_SLIDER;
-    private _time = floor sliderPosition _slider;
+    private _display = ctrlParent _button;
+    private _clockMode = _display getVariable QGVAR(clockMode);
+    private _time = _display getVariable QGVAR(timerValue);
+
+    if (_clockMode) then {
+        private _now = ([_display getVariable QGVAR(clockTime)] call FUNC(getTimerClockRange)) select 0;
+        _time = ((_time - _now) * 60 / timeMultiplier) max GVAR(customTimerMin) min GVAR(customTimerMax);
+    };
+
+    // A countdown in in-game time has to follow the in-game clock too. Without a time multiplier there is nothing to adjust for
+    private _adjust = cbChecked (_display displayCtrl IDC_TIMER_ADJUST) && {ctrlShown (_display displayCtrl IDC_TIMER_MULTIPLIER_GROUP)};
     private _explosive = GVAR(explosive);
 
     [
@@ -42,14 +73,14 @@ GVAR(explosive) = _explosive;
         _explosive getVariable QGVAR(direction),
         _explosive getVariable QGVAR(class),
         "Timer",
-        [_time],
+        [_time, _clockMode || _adjust],
         _explosive
     ] call FUNC(placeExplosive);
 
     closeDialog 0;
 }];
 
-// Add EH to allow for changing values by scrolling
+// Add EH to allow for changing values by scrolling, changes the side of the dialog the mouse is on
 _display displayAddEventHandler ["MouseZChanged", {
     params ["_display", "_scroll"];
 
@@ -59,13 +90,23 @@ _display displayAddEventHandler ["MouseZChanged", {
         _change = _change * 10;
     };
 
-    private _slider = _display displayCtrl IDC_TIMER_SLIDER;
-    private _value = (sliderPosition _slider + _change) max GVAR(customTimerMin) min GVAR(customTimerMax);
-    _slider sliderSetPosition _value;
+    private _clockGroup = _display displayCtrl IDC_TIMER_CLOCK_GROUP;
+    private _isClock = ctrlShown _clockGroup && {(ctrlMousePosition _clockGroup select 0) >= 0};
+    private _slider = _display displayCtrl ([IDC_TIMER_SLIDER, IDC_TIMER_CLOCK_SLIDER] select _isClock);
+
+    if (!ctrlEnabled _slider) exitWith {};
+
+    (sliderRange _slider) params ["_min", "_max"];
+    private _position = (floor sliderPosition _slider + _change) max _min min _max;
+
+    _slider sliderSetPosition _position;
+    [_display, _isClock, _position] call FUNC(setTimerValue);
 }];
 
-// Add PFH to update the digit display (delay of 0.1s)
+// Add PFH to update the UI (delay of 0.1s)
 // Done like this to avoid flicker that would happen when rapidly changing values through EH method
+[_display] call FUNC(updateTimerUI);
+
 [{
     params ["_display", "_pfhID"];
 
@@ -82,14 +123,7 @@ _display displayAddEventHandler ["MouseZChanged", {
         closeDialog 0;
     };
 
-    private _value = sliderPosition (_display displayCtrl IDC_TIMER_SLIDER);
-    private _minutes = floor (_value / 60);
-    private _seconds = floor (_value % 60);
-    private _digitArray = [floor (_minutes / 10), _minutes % 10, floor (_seconds / 10), _seconds % 10];
-
-    {
-        (_display displayCtrl _x) ctrlSetText format [QPATHTOF(UI\seven_segment_%1.paa), _digitArray select _forEachIndex];
-    } forEach TIMER_DIGIT_IDCs;
+    [_display] call FUNC(updateTimerUI);
 }, 0.1, _display] call CBA_fnc_addPerFrameHandler;
 
 true // return

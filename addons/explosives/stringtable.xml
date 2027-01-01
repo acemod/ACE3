@@ -840,6 +840,14 @@
             <Hungarian>Nem-specialisták büntetése?</Hungarian>
             <Ukrainian>Штраф не-фахівцям?</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Explosives_RequireClock_Description">
+            <English>Timers can only be set to a time of detonation with a watch or another item that shows the time. If disabled, no item is needed.</English>
+            <German>Zeitzünder können nur mit einer Uhr oder einem anderen Gegenstand, der die Uhrzeit anzeigt, auf einen Zeitpunkt der Detonation eingestellt werden. Wenn deaktiviert, wird kein Gegenstand benötigt.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_RequireClock_DisplayName">
+            <English>Require Watch for Time of Detonation</English>
+            <German>Uhr für Zeitpunkt der Detonation erforderlich</German>
+        </Key>
         <Key ID="STR_ACE_Explosives_RequireSpecialist_Description">
             <English>Require explosive specialists to disable explosives? Default: No</English>
             <Czech>Vyžadovat specialistu na zneškodnění výbušniny? Výchozí: Ne</Czech>
@@ -958,23 +966,33 @@
             <Chinesesimp>设置为当前引爆装置</Chinesesimp>
             <Ukrainian>Встановити активний детонатор</Ukrainian>
         </Key>
-        <Key ID="STR_ACE_Explosives_SetTime">
-            <English>Set Time</English>
-            <Czech>Nastavit čas</Czech>
-            <French>Valider la durée</French>
-            <Spanish>Configurar tiempo</Spanish>
-            <Italian>Imposta tempo della spoletta</Italian>
-            <Polish>Ustaw czas</Polish>
-            <Portuguese>Configurar Tempo</Portuguese>
-            <Russian>Установить время</Russian>
-            <German>Zeit einstellen</German>
-            <Korean>시간 설정</Korean>
-            <Japanese>時限信管を設定</Japanese>
-            <Chinese>設定時間</Chinese>
-            <Chinesesimp>设定时间</Chinesesimp>
-            <Turkish>Süreyi Ayarla</Turkish>
-            <Hungarian>Idő beállítása</Hungarian>
-            <Ukrainian>Встановити час</Ukrainian>
+        <Key ID="STR_ACE_Explosives_ShowTimerScreen_Description">
+            <English>Explosives with a running timer show the time left until detonation on a small screen, on their firing device if they have one. Everyone nearby can read it.</English>
+            <German>Sprengsätze mit laufendem Zeitzünder zeigen die Zeit bis zur Detonation auf einem kleinen Bildschirm an, falls vorhanden auf ihrem Zündgerät. Alle in der Nähe können ihn ablesen.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_ShowTimerScreen_DisplayName">
+            <English>Show Countdown on Explosives</English>
+            <German>Countdown auf Sprengsätzen anzeigen</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerAdjust">
+            <English>Countdown in in-game time</English>
+            <German>Countdown in Spielzeit</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerAdjust_Description">
+            <English>Ticked: the countdown is in in-game time and follows the in-game clock, also if its speed changes or time is skipped.\nNot ticked: the countdown is in real time.</English>
+            <German>Mit Haken: Der Countdown läuft in Spielzeit und folgt der Uhr im Spiel, auch wenn sich deren Geschwindigkeit ändert oder Zeit übersprungen wird.\nOhne Haken: Der Countdown läuft in Echtzeit.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerCountdown">
+            <English>Countdown</English>
+            <German>Countdown</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerCountdownInGameTime">
+            <English>Countdown (in-game time)</English>
+            <German>Countdown (Spielzeit)</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerCountdownRealTime">
+            <English>Countdown (real time)</English>
+            <German>Countdown (Echtzeit)</German>
         </Key>
         <Key ID="STR_ACE_Explosives_TimerDefault_Description">
             <English>Default time value (in seconds) for the explosive timer.</English>
@@ -1003,6 +1021,10 @@
             <Japanese>時限信管の標準時間</Japanese>
             <Chinesesimp>默认时间</Chinesesimp>
             <Ukrainian>Стандартний час</Ukrainian>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerDetonationTime">
+            <English>Time of detonation</English>
+            <German>Zeitpunkt der Detonation</German>
         </Key>
         <Key ID="STR_ACE_Explosives_TimerMax_Description">
             <English>Maximum time value (in seconds) for the explosive timer.</English>
@@ -1077,6 +1099,26 @@
             <Japanese>時限信管の最短時間</Japanese>
             <Chinesesimp>最短时间</Chinesesimp>
             <Ukrainian>Мін. час</Ukrainian>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerMode">
+            <English>Mode: %1</English>
+            <German>Modus: %1</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerMultiplier">
+            <English>Time Multiplier: %1x</English>
+            <German>Zeitmultiplikator: %1x</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerMultiplier_Description">
+            <English>The in-game clock runs at %1x speed, so an in-game minute passes in %2 real-time seconds.</English>
+            <German>Die Uhr im Spiel läuft mit %1-facher Geschwindigkeit, eine Minute im Spiel dauert also %2 Sekunden in Echtzeit.</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerNoClock">
+            <English>Time not available</English>
+            <German>Zeit nicht verfügbar</German>
+        </Key>
+        <Key ID="STR_ACE_Explosives_TimerStart">
+            <English>Start Timer</English>
+            <German>Timer starten</German>
         </Key>
         <Key ID="STR_ACE_Explosives_TriggerMenu">
             <English>Select a Trigger</English>

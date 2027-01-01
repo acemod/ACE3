@@ -204,6 +204,34 @@ class CfgVehicles {
         model = "\A3\Weapons_F\Explosives\IED_land_small";
     };
 
+    // Put on explosives with a running timer, shows the time left
+    class ACE_Explosives_TimerScreen: Items_base_F {
+        author = ECSTRING(common,aceteam);
+        _generalMacro = "ACE_Explosives_TimerScreen";
+        displayName = CSTRING(ExplosiveTimer);
+        model = QPATHTOF(data\ace_timer.p3d);
+        scope = 1;
+        hiddenSelections[] = {"screen"};
+        hiddenSelectionsTextures[] = {"#(argb,8,8,3)color(0,0,0,1,CO)"};
+    };
+
+    // Includes the cords that hold the firing device of the satchel charge. They cross the screen in one of six ways
+    class ACE_Explosives_TimerScreen_Satchel: ACE_Explosives_TimerScreen {
+        _generalMacro = "ACE_Explosives_TimerScreen_Satchel";
+        model = QPATHTOF(data\ace_timer_satchel.p3d);
+        hiddenSelections[] = {"screen", "cord_1", "cord_2", "cord_3", "cord_4", "cord_5", "cord_6"};
+        hiddenSelectionsTextures[] = {
+            "#(argb,8,8,3)color(0,0,0,1,CO)",
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa),
+            QPATHTOF(data\timer_cord_co.paa)
+        };
+        GVAR(variants)[] = {"cord_1", "cord_2", "cord_3", "cord_4", "cord_5", "cord_6"}; // Only one of these selections is shown
+    };
+
     class NATO_Box_Base;
     class EAST_Box_Base;
     class IND_Box_Base;

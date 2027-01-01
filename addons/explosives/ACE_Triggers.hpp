@@ -56,7 +56,7 @@ class ACE_Triggers {
         isAttachable = 1;
         displayName = CSTRING(timerName);
         picture = QPATHTOF(data\UI\Timer.paa);
-        onPlace = QUOTE([ARR_4(_this select 1,_this select 3 select 0,nil,_this select 0)] call FUNC(startTimer); false);
+        onPlace = QUOTE([ARR_5(_this select 1,_this select 3 select 0,nil,_this select 0,(_this select 3 select 1) isEqualTo true)] call FUNC(startTimer); false);
         onSetup = QUOTE(call FUNC(openTimerUI));
     };
     class Tripwire {

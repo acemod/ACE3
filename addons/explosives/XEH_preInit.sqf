@@ -12,6 +12,7 @@ PREP_RECOMPILE_END;
 
 GVAR(defusalKits) = keys (uiNamespace getVariable QGVAR(defusalKits));
 GVAR(detonators) = keys (uiNamespace getVariable QGVAR(detonators));
+GVAR(clocks) = keys (uiNamespace getVariable QGVAR(clocks));
 
 GVAR(activeTrigger) = "";
 
@@ -25,6 +26,9 @@ if (hasInterface) then {
     GVAR(setup) = objNull;
     GVAR(pfeh_running) = false;
     GVAR(currentSpeedDial) = 0;
+    GVAR(timerScreens) = [];
+    GVAR(timerScreenCount) = 0;
+    GVAR(timerScreensUnused) = [];
 };
 
 if (hasInterface) then {

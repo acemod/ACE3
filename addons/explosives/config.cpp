@@ -31,6 +31,8 @@ class RscText;
 class RscEdit;
 class RscPicture;
 class RscButton;
+class RscCheckBox;
+class RscControlsGroupNoScrollbars;
 class ctrlXSliderH;
 
 #include "ExplosivesUI.hpp"

@@ -13,6 +13,7 @@ class CfgWeapons {
         icon = "iconObject_circle";
         mapSize = 0.034;
         ACE_isTool = 1;
+        EGVAR(explosives,showsTime) = 1;
 
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 2;
