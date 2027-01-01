@@ -1,9 +1,6 @@
 [config.file_type]
 options.allow_no_extension = true
 
-[config.cfgpatches_scope]
-options.ignore_prefixes = ["vn_"] # sog compat
-
 [stringtables.usage]
 options.ignore = [
     "str_ace_repair_hit",
@@ -31,11 +28,17 @@ enabled = true
 options.check_orphan_code = true
 
 [sqf.unused]
-#enabled = true #many false positives without DEBUG_MODE_FULL
-options.check_params = false
+enabled = true
+# options.check_params = true
+# options.check_calls = true  # Will be false-positives
 
 [sqf.shadowed]
 enabled = false
 
 [sqf.not_private]
 enabled = true
+
+[sqf.invalid_args]
+options.check_function_calls = ["ace", "acre"]
+# invalids in BIS_* and CBA_fnc_notify
+options.header_regex = "ace"

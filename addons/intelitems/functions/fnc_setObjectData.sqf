@@ -6,7 +6,7 @@
  * Arguments:
  * 0: Object <OBJECT>
  * 1: Data <STRING>
- * 2: Header <STRING>
+ * 2: Header <STRING> (optional, will default to display name)
  *
  * Return Value:
  * None

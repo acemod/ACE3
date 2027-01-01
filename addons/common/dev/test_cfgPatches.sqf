@@ -60,7 +60,6 @@ private _vics = "(configName _x) select [0,3] == 'ace'" configClasses (configFil
 // Check if all public weapons are defined in a cfgPatch
 private _weapons = "(configName _x) select [0,3] == 'ace'" configClasses (configFile >> "CfgWeapons");
 {
-    private _type = toLowerANSI configName _x;
     if (((getNumber (_x >> "scope")) == 2) || {((getNumber (_x >> "scopeCurator")) == 2)}) then {
         if !((toLowerANSI configName _x) in _allWeapons) then {
             WARNING_2("Not in any weapons[] - %1 from %2",configName _x,configSourceMod _x);

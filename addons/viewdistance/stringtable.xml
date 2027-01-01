@@ -444,6 +444,12 @@
             <Hungarian>Kliens látótáv (gyalog)</Hungarian>
             <Ukrainian>Дальність видимості (Пішки)</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_ViewDistance_showPrompt_Description">
+            <English>Enable or disable the view distance notification.</English>
+        </Key>
+        <Key ID="STR_ACE_ViewDistance_showPrompt_DisplayName">
+            <English>Show View Distance Prompt</English>
+        </Key>
         <Key ID="STR_ACE_ViewDistance_sliderExtraDescription">
             <English>Setting to 0 will use default video settings</English>
             <French>La valeur 0 permet d'utiliser les paramètres vidéo par défaut</French>
@@ -475,12 +481,6 @@
             <Turkish>Grafik Ayarları</Turkish>
             <Hungarian>Videobeállítások</Hungarian>
             <Ukrainian>Налаштування відео</Ukrainian>
-        </Key>
-        <Key ID="STR_ACE_ViewDistance_showPrompt_DisplayName">
-            <English>Show View Distance Prompt</English>
-        </Key>
-        <Key ID="STR_ACE_ViewDistance_showPrompt_Description">
-            <English>Enable or disable the view distance notification.</English>
         </Key>
     </Package>
 </Project>

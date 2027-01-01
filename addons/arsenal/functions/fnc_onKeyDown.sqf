@@ -6,11 +6,13 @@
  * Handles keyboard inputs in arsenal.
  *
  * Arguments:
- * 0: Arsenal display <DISPLAY>
- * 1: Key being pressed <NUMBER>
- * 2: Shift state <BOOL>
- * 3: Ctrl state <BOOL>
- * 4: Alt state <BOOL>
+ * 0: Unused <ANY>
+ * 1: Event Data <ARRAY>
+ * - 0: Arsenal display <DISPLAY>
+ * - 1: Key being pressed <NUMBER>
+ * - 2: Shift state <BOOL>
+ * - 3: Ctrl state <BOOL>
+ * - 4: Alt state <BOOL>
  *
  * Return Value:
  * None

@@ -5,7 +5,6 @@ diag_log text format ["Checking Missile"];
 diag_log text format ["----------------"];
 
 private _magazines = "true" configClasses (configFile >> "CfgMagazines");
-private _weapons = "getNumber (_x >> 'scope') > 0" configClasses (configFile >> "CfgWeapons");
 
 private _seenAmmo = [];
 

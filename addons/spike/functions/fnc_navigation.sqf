@@ -101,8 +101,6 @@ switch (_stage) do {
     default {};
 };
 
-private _distance = _launchPos vectorDistance _profileAdjustedTargetPos;
-
 private _los = _projectilePos vectorFromTo _profileAdjustedTargetPos;
 // subtract 500 so we dont get a perfect top-attack angle
 private _ttgo = ((_projectilePos distance2D _profileAdjustedTargetPos) - 500) / (vectorMagnitude velocity _projectile);
