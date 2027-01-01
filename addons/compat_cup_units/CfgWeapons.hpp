@@ -163,4 +163,32 @@ class CfgWeapons {
     class CUP_U_C_AirMedic_yellow_01: ItemCore {
         ace_fire_protection = 0.5;
     };
+
+    // Rotor wash protection, visor down
+    class CUP_H_RUS_Altyn;
+    class CUP_H_RUS_Altyn_Shield_Down: CUP_H_RUS_Altyn {
+        ACE_Protection = 1;
+    };
+    class CUP_H_RUS_K6_3_Shield_Down: CUP_H_RUS_K6_3 {
+        ACE_Protection = 1;
+    };
+    class CUP_H_RUS_ZSH_Shield_Down: ItemCore {
+        ACE_Protection = 1;
+    };
+    class CUP_H_SPH4;
+    class CUP_H_SPH4_visor: CUP_H_SPH4 {
+        ACE_Protection = 1;
+    };
+    class CUP_H_SPH4_green;
+    class CUP_H_SPH4_green_visor: CUP_H_SPH4_green {
+        ACE_Protection = 1;
+    };
+    class CUP_H_SPH4_grey;
+    class CUP_H_SPH4_grey_visor: CUP_H_SPH4_grey {
+        ACE_Protection = 1;
+    };
+    class CUP_H_SPH4_khaki;
+    class CUP_H_SPH4_khaki_visor: CUP_H_SPH4_khaki {
+        ACE_Protection = 1;
+    };
 };

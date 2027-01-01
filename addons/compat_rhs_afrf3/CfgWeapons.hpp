@@ -146,6 +146,11 @@ class CfgWeapons {
         ACE_Protection = 1;
     };
 
+    class rhs_altyn;
+    class rhs_altyn_visordown: rhs_altyn {
+        ACE_Protection = 1;
+    };
+
     class rhs_uniform_flora;
     class rhs_uniform_df15: rhs_uniform_flora {
         ACE_GForceCoef = 0.8;

@@ -39,4 +39,16 @@ class CfgWeapons {
     class H_HelmetIA_sb_digital_RF: H_HelmetIA {
         ace_hearing_protection = 0.75;
     };
+
+    // Rotor wash protection, visor down
+    class H_HelmetAggressor_F;
+    class H_HelmetHeavy_Black_RF: H_HelmetAggressor_F {
+        ACE_Protection = 1;
+    };
+    class H_HelmetHeavy_Simple_Black_RF: H_HelmetHeavy_Black_RF {
+        ACE_Protection = 0;
+    };
+    class H_HelmetHeavy_VisorUp_Black_RF: H_HelmetHeavy_Black_RF {
+        ACE_Protection = 0;
+    };
 };

@@ -63,4 +63,32 @@ class CfgWeapons {
         EGVAR(reloadlaunchers,enabled) = 1;
         EGVAR(overpressure,angle) = 45;
     };
+
+    // Rotor wash protection, visor down
+    class CSLA_helmet53;
+    class CSLA_helmetZSh5c: CSLA_helmet53 {
+        ACE_Protection = 1;
+    };
+    class CSLA_helmetZSh5o: CSLA_helmetZSh5c {
+        ACE_Protection = 0;
+    };
+    class CSLA_helmetZSh5Ho: CSLA_helmetZSh5c {
+        ACE_Protection = 0;
+    };
+    class CSLA_helmetZSh5Hc: CSLA_helmetZSh5Ho {
+        ACE_Protection = 1;
+    };
+
+    class US85_helmetHGU55P;
+    class US85_helmetHGU55PC: US85_helmetHGU55P {
+        ACE_Protection = 1;
+    };
+    class US85_helmetPlt;
+    class US85_helmetPltC: US85_helmetPlt {
+        ACE_Protection = 1;
+    };
+    class US85_helmetPltAttack;
+    class US85_helmetPltAttackC: US85_helmetPltAttack {
+        ACE_Protection = 1;
+    };
 };
