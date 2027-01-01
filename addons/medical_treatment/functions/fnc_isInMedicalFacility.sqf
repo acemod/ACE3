@@ -20,7 +20,7 @@
 params ["_unit"];
 
 private _fnc_check = {
-    private _position = _unit modelToWorldVisual [0, 0, eyePos _unit select 2];
+    private _position = eyePos _unit;
     CHECK_OBJECTS(lineIntersectsWith [ARR_3(_position,_position vectorAdd [ARR_3(0,0,10)],_unit)]) || {CHECK_OBJECTS(_unit nearObjects 7.5)}
 };
 

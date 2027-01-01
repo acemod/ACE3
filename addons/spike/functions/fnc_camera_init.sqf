@@ -50,7 +50,7 @@ _shooter setVariable [QGVAR(missileCamera), _activeCameraNamespace];
 _activeCameraNamespace setVariable [QGVAR(shooter), _shooter];
 [_activeCameraNamespace, _initialThermalType] call FUNC(camera_setViewMode);
 
-private _pos = getPosASL _projectile;
+private _pos = ASLToAGL getPosASL _projectile;
 
 private _camera = "camera" camCreate _pos;
 private _logic = "Logic" createVehicleLocal _pos;

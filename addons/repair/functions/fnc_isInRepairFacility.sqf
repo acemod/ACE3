@@ -15,12 +15,12 @@
  * Public: Yes
  */
 
-#define CHECK_OBJECTS(var) ((var) findIf _checkObject != -1)
+#define CHECK_OBJECTS(var) ((var) findIf _fnc_checkObject != -1)
 
 params [["_unit", objNull, [objNull]]];
 TRACE_1("params",_unit);
 
-private _checkObject = {
+private _fnc_checkObject = {
     private _config = configOf _x;
     private _canRepair = getNumber (_config >> QGVAR(canRepair));
     if (_canRepair == 0) then {
@@ -33,7 +33,7 @@ private _checkObject = {
 };
 
 private _fnc_check = {
-    private _position = _unit modelToWorldVisual [0, 0, eyePos _unit select 2];
+    private _position = eyePos _unit;
     CHECK_OBJECTS(lineIntersectsWith [ARR_3(_position,_position vectorAdd [ARR_3(0,0,10)],_unit)])
     || {CHECK_OBJECTS(_unit nearObjects 7.5)}
 };
