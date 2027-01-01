@@ -15,5 +15,6 @@ class CfgPatches {
     };
 };
 
+#include "CBA_Modifiers.hpp"
 #include "CfgEventHandlers.hpp"
 #include "CfgWeapons.hpp"

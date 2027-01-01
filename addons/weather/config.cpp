@@ -14,6 +14,7 @@ class CfgPatches {
     };
 };
 
+#include "CBA_Modifiers.hpp"
 #include "CfgEventhandlers.hpp"
 #include "CfgWorlds.hpp"
 #include "RscTitles.hpp"
