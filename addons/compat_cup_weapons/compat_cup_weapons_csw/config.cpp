@@ -8,7 +8,8 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
             "CUP_Weapons_LoadOrder",
-            "ace_csw"
+            "ace_csw",
+            "ace_mk6mortar"
         };
         skipWhenMissingDependencies = 1;
         author = ECSTRING(common,ACETeam);
