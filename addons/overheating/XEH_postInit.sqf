@@ -47,6 +47,7 @@ if (hasInterface) then {
     GVAR(cacheWeaponData) = createHashMap;
     GVAR(cacheAmmoData) = createHashMap;
     GVAR(cacheSilencerData) = createHashMap;
+    GVAR(jamTypesAllowed) = createHashMap;
 
     //Add Take EH if required
     if (GVAR(unJamOnReload) || {GVAR(cookoffCoef) > 0}) then {
