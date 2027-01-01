@@ -112,8 +112,6 @@ if (isServer) then {
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 // Units play a gesture when they place the explosive, its screen turns on when their hand reaches it
 [QGVAR(timerUpdated), {
     [LINKFUNC(setTimerScreen), _this, TIMER_GESTURE_DELAY] call CBA_fnc_waitAndExecute;

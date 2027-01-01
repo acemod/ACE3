@@ -12,5 +12,3 @@ GVAR(useMil) = false;
 GVAR(useFeet) = false;
 GVAR(modeReticle) = 0;
 GVAR(illuminate) = false;
-
-#include "initKeybinds.inc.sqf"

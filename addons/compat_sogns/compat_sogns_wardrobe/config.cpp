@@ -7,7 +7,7 @@ class CfgPatches {
         weapons[] = {};
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {
-            "ace_common",
+            "ace_wardrobe",
             "loadorder_f_vietnam", // S.O.G. Prairie Fire
             "data_f_vietnam_03" // S.O.G. Nickel Steel
         };

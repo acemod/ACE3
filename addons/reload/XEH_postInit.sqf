@@ -52,8 +52,6 @@
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 // Reload when default reload keybind is pressed
 addUserActionEventHandler ["ReloadMagazine", "Activate", {
     private _vehicle = objectParent ACE_player;

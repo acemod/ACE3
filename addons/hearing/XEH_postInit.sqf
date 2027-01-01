@@ -43,8 +43,6 @@ GVAR(cacheAmmoLoudness) = createHashMap;
 
 if (!hasInterface) exitWith {};
 
-#include "initKeybinds.inc.sqf"
-
 GVAR(deafnessDV) = 0;
 GVAR(deafnessPrior) = 0;
 GVAR(volume) = 1;

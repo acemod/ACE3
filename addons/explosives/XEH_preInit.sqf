@@ -31,4 +31,8 @@ if (hasInterface) then {
     GVAR(timerScreensUnused) = [];
 };
 
+if (hasInterface) then {
+    #include "initKeybinds.inc.sqf"
+};
+
 ADDON = true;

@@ -1,4 +1,4 @@
-["ACE3 Equipment", QGVAR(AzimuthKey), localize LSTRING(AzimuthKey), {
+[["ACE3 Equipment", LSTRING(VectorDayName)], QGVAR(AzimuthKey), localize LSTRING(AzimuthKey), {
     // Conditions: canInteract
     if !([ACE_player, objNull, ["isNotInside"]] call EFUNC(common,canInteractWith)) exitWith {false};
     // Conditions: specific
@@ -23,7 +23,7 @@
     false
 }, [DIK_TAB, [false, false, false]], false, 0] call CBA_fnc_addKeybind;
 
-["ACE3 Equipment", QGVAR(DistanceKey), localize LSTRING(DistanceKey), {
+[["ACE3 Equipment", LSTRING(VectorDayName)], QGVAR(DistanceKey), localize LSTRING(DistanceKey), {
     // Conditions: canInteract
     if !([ACE_player, objNull, ["isNotInside"]] call EFUNC(common,canInteractWith)) exitWith {false};
     // Conditions: specific
