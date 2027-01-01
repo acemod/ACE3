@@ -1,18 +1,17 @@
 #include "..\script_component.hpp"
 /*
  * Author: Rocko, Ruthberg
- *
- * Deploys the concertina wire
+ * Deploys the concertina wire.
  *
  * Arguments:
- * 0: wire coil <OBJECT>
- * 1: unit <OBJECT>
+ * 0: Wire coil <OBJECT>
+ * 1: Unit <OBJECT>
  *
  * Return Value:
  * None
  *
  * Example:
- * [coil, bob] call ace_concertina_wire_fnc_deploy
+ * [cursorObject, player] call ace_concertina_wire_fnc_deploy
  *
  * Public: No
  */
@@ -68,7 +67,7 @@ GVAR(deployPFH) = [{
         [_unit, "blockThrow", QUOTE(ADDON), false] call EFUNC(common,statusEffect_set);
         call EFUNC(interaction,hideMouseHint);
 
-        [_idPFH] call CBA_fnc_removePerFrameHandler;
+        _idPFH call CBA_fnc_removePerFrameHandler;
     };
 
     _wireNoGeo setDir _dir;
