@@ -482,6 +482,15 @@ Class Name | In-Game Name | Type   |
 ACE_Vector | Vector 21 Nite | Binoculars |
 ACE_VectorDay | Vector 21 | Binoculars |
 
+### Wristwatch
+
+`Added in 3.22.0`
+
+Class Name | In-Game Name | Type |
+---------- | --------- | ---------
+ACE_Wristwatch | Digital Wristwatch | ItemWatch |
+ACE_Item_Wristwatch | Digital Wristwatch | Item_Base_F |
+
 ### Yardage 450
 
 `Added in 3.1.1`

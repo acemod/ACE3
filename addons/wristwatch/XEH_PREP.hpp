@@ -1,0 +1,15 @@
+PREP(adjust);
+PREP(buttonPressed);
+PREP(canShow);
+PREP(hasWatch);
+PREP(hideOverlay);
+PREP(openDialog);
+PREP(playSound);
+PREP(ring);
+PREP(silence);
+PREP(startDisplayLoop);
+PREP(startMonitor);
+PREP(toggleAlarm);
+PREP(toggleOverlay);
+PREP(toggleTimer);
+PREP(updateDisplay);

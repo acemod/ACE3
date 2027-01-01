@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="ACE">
+    <Package name="Wristwatch">
+        <Key ID="STR_ACE_Wristwatch_AlarmOff">
+            <English>Switch Alarm Off</English>
+            <German>Wecker ausschalten</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_AlarmOffHint">
+            <English>Alarm off</English>
+            <German>Wecker aus</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_AlarmOn">
+            <English>Switch Alarm On</English>
+            <German>Wecker einschalten</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_AlarmOnHint">
+            <English>Alarm on: %1</English>
+            <German>Wecker an: %1</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_AudibleToOthers_Description">
+            <English>Alarm, timer and button beeps of the wristwatch can be heard by nearby players. If disabled, only the wearer hears them.</English>
+            <German>Wecker, Timer und Tastentöne der Armbanduhr sind für Spieler in der Nähe hörbar. Wenn deaktiviert, hört sie nur der Träger.</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_AudibleToOthers_DisplayName">
+            <English>Watch Audible to Others</English>
+            <German>Uhr für andere hörbar</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_ButtonLight">
+            <English>Light / Set, next value</English>
+            <German>Licht / Einstellen, nächster Wert</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_ButtonMode">
+            <English>Mode: Time, Date, Alarm, Timer, Stopwatch</English>
+            <German>Modus: Uhrzeit, Datum, Wecker, Timer, Stoppuhr</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_ButtonMute">
+            <English>Mute: Button beeps off / on</English>
+            <German>Stumm: Tastentöne aus / an</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_ButtonStart">
+            <English>Start / Stop / Increase value (or use the mouse wheel)</English>
+            <German>Start / Stopp / Wert erhöhen (oder Mausrad verwenden)</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_Description">
+            <English>Digital watch with alarm, countdown timer and stopwatch.</English>
+            <German>Digitaluhr mit Wecker, Timer und Stoppuhr.</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_DisplayName">
+            <English>Digital Wristwatch</English>
+            <German>Digitale Armbanduhr</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_Open">
+            <English>Open Wristwatch</English>
+            <German>Armbanduhr öffnen</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_Silence">
+            <English>Silence Wristwatch</English>
+            <German>Armbanduhr stummschalten</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_TimerStart">
+            <English>Start Timer</English>
+            <German>Timer starten</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_TimerStartHint">
+            <English>Timer started: %1</English>
+            <German>Timer gestartet: %1</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_TimerStop">
+            <English>Stop Timer</English>
+            <German>Timer stoppen</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_TimerStopHint">
+            <English>Timer stopped: %1</English>
+            <German>Timer gestoppt: %1</German>
+        </Key>
+        <Key ID="STR_ACE_Wristwatch_ToggleOverlay">
+            <English>Show/Hide Wristwatch</English>
+            <German>Armbanduhr ein-/ausblenden</German>
+        </Key>
+    </Package>
+</Project>
