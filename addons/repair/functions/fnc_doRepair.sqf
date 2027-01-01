@@ -7,7 +7,7 @@
  * 0: Unit that does the repairing <OBJECT>
  * 1: Vehicle to repair <OBJECT>
  * 2: Selected hitpointIndex <NUMBER>
- * 3: Repair action classname <STRING>
+ * 3: Repair action classname (not used) <STRING>
  *
  * Return Value:
  * None
@@ -18,11 +18,10 @@
  * Public: No
  */
 
-params ["_unit", "_vehicle", "_hitPointIndex", "_action"];
-TRACE_4("params",_unit,_vehicle,_hitPointIndex,_action);
+params ["_unit", "_vehicle", "_hitPointIndex"];
+TRACE_3("params",_unit,_vehicle,_hitPointIndex);
 
-// override minimum damage if doing full repair
-private _postRepairDamageMin = [_unit, _action isEqualTo "fullRepair"] call FUNC(getPostRepairDamage);
+private _postRepairDamageMin = [_unit] call FUNC(getPostRepairDamage);
 
 (getAllHitPointsDamage _vehicle) params ["_allHitPoints"];
 private _hitPointClassname = _allHitPoints select _hitPointIndex;
@@ -54,7 +53,7 @@ if (isArray _hitpointGroupConfig) then {
                 if (_subHitIndex == -1) then {
                     ERROR_2("Invalid hitpoint %1 in hitpointGroups of %2",_subHitpoint,_vehicle);
                 } else {
-                    private _subPointCurDamage = _vehicle getHitIndex _hitPointIndex;
+                    private _subPointCurDamage = _vehicle getHitIndex _subHitIndex;
                     private _subPointNewDamage = (_subPointCurDamage - 0.5) max _postRepairDamageMin;
                     if (_subPointNewDamage < _subPointCurDamage) then {
                         TRACE_3("repairing sub point",_vehicle,_subHitIndex,_subPointNewDamage);

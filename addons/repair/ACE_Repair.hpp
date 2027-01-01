@@ -88,8 +88,8 @@ class ACE_Repair {
             repairLocations[] = {QGVAR(fullRepairLocation)};
             repairingTime = QFUNC(getFullRepairTime);
             condition = "((getAllHitPointsDamage _target) select 2) findIf {_x > 0} != -1";
-            callbackSuccess = QFUNC(doFullRepair);
-            callbackProgress = QFUNC(fullRepairProgress);
+            progressFunction = QFUNC(fullRepairStart); // one progress bar per repair step, repairs the vehicle
+            callbackSuccess = "";
             items = QGVAR(fullRepairRequiredItems);
             itemConsumed = QGVAR(consumeItem_ToolKit);
         };

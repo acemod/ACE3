@@ -47,3 +47,14 @@ Adds a more realistic repair system.
 - Ensure the settings allow you to patch the wheel with your current engineer level and equipment
 - Interact with the damaged wheel, either on a vehicle or on the ground
 
+### 2.4 Full Repair
+
+- Repairs the whole vehicle, including parts that can't be repaired on their own (e.g. glass)
+- By default, only advanced engineers can do this and only in a repair facility
+- Every repair step has its own progress bar, with the condition of the part and a counter for the steps, e.g. "Repairing Engine (40%)... (3/8)"
+- Every step repairs a part by the damage per step from the settings. Everyone stays at their part until it is repaired, then the most damaged part comes next. A hull with at least 70% damage comes first, because vehicles explode if their hull is too damaged. Glass, ERA and slat armor come last
+- Damage below 5% gets no step of its own, it is repaired with the last step
+- All glass, all ERA and all slat armor are repaired as one part each. Their condition is the one of their most damaged piece
+- Multiple people can work on the same vehicle. Everyone gets a part of their own while there are enough, then they help at the part with the most damage left
+- Finished steps stay repaired if the repair is interrupted. If toolkits are consumed, the toolkit is used up as soon as the first step is finished
+- How much damage every step repairs and how long a step takes is based on settings

@@ -118,6 +118,14 @@ private _catFullRepair = [_category, LLSTRING(fullRepair)];
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(fullRepairStepDamage), "SLIDER",
+    [LSTRING(fullRepairStepDamage_name), LSTRING(fullRepairStepDamage_description)],
+    _catFullRepair,
+    [0.05, 1, 0.5, 0, true],
+    true
+] call CBA_fnc_addSetting;
+
+[
     QGVAR(addSpareParts), "CHECKBOX",
     [LSTRING(addSpareParts_name), LSTRING(addSpareParts_description)],
     _category,

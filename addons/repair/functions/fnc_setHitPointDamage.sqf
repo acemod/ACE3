@@ -80,6 +80,9 @@ _allHitPointDamages set [_hitPointIndex, _hitPointDamage];
 // normalize hitpoints
 [_vehicle] call FUNC(normalizeHitPoints);
 
+// the engine can take several seconds to send the new hitpoint damage to other machines
+forceHitPointsDamageSync _vehicle;
+
 if (_damageDisabled) then {
     _vehicle allowDamage false;
 };
