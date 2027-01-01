@@ -143,9 +143,9 @@ Horus ATragMX software considers atmospheric conditions, gun data, ammunition, r
 - Check `Elev` = 0 with `ZR` = `TR` *(if not, open `Gun` column and `Done`)*.
 - Optionally, `Save Gun` and `Done` in the `GunList`.
 
-> Note: The AtragMx accepts only **C1/G1 ballistic coefficient**. It can be calculated by using the [360 Degree Training Course mission](#5-resources) as a chronograph at different distances and [JBM Ballistics Calculators](http://www.jbmballistics.com/cgi-bin/jbmbcv-5.1.cgi) for example, another ballistic software at your own convenience, or the [AtragMx Truing Tool](#33-example-with-truing-tool).
+> Note: The AtragMx accepts only **C1/G1 ballistic coefficient**. It can be calculated by using the [360 Degree Training Course mission](#5-resources) as a chronograph at different distances and [ShootersCalculator](https://shooterscalculator.com/ballistic-coefficient) for example, another ballistic software at your own convenience, or the [AtragMx Truing Tool](#33-example-with-truing-tool).
 
-> If only **G7 ballistic coefficient** is listed, it must be converted to G1, for example with the online [JBM Ballistics Calculators](http://www.jbmballistics.com/cgi-bin/jbmgf-5.1.cgi).
+> If only **G7 ballistic coefficient** is listed, it must be converted to G1, for example with the online [ShootersCalculator](https://shooterscalculator.com/drag-function-conversion).
 
 > Example direct conversion with .408 Cheytac 305 grains, G7 BC 0.279 at 2000 meters, ICAO conditions (15°C, 1013.25hPa, 0%):
 
