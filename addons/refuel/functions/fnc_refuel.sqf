@@ -102,6 +102,7 @@ _nozzle setVariable [QGVAR(lastTickMissionTime), nil];
             private _extraFuel = _fuelInSink - _maxFuel;
             _fuelInSource = _fuelInSource + _extraFuel;
             _addedFuel = _addedFuel - _extraFuel;
+
             // We're done
             _fuelInSink = _maxFuel;
             _finished = true;
