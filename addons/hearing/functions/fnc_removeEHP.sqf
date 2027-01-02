@@ -35,5 +35,5 @@ if (_displayHint) then {
 };
 
 // Force an immediate volume update
-true call FUNC(updateVolume);
 UPDATE_HEARING call FUNC(updateHearingProtection);
+true call FUNC(updateVolume);

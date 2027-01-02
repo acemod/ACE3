@@ -16,7 +16,7 @@
  * Public: No
  */
 
-if (!GVAR(enableCombatDeafness)) exitWith {};
+if (!EARPLUGS_ENABLED) exitWith {};
 
 params ["_unit", ["_displayHint", false]];
 
@@ -30,5 +30,5 @@ if (_displayHint) then {
 };
 
 // Force an immediate volume update
-true call FUNC(updateVolume);
 UPDATE_HEARING call FUNC(updateHearingProtection);
+true call FUNC(updateVolume);

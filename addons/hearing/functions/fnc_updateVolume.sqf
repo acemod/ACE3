@@ -17,6 +17,14 @@
 
 if (isGamePaused) exitWith {};
 
+// Without combat deafness, leave the volume alone unless earplugs are in
+if (!GVAR(enableCombatDeafness) && {!alive ACE_player || {GVAR(volumeAttenuation) == 1}}) exitWith {
+    if (!GVAR(volumeApplied) || {missionNamespace getVariable [QGVAR(disableVolumeUpdate), false]}) exitWith {};
+
+    GVAR(volumeApplied) = false;
+    [QUOTE(ADDON), 1, false] call EFUNC(common,setHearingCapability);
+};
+
 if (!alive ACE_player) exitWith {
     if (missionNamespace getVariable [QGVAR(disableVolumeUpdate), false]) exitWith {};
 
@@ -59,13 +67,17 @@ if (!_updateVolumeOnly) then {
 if (missionNamespace getVariable [QGVAR(disableVolumeUpdate), false]) exitWith {};
 
 private _volume = GVAR(volume);
+private _voiceVolume = GVAR(volume);
 
 // Earplugs and headgear can attenuate hearing
 _volume = _volume min GVAR(volumeAttenuation);
+_voiceVolume = _voiceVolume min VOICE_VOLUME(GVAR(volumeAttenuation));
 
 // Reduce volume if player is unconscious
 if (lifeState ACE_player == "INCAPACITATED") then {
     _volume = _volume min GVAR(unconsciousnessVolume);
+    _voiceVolume = _voiceVolume min GVAR(unconsciousnessVolume);
 };
 
-[QUOTE(ADDON), _volume, true] call EFUNC(common,setHearingCapability);
+GVAR(volumeApplied) = true;
+[QUOTE(ADDON), _volume, true, 0, _voiceVolume] call EFUNC(common,setHearingCapability);

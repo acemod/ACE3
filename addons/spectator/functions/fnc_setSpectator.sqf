@@ -46,6 +46,11 @@ if (isNull player) exitWith {
 if (["ace_hearing"] call EFUNC(common,isModLoaded)) then {
     EGVAR(hearing,disableVolumeUpdate) = _set;
     EGVAR(hearing,deafnessDV) = 0;
+
+    // Volume updates are disabled now, so the current volume reduction (e.g. by earplugs) has to be removed here
+    if (_set && {"ace_hearing" in EGVAR(common,setHearingCapabilityMap)}) then {
+        ["ace_hearing", 1, false] call EFUNC(common,setHearingCapability);
+    };
 };
 
 // Toggle spectator mode in 3rd party radio addons
