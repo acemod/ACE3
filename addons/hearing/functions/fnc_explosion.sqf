@@ -16,6 +16,8 @@
  * Public: No
  */
 
+if (!GVAR(enableCombatDeafness)) exitWith {};
+
 // Ignore spectators, curators and alike
 if ((getNumber (configOf ACE_player >> "isPlayableLogic")) == 1) exitWith {};
 
