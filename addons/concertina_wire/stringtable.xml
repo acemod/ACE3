@@ -73,5 +73,29 @@
             <Hungarian>Dismount Concertina wire</Hungarian>
             <Ukrainian>Демонтувати колючий дріт</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Concertina_Wire_tirePunctureProbability">
+            <English>Tire Puncture Probability</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_tirePunctureProbability_desc">
+            <English>Probability a tire gets punctured when driving over barbed/razor wires.</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_untangleDuration">
+            <English>Wire Untangling Duration</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_untangleDuration_desc">
+            <English>Time it takes to remove tangled wires in the drive train.</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_untangleWire">
+            <English>Untangle Wire</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_untanglingWire">
+            <English>Untangling wire...</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_wireTangledProbability">
+            <English>Wire Tangling Probability</English>
+        </Key>
+        <Key ID="STR_ACE_Concertina_Wire_wireTangledProbability_desc">
+            <English>Probability a wire gets tangled in the drive train when driving over barbed/razor wires.\nApplies to both tracked and wheeled vehicles.</English>
+        </Key>
     </Package>
 </Project>
