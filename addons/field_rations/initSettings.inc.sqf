@@ -82,6 +82,24 @@
 ] call CBA_fnc_addSetting;
 
 [
+    QGVAR(heatIncreasesThirst),
+    "CHECKBOX",
+    [LSTRING(HeatIncreasesThirst_DisplayName), LSTRING(HeatIncreasesThirst_Description)],
+    LSTRING(DisplayName),
+    true,
+    1
+] call CBA_fnc_addSetting;
+
+[
+    QGVAR(coldIncreasesHunger),
+    "CHECKBOX",
+    [LSTRING(ColdIncreasesHunger_DisplayName), LSTRING(ColdIncreasesHunger_Description)],
+    LSTRING(DisplayName),
+    true,
+    1
+] call CBA_fnc_addSetting;
+
+[
     QXGVAR(hudType),
     "LIST",
     [LSTRING(HudType_DisplayName), LSTRING(HudType_Description)],
