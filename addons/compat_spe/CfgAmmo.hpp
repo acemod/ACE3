@@ -5,4 +5,5 @@ class CfgAmmo {
     #include "CfgAmmo\melee.hpp"
     #include "CfgAmmo\bullets.hpp"
     #include "CfgAmmo\shells.hpp"
+    #include "CfgAmmo\fire.hpp"
 };
