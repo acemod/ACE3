@@ -45,5 +45,7 @@ Adds a more realistic repair system.
 ### 2.3 Patching Wheels
 
 - Ensure the settings allow you to patch the wheel with your current engineer level and equipment
+- Only wheels with damage at or below the `Patch Wheel Threshold` setting can be patched, more heavily damaged wheels must be replaced
 - Interact with the damaged wheel, either on a vehicle or on the ground
+- Patching fully repairs the wheel
 

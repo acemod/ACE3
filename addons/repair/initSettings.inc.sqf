@@ -188,10 +188,10 @@ private _catFullRepair = [_category, LLSTRING(fullRepair)];
 ] call CBA_fnc_addSetting;
 
 [
-    QGVAR(patchWheelMaximumRepair),
+    QGVAR(patchWheelDamageThreshold),
     "SLIDER",
-    [LSTRING(patchWheelMaximumRepair_DisplayName), LSTRING(patchWheelMaximumRepair_Description)],
+    [LSTRING(patchWheelDamageThreshold_DisplayName), LSTRING(patchWheelDamageThreshold_Description)],
     _category,
-    [0, 1, 0.3, 1, true],
+    [0, 1, 0.5, 1, true],
     true
 ] call CBA_fnc_addSetting;

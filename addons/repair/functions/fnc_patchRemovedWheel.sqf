@@ -20,19 +20,20 @@ params ["_unit", "_target"];
 
 [_unit, "Acts_carFixingWheel"] call EFUNC(common,doAnimation);
 
-private _wheelDamage = (damage _target) - GVAR(patchWheelMaximumRepair);
-
-[ceil (_wheelDamage / 0.05) * GVAR(patchWheelTime), [_target], {}, {}, LLSTRING(PatchingWheel), {
+[ceil (damage _target / PATCH_WHEEL_STEP_TIME) * GVAR(patchWheelTime), [_target], {}, {}, LLSTRING(PatchingWheel), {
     params ["_args", "_elapsedTime", "_totalTime"];
     _args params ["_target"];
     private _damage = damage _target;
 
-    private _iterationsRemaining = ceil ((_damage - GVAR(patchWheelMaximumRepair)) / 0.05) - 1;
+    // stop if the wheel was damaged beyond patching in the meantime
+    if (_damage > GVAR(patchWheelDamageThreshold)) exitWith {false};
+
+    private _iterationsRemaining = ceil (_damage / PATCH_WHEEL_STEP_TIME) - 1;
     if ((_totalTime - _elapsedTime) > _iterationsRemaining * GVAR(patchWheelTime)) exitWith {true};
 
-    _damage = (_damage - 0.05) max GVAR(patchWheelMaximumRepair);
+    _damage = (_damage - PATCH_WHEEL_STEP_TIME) max 0;
 
     _target setDamage _damage;
 
-    _damage > GVAR(patchWheelMaximumRepair)
+    _damage > 0
 }] call EFUNC(common,progressBar);

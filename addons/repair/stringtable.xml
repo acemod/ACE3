@@ -2197,6 +2197,22 @@
             <Chinesesimp>修复设定</Chinesesimp>
             <Ukrainian>Ремонт</Ukrainian>
         </Key>
+        <Key ID="STR_ACE_Repair_patchWheelDamageThreshold_Description">
+            <English>Maximum damage a wheel can have and still be patched. Patching fully repairs the wheel.\nWheels damaged beyond this must be replaced.</English>
+        </Key>
+        <Key ID="STR_ACE_Repair_patchWheelDamageThreshold_DisplayName">
+            <English>Patch Wheel Threshold</English>
+            <French>Seuil de rafistolage d'une roue</French>
+            <Spanish>Umbral de Parcheo de Rueda</Spanish>
+            <Italian>Limite rattoppamento ruota</Italian>
+            <Polish>Próg Łatania Koła</Polish>
+            <Russian>Порог починки колеса</Russian>
+            <German>Rad flicken Schwellenwert</German>
+            <Korean>바퀴 수리 한계점</Korean>
+            <Japanese>タイヤ補修しきい値</Japanese>
+            <Chinesesimp>补胎伤害阈值</Chinesesimp>
+            <Ukrainian>Поріг ремонту колеса</Ukrainian>
+        </Key>
         <Key ID="STR_ACE_Repair_patchWheelEnabled_description">
             <English>Who can patch wheels?</English>
             <French>Qui peut rafistoler les roues ?</French>
@@ -2248,32 +2264,6 @@
             <Japanese>タイヤ補修可能な場所</Japanese>
             <Chinesesimp>补胎地点</Chinesesimp>
             <Ukrainian>Місце ремонту коліс</Ukrainian>
-        </Key>
-        <Key ID="STR_ACE_Repair_patchWheelMaximumRepair_Description">
-            <English>Maximum damage to which a wheel can be patched.\n0% means all damage can be repaired.</English>
-            <French>Niveau maximum de dégâts jusqu'à laquelle une roue peut être réparée.\n0% signifie que la roue peut être reparée entièrement.</French>
-            <Spanish>Máximo daño que permite a una rueda ser parcheada.\n0% significa que todo el daño puede ser reparado.</Spanish>
-            <Italian>Livello di integrità massimo di una ruota rattoppata.</Italian>
-            <Polish>Maksymalny poziom, do którego koło może zostać załatane.\n0% oznacza że każde uszkodzenia mogą być naprawione.</Polish>
-            <Russian>Максимальный уровень, до которого колесо может быть починено.</Russian>
-            <German>Maximales Level, bis zu dem ein Rad geflickt werden kann.\n0% bedeutet, dass das Rad vollständig repariert werden kann.</German>
-            <Korean>바퀴를 수리할 수 있는 최대 레벨입니다.</Korean>
-            <Japanese>タイヤのダメージを補修できる最大の度合い。\n 0%は、すべてのダメージが修復可能であることを意味します。</Japanese>
-            <Chinesesimp>允许补胎时轮胎所能承受的最大损伤\n0%意味着所有损伤都能补</Chinesesimp>
-            <Ukrainian>Максимальне пошкодження, до якого колесо можна відремонтувати.\n0% означає, що можна відремонтувати все пошкодження.</Ukrainian>
-        </Key>
-        <Key ID="STR_ACE_Repair_patchWheelMaximumRepair_DisplayName">
-            <English>Patch Wheel Threshold</English>
-            <French>Seuil de rafistolage d'une roue</French>
-            <Spanish>Umbral de Parcheo de Rueda</Spanish>
-            <Italian>Limite rattoppamento ruota</Italian>
-            <Polish>Próg Łatania Koła</Polish>
-            <Russian>Порог починки колеса</Russian>
-            <German>Rad flicken Schwellenwert</German>
-            <Korean>바퀴 수리 한계점</Korean>
-            <Japanese>タイヤ補修しきい値</Japanese>
-            <Chinesesimp>补胎伤害阈值</Chinesesimp>
-            <Ukrainian>Поріг ремонту колеса</Ukrainian>
         </Key>
         <Key ID="STR_ACE_Repair_patchWheelOnGround">
             <English>On the ground</English>

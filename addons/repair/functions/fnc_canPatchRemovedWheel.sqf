@@ -2,6 +2,7 @@
 /*
  * Author: commy2, Brett Mayson
  * Check if the unit can patch a wheel not on a vehicle.
+ * Only wheels with damage up to the threshold can be patched.
  *
  * Arguments:
  * 0: Unit that does the patching <OBJECT>
@@ -24,4 +25,6 @@ if !("ground" in GVAR(patchWheelLocation)) exitWith {false};
 if ((GVAR(patchWheelRequiredItems) isEqualTo [ANY_TOOLKIT_FAKECLASS]) && {!([_unit, [GVAR(allToolKits)]] call FUNC(hasItems))}) exitWith {false};
 if !([_unit, GVAR(patchWheelEnabled)] call FUNC(isEngineer)) exitWith {false};
 
-(damage _target > GVAR(patchWheelMaximumRepair))
+private _damage = damage _target;
+
+(_damage > 0 && {_damage <= GVAR(patchWheelDamageThreshold)})

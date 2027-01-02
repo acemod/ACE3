@@ -39,7 +39,7 @@ class ACE_Repair {
             repairingTime = QFUNC(getPatchWheelTime);
             callbackProgress = QFUNC(doPatchWheelProgress);
             items = QGVAR(patchWheelRequiredItems);
-            requiredEngineer = QGVAR(engineerSetting_Wheel);
+            requiredEngineer = QGVAR(patchWheelEnabled);
             callbackSuccess = "";
             claimObjects[] = {};
         };
