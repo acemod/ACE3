@@ -20,4 +20,4 @@ params ["_unit", "_weapon"];
 
 private _weaponTempVarName = format [QGVAR(%1_temp), _weapon];
 
-_unit getVariable [_weaponTempVarName, ambientTemperature select 0];
+_unit getVariable [_weaponTempVarName, call FUNC(getAmbientTemperature)];

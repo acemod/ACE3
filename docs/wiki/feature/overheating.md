@@ -23,6 +23,8 @@ Adds a probability to jam a weapon when firing. The hotter a weapon gets, the mo
 
 Introduces weapon temperature simulation depending on weapon and bullet mass. Hot weapons are more prone to jamming and will have an increase in their cyclic rate of fire. Depending on weapon type the accuracy and in extreme cases the muzzle velocity might be reduced on high temperatures. Adds smoke puff and heat refraction effects to indicate this.
 
+Weapons cool down to the ambient temperature, so they cool faster in cold environments and slower in hot ones. If ACE Weather is enabled, its simulated temperature is used.
+
 ### 1.3 Cookoff
 
 Hot weapons can also cause chambered ammunition to spontaneously ignite. The higher the temperature of the weapon the sooner a cookoff can happen. Open bolt weapons (most machineguns) cannot cookoff unless jammed. Jammed weapons will not cookoff unless the jam is a failure to fire.
