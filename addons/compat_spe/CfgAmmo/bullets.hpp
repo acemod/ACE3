@@ -81,14 +81,15 @@ class SPE_B_762x63_Ball_M2_AP: SPE_B_762x63_Ball {
 
 // M1 ball
 // https://archive.org/details/FM23-7/page/n7/mode/2up
+// https://legacy.maritime.org/doc/pdf/tm-1990-small-arms-ammunition.pdf#page=93
 class SPE_B_762x33_Ball: SPE_B_762x63_Ball {
     ACE_caliber = 7.82;
-    // ACE_bulletLength = 34.8;
-    ACE_bulletMass = 7.13;
-    // ACE_ballisticCoefficients[] = {0.454};
+    ACE_bulletLength = 17.53;
+    ACE_bulletMass = 7.19;
+    ACE_ballisticCoefficients[] = {0.182};
     ACE_velocityBoundaries[] = {};
-    // ACE_dragModel = 1;
-    ACE_muzzleVelocities[] = {579.12};
+    ACE_dragModel = 1;
+    ACE_muzzleVelocities[] = {600.46};
     ACE_barrelLengths[] = {460};
 };
 
@@ -136,10 +137,11 @@ class SPE_B_770x56_MkVIII: SPE_B_770x56_Ball {
 
 // m.E.
 // https://www.thefirearmblog.com/blog/2016/08/18/modern-historical-intermediate-calibers-017-7-92x33mm-kurz/
+// https://www.tircollection.com/t44200-792-x-33-kurz-patrone-pistolen-patrone-43-m-e
 class SPE_B_792x33_Ball: SPE_Bullet_base {
     ACE_caliber = 8.22;
-    // ACE_bulletLength = 32.23;
-    ACE_bulletMass = 8.1;
+    ACE_bulletLength = 25.80;
+    ACE_bulletMass = 8.19;
     ACE_ballisticCoefficients[] = {0.132};
     ACE_velocityBoundaries[] = {};
     ACE_dragModel = 7;
